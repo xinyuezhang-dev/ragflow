@@ -6,103 +6,95 @@ sidebar_custom_props: {
 }
 ---
 
-# Use memory
+# 使用记忆
 
-RAGFlow's Memory module is built to save everything, including conversation that happens while an Agent is working. It keeps the raw logs of conversations, like what a user says and what the AI says back. It also saves extra information created during the chat, like summaries or notes the AI makes about the interaction. Its main jobs are to make conversations flow smoothly from one to the next, to allow the AI to remember personal details about a user, and to let the AI learn from all its past talks.
+RAGFlow 的 Memory 模块旨在保存一切，包括 Agent 工作时产生的对话。它保留对话的原始日志，如用户说的话和 AI 的回复，还保存在对话过程中创建的额外信息，如摘要或 AI 关于交互所做的笔记。它的主要作用包括：使对话从一轮到下一轮流畅过渡、允许 AI 记住用户的个人信息，以及让 AI 从所有历史对话中学习。
 
-This module does more than just store the raw data. It is smart enough to sort information into different useful types. It can pull out key facts and meanings (semantic memory), remember specific events and stories from past chats (episodic memory), and hold details needed for the current task (working memory). This turns a simple log into an organized library of past experiences.
+该模块不仅仅存储原始数据，还智能地将信息分类为不同的有用类型。它可以提取关键事实和含义（语义记忆）、记住历史对话中的特定事件和故事（情景记忆），以及保存当前任务所需的细节（工作记忆）。这将简单的日志转变为一个组织有序的历史经验库。
 
-Because of this, users can easily bring back any saved information into a new conversation. This past context helps the AI stay on topic and avoid repeating itself, making chats feel more connected and natural. More importantly, it gives the AI a reliable history to think from, which makes its answers more accurate and useful.
+因此，用户可以轻松地将任何已保存的信息带回新的对话中。这些历史上下文帮助 AI 保持主题连贯、避免自我重复，使对话更加连贯和自然。更重要的是，它为 AI 提供了一个可靠的历史依据进行思考，使回答更加准确和有用。
 
-## Create memory
+## 创建记忆
 
-The Memory module offers streamlined, centralized management of all memories.
+Memory 模块提供精简的集中化管理来管理所有记忆。
 
-When creating a Memory, users can precisely define which types of information to extract, helping ensure that only relevant data is captured and organized. From the navigation path Overview >> Memory, users can then perform key management actions, including renaming memories, organizing them, and sharing them with team members to support collaborative workflows.
-
+创建 Memory 时，用户可以精确定义要提取的信息类型，确保只捕获和组织相关的数据。从导航路径 Overview >> Memory，用户可以执行关键的管理操作，包括重命名记忆、整理记忆以及与团队成员共享以支持协作工作流。
 
 ![](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/memory_interface.PNG)
 
-## Configure memory
+## 配置记忆
 
-On the **Memory** page, click the intended memory **>** **Configuration** to view and update its settings.
+在 **Memory** 页面，点击目标记忆 **>** **Configuration** 查看和更新其设置。
 
-### Name
+### 名称
 
-The unique name of the memory created.
+所创建记忆的唯一名称。
 
-### Embedding model
+### 嵌入模型
 
-The embedding model for converting the memory into embeddings.
+用于将记忆转换为嵌入向量的嵌入模型。
 
 ### LLM
 
-The chat model for extracting knowledge from the memory.
+用于从记忆中提取知识的对话模型。
 
-### Memory type
+### 记忆类型
 
-What is stored in the memory:
+记忆中存储的内容：
 
-`Raw`: The raw dialogue between the user and the Agent (Required by default).
-`Semantic Memory`: General knowledge and facts about the user and world.
-`Episodic Memory`: Time-stamped records of specific events and experiences.
-`Procedural Memory`: Learned skills, habits, and automated procedures.
+`Raw`：用户与 Agent 之间的原始对话（默认必选）。
+`Semantic Memory`：关于用户和世界的一般知识和事实。
+`Episodic Memory`：特定事件和体验的时间戳记录。
+`Procedural Memory`：学到的技能、习惯和自动化流程。
 
-### Memory size
+### 记忆大小
 
-The default capacity allocated to the memory and the corresponding embeddings in bytes. Defaults to `5242880` (5MB). 
+分配给记忆及相应嵌入的默认容量，以字节为单位。默认值为 `5242880`（5MB）。
 
-:::tip NOTE
-A 1KB message with a 1024-dimension embedding occupies approximately 9KB of memory (1KB + 1024 x 8Bytes = 9KB). With a default limit of 5 MB, the system can store roughly 500 such messages.
+:::tip 注意
+一条 1KB 的消息加上 1024 维嵌入约占 9KB 内存（1KB + 1024 x 8Bytes = 9KB）。以 5MB 的默认限制，系统大约可存储 500 条这样的消息。
 :::
 
-### Permission
+### 权限
 
-- **Only me**: Exclusive to the user.
-- **Team**: Share this memory with the team members.
+- **Only me**：用户独享。
+- **Team**：与团队成员共享此记忆。
 
+## 管理记忆
 
-## Manage memory
+在单个 Memory 页面内，您可以微调已保存条目在 Agent 调用期间的使用方式。每个条目可以有选择地启用或禁用，让您可以控制哪些信息保持活跃，而不必永久删除任何内容。
 
-Within an individual Memory page, you can fine-tune how saved entries are used during Agent calls. Each entry can be selectively enabled or disabled, allowing you to control which pieces of information remain active without permanently removing anything.
-
-When certain details are no longer relevant, you can also choose to forget specific memory entries entirely. This keeps the Memory clean, focused, and easier to maintain over time, ensuring that Agents rely only on up‑to‑date and useful information.
+当某些细节不再相关时，您也可以完全选择遗忘特定的记忆条目。这使 Memory 保持干净、专注且更易于长期维护，确保 Agent 仅依赖最新且有用的信息。
 
 ![](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/memory_interface.PNG)
 
-Manually forgotten memory entries are completely excluded from the results returned by Agent calls, ensuring they no longer influence downstream behavior. This helps keep responses focused on the most relevant and intentionally retained information.
+手动遗忘的记忆条目将完全排除在 Agent 调用返回的结果之外，确保它们不再影响下游行为。这有助于保持回答聚焦于最相关且有意保留的信息。
 
-When the Memory reaches its storage limit and the automatic forgetting policy is applied, entries that were previously forgotten manually are also prioritized for removal. This allows the system to reclaim capacity more intelligently while respecting earlier user curation decisions.
+当 Memory 达到存储限制并应用自动遗忘策略时，之前手动遗忘的条目也会被优先删除。这使得系统能够更智能地回收容量，同时尊重用户更早的策展决策。
 
-## Enhance Agent context 
+## 增强 Agent 上下文
 
-Under [Retrieval](../agent/agent_component_reference/retrieval.mdx) and [Message](../agent/agent_component_reference/message.mdx) component settings, a new Memory invocation capability is available. In the Message component, users can configure the Agent to write selected data into a designated Memory, while the Retrieval component can be set to read from that same Memory to answer future queries.  This enables a simple Q&A bot Agent to accumulate context over time and respond with richer, memory-aware answers.
+在 [Retrieval](../agent/agent_component_reference/retrieval.mdx) 和 [Message](../agent/agent_component_reference/message.mdx) 组件设置中，提供了新的 Memory 调用功能。在 Message 组件中，用户可以配置 Agent 将选定的数据写入指定的 Memory，而 Retrieval 组件可以设置为从同一 Memory 中读取以回答未来的查询。这使得一个简单的问答机器人 Agent 能够随时间累积上下文，提供更丰富、更具记忆感知能力的回答。
 
-### Retrieve from memory
+### 从记忆检索
 
-For any Agent configuration that uses Memory, a **Retrieval** component is required to bring stored information back into the conversation.  By including Retrieval alongside Memory-aware components, the Agent can consistently recall and apply relevant past data whenever it is needed.
+对于使用 Memory 的任何 Agent 配置，必须有一个 **Retrieval** 组件将存储的信息带回对话中。通过将 Retrieval 与具有记忆感知能力的组件配合使用，Agent 可以在需要时持续回忆并应用相关的历史数据。
 
 ![](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/retrieve_from_memory.PNG)
 
-### Save to memory
+### 保存到记忆
 
-At the same time you have finished **Retrieval** component settings, select the corresponding Memory in the **Message** component under **Save to Memory**:
-
+完成 **Retrieval** 组件设置的同时，在 **Message** 组件的 **Save to Memory** 下选择相应的 Memory：
 
 ![](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/save_to_memory.png)
 
+## 常见问题
 
-## Frequently asked questions
+### 我可以共享记忆吗？
 
-### Can I share my memory?
+可以。记忆可以在 Agent 之间共享。参见以下话题：
 
-Yes, you can. Your memory can be shared between Agents. See these topics:
+- [创建记忆](#创建记忆)
+- [增强 Agent 上下文](#增强-agent-上下文)
 
-- [Create memory](#create-memory)
-- [Enhance Agent context](#enhance-agent-context)
-
-If you wish to share your memory with your team members, please ensure you have configured its team permissions. See [Share memory](../team/share_memory.md) for details.
-
-
-
-
+如果您希望与团队成员共享记忆，请确保已配置其团队权限。详情参见[共享记忆](../team/share_memory.md)。

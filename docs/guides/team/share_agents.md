@@ -5,17 +5,17 @@ sidebar_custom_props: {
   categoryIcon: LucideShare2
 }
 ---
-# Share Agent
+# 共享 Agent
 
-Share an Agent with your team members.
+与团队成员共享 Agent。
 
 ---
 
-When ready, you may share your Agents with your team members so that they can use them. Please note that your Agents are not shared automatically; you must manually enable sharing by selecting the corresponding **Permissions** radio button:
+准备就绪后，您可以将 Agent 与团队成员共享，使他们能够使用。请注意，Agent 不会自动共享；您必须手动启用共享，选择相应的 **Permissions** 单选按钮：
 
-1. Click the intended Agent to open its editing canvas. 
-2. Click **Management** > **Settings** to show the **Agent settings** dialogue.
-3. Change **Permissions** from **Only me** to **Team**.
-4. Click **Save** to apply your changes.
+1. 点击目标 Agent 打开其编辑画布。
+2. 点击 **Management** > **Settings** 显示 **Agent settings** 对话框。
+3. 将 **Permissions** 从 **Only me** 更改为 **Team**。
+4. 点击 **Save** 应用更改。
 
-*When completed, your team members will see your shared Agents.*
+*完成后，团队成员将看到您共享的 Agent。*

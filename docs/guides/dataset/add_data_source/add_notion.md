@@ -6,78 +6,78 @@ sidebar_custom_props: {
 }
 ---
 
-# Add Notion
+# 添加 Notion
 
-Connecting your Notion workspace to RAGFlow allows you to ingest and sync your notes, databases, and documents directly into your dataset. Once configured, RAGFlow fetches data from the specified Notion pages to provide context for your RAG applications.
+将 Notion 工作区连接到 RAGFlow，您可以将笔记、数据库和文档直接同步到数据集中。配置完成后，RAGFlow 会从指定的 Notion 页面获取数据，为您的 RAG 应用提供上下文。
 
-## Prerequisites
+## 前提条件
 
-Before you begin, ensure you have:
-* A Notion account with **Workspace Owner** permissions (required to create integrations).
-* The specific pages or databases you intend to sync.
-
----
-
-## Create an internal integration
-
-To allow RAGFlow to access your Notion data, you must first create an internal integration in the Notion developer portal to generate a secret token.
-
-1. Navigate to the [Notion My Integrations](https://www.notion.com/my-integrations) page.
-2. Click **+ New integration**.
-3. In the **Name** field, enter a name (e.g., "RAGFlow Connector").
-4. Select the **Associated workspace** where your data resides.
-5. Under **Capabilities**, ensure **Read content** is selected. RAGFlow does not require write or user-related permissions.
-6. Click **Submit**.
-7. Under the **Secrets** tab, click **Show** and then **Copy** to save your **Internal Integration Token**.
+开始之前，请确保您具备：
+* 具有 **Workspace Owner** 权限的 Notion 账户（创建集成所必需）。
+* 要同步的特定页面或数据库。
 
 ---
 
-## Grant access to your pages
+## 创建内部集成
 
-By default, an integration has no access to any pages in your workspace. You must explicitly share the pages you want RAGFlow to index.
+要允许 RAGFlow 访问您的 Notion 数据，必须先在 Notion 开发者门户中创建内部集成以生成密钥令牌。
 
-1. Open the Notion page or database you wish to use as the root of your data source.
-2. Click the **...** (three dots) menu in the top-right corner.
-3. Scroll down to **Connect to** (or **Add connections**).
-4. Search for the integration you created (e.g., "RAGFlow Connector") and select it.
-5. Confirm the connection when prompted.
+1. 导航到 [Notion My Integrations](https://www.notion.com/my-integrations) 页面。
+2. 点击 **+ New integration**。
+3. 在 **Name** 字段中，输入名称（例如 "RAGFlow Connector"）。
+4. 选择数据所在的 **Associated workspace**。
+5. 在 **Capabilities** 下，确保选中 **Read content**。RAGFlow 不需要写入或用户相关权限。
+6. 点击 **Submit**。
+7. 在 **Secrets** 选项卡下，点击 **Show** 然后 **Copy** 保存您的 **Internal Integration Token**。
 
-:::tip NOTE
-If you share a parent page, all its nested child pages and databases will automatically be accessible to the integration.
+---
+
+## 授予页面访问权限
+
+默认情况下，集成对工作区中的任何页面都没有访问权限。您必须显式共享希望 RAGFlow 索引的页面。
+
+1. 打开要用作数据源根目录的 Notion 页面或数据库。
+2. 点击右上角的 **...**（三点）菜单。
+3. 向下滚动到 **Connect to**（或 **Add connections**）。
+4. 搜索您创建的集成（例如 "RAGFlow Connector"）并选择它。
+5. 出现提示后确认连接。
+
+:::tip 注意
+如果共享了父页面，其所有嵌套子页面和数据库将自动对集成可访问。
 :::
 
 ---
 
-## Identify the root page id
+## 确定根页面 ID
 
-The **Root Page Id** tells RAGFlow where to start indexing. You can find this in the URL of your Notion page.
+**Root Page Id** 告诉 RAGFlow 从哪里开始索引。您可以在 Notion 页面的 URL 中找到它。
 
-1. Open your target root page in a web browser.
-2. Look at the URL in the address bar. The page ID is the 32-character alphanumeric string at the end of the URL.
-   * **Format:** `https://www.notion.so/workspace-name/Page-Title-`**`11a047149aef80578303e705001bb90e`**
-3. Copy only the 32-character string (exclude any parameters following a `?`).
+1. 在网页浏览器中打开目标根页面。
+2. 查看地址栏中的 URL。页面 ID 是 URL 末尾的 32 位字母数字字符串。
+   * **格式：** `https://www.notion.so/workspace-name/Page-Title-`**`11a047149aef80578303e705001bb90e`**
+3. 仅复制 32 位字符串（排除 `?` 后面的任何参数）。
 
 ---
 
-## Configure the notion connector in RAGFlow
+## 在 RAGFlow 中配置 Notion 连接器
 
-Once you have your token and ID, add the connector within the RAGFlow interface.
+获得令牌和 ID 后，在 RAGFlow 界面中添加连接器。
 
-| Field | Description | Required |
+| 字段 | 描述 | 是否必填 |
 | :--- | :--- | :--- |
-| **Name**                     | A unique label for this data source (e.g., `Engineering Wiki`).             | Yes |
-| **Notion Integration Token** | The "Internal Integration Secret" copied from your Notion developer portal. | Yes |
-| **Root Page Id**             | The 32-character ID of the top-level page you want to sync.                 | No  |
+| **Name**                     | 此数据源的唯一标签（例如 `Engineering Wiki`）。             | 是 |
+| **Notion Integration Token** | 从 Notion 开发者门户复制的"Internal Integration Secret"。 | 是 |
+| **Root Page Id**             | 要同步的顶级页面的 32 位 ID。                               | 否 |
 
-Once configuration is complete, click **Confirm** to save your changes.
+配置完成后，点击 **Confirm** 保存更改。
 
-*RAGFlow validates the connection immediately.*
+*RAGFlow 会立即验证连接。*
 
-### Link to a dataset
+### 关联到数据集
 
-Credentials alone do not trigger indexing. You must link the data source to a specific dataset:
+仅凭凭证不会触发索引。您必须将数据源关联到特定数据集：
 
-1. Navigate to the **Dataset** tab.
-2. Select or create the target Dataset.
-3. Navigate to the Dataset's **Configuration** page and select **Link data source**.
-4. Choose the previously created Notion connector in the popup window.
+1. 导航到 **Dataset** 选项卡。
+2. 选择或创建目标数据集。
+3. 导航到数据集的 **Configuration** 页面，选择 **Link data source**。
+4. 在弹出的窗口中选择之前创建的 Notion 连接器。

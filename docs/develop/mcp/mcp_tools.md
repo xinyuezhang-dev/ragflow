@@ -5,10 +5,10 @@ sidebar_custom_props: {
   categoryIcon: LucideToolCase
 }
 ---
-# RAGFlow MCP tools
+# RAGFlow MCP 工具
 
-The MCP server currently offers a specialized tool to assist users in searching for relevant information powered by RAGFlow DeepDoc technology:
+MCP 服务器目前提供一个专用工具，帮助用户基于 RAGFlow DeepDoc 技术搜索相关信息：
 
-- **retrieve**: Fetches relevant chunks from specified `dataset_ids` and optional `document_ids` using the RAGFlow retrieve interface, based on a given question. Details of all available datasets, namely, `id` and `description`, are provided within the tool description for each individual dataset.
+- **retrieve**：根据给定的问题，使用 RAGFlow 检索接口从指定的 `dataset_ids` 和可选的 `document_ids` 获取相关分块。所有可用数据集的详细信息（即 `id` 和 `description`）在每个单独数据集的工具描述中提供。
 
-For more information, see our Python implementation of the [MCP server](https://github.com/infiniflow/ragflow/blob/main/mcp/server/server.py).
+更多信息请参见我们的 [MCP 服务器](https://github.com/infiniflow/ragflow/blob/main/mcp/server/server.py) Python 实现。

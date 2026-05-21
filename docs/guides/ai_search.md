@@ -5,29 +5,29 @@ sidebar_custom_props: {
   categoryIcon: LucideSearch
 }
 ---
-# Search
+# AI 搜索
 
-Conduct an AI search.
+进行 AI 搜索。
 
 ---
 
-An AI search is a single-turn AI conversation using a predefined retrieval strategy (a hybrid search of weighted keyword similarity and weighted vector similarity) and the system's default chat model. It does not involve advanced RAG strategies like knowledge graph, auto-keyword, or auto-question. The related chunks are listed below the chat model's response in descending order based on their similarity scores. 
+AI 搜索是一种单轮 AI 对话，使用预定义的检索策略（加权关键词相似度与加权向量相似度的混合搜索）和系统默认的聊天模型。它不涉及高级 RAG 策略，如知识图谱、自动关键词或自动问题。相关的分块会根据相似度得分降序排列，显示在聊天模型回复的下方。
 
 ![Create search app](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/create_search_app.jpg)
 
 ![Search view](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/search_view.jpg)
 
-:::tip NOTE
-When debugging your chat assistant, you can use AI search as a reference to verify your model settings and retrieval strategy.
+:::tip 注意
+在调试您的聊天助手时，可以将 AI 搜索作为参考，用于验证您的模型设置和检索策略。
 :::
 
-## Prerequisites
+## 前置条件
 
-- Ensure that you have configured the system's default models on the **Model providers** page.
-- Ensure that the intended datasets are properly configured and the intended documents have finished file parsing.
+- 确保您已在**模型供应商**页面配置了系统默认模型。
+- 确保目标数据集已正确配置，且目标文档已完成文件解析。
 
-## Frequently asked questions
+## 常见问题
 
-### Key difference between an AI search and an AI chat?
+### AI 搜索和 AI 聊天的主要区别是什么？
 
-A chat is a multi-turn AI conversation where you can define your retrieval strategy (a weighted reranking score can be used to replace the weighted vector similarity in a hybrid search) and choose your chat model. In an AI chat, you can configure advanced RAG strategies, such as knowledge graphs, auto-keyword, and auto-question, for your specific case. Retrieved chunks are not displayed along with the answer.
+聊天是一种多轮 AI 对话，您可以定义自己的检索策略（可以用加权重排序得分替代混合搜索中的加权向量相似度），并选择您的聊天模型。在 AI 聊天中，您可以针对具体场景配置高级 RAG 策略，如知识图谱、自动关键词和自动问题。检索到的分块不会与答案一起显示。

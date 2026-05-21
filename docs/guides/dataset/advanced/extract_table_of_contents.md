@@ -5,37 +5,36 @@ sidebar_custom_props: {
   categoryIcon: LucideTableOfContents
 }
 ---
-# Extract table of contents
+# 提取目录
 
-Extract PageIndex, namely table of contents, from documents to provide long context RAG and improve retrieval.
+从文档中提取 PageIndex（即目录），以提供长上下文 RAG 并改善检索效果。
 
 ---
 
-During indexing, this technique uses LLM to extract and generate chapter information, which is added to each chunk to provide sufficient global context. At the retrieval stage, it first uses the chunks matched by search, then supplements missing chunks based on the PageIndex (table of contents) structure. This addresses issues caused by chunk fragmentation and insufficient context, improving answer quality.
+在索引过程中，此技术使用 LLM 提取并生成章节信息，将其添加到每个分块中以提供充分的全局上下文。在检索阶段，它首先使用搜索匹配到的分块，然后基于 PageIndex（目录）结构补充缺失的分块。这解决了分块碎片化和上下文不足所导致的问题，提高了答案质量。
 
-:::danger WARNING
-Enabling PageIndex extraction requires significant memory, computational resources, and tokens.
+:::danger 警告
+启用 PageIndex 提取需要大量内存、计算资源和 token。
 :::
 
-## Prerequisites
+## 前提条件
 
-The system's default chat model is used to summarize clustered content. Before proceeding, ensure that you have a chat model properly configured:
+系统默认对话模型用于总结聚类内容。开始之前，请确保已正确配置对话模型：
 
 ![Set default models](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/set_default_models.jpg)
 
-## Quickstart
+## 快速入门
 
-1. Navigate to the **Configuration** page.
+1. 导航到 **Configuration** 页面。
 
-2. Enable **PageIndex**.
+2. 启用 **PageIndex**。
 
-3. To use this technique during retrieval, do either of the following:
-   
-   - In the **Chat setting** panel of your chat app, switch on the **PageIndex** toggle.
-   - If you are using an Agent, click the **Retrieval** agent component to specify the dataset(s) and switch on the **PageIndex** toggle.
+3. 要在检索过程中使用此技术，执行以下任一操作：
+   - 在对话应用的 **Chat setting** 面板中，打开 **PageIndex** 开关。
+   - 如果使用 Agent，点击 **Retrieval** Agent 组件指定数据集并打开 **PageIndex** 开关。
 
-## Frequently asked questions
+## 常见问题
 
-### Will previously parsed files be searched using the directory enhancement feature once I enable `PageIndex`?
+### 启用 `PageIndex` 后，之前已解析的文件会使用目录增强功能进行搜索吗？
 
-No. Only files parsed after you enable **PageIndex** will be searched using the directory enhancement feature. To apply this feature to files parsed before enabling **PageIndex**, you must reparse them.
+不会。只有在启用 **PageIndex** 之后解析的文件才会使用目录增强功能进行搜索。要对启用 **PageIndex** 之前解析的文件应用此功能，必须重新解析它们。

@@ -6,28 +6,28 @@ sidebar_custom_props: {
 }
 ---
 
-# Backup & migration
+# 备份与迁移
 
-- [Data migration](#data-migration)
-- [Migrate from multi-bucket to single-bucket mode](#migrate-from-multi-bucket-to-single-bucket-mode)
+- [数据迁移](#data-migration)
+- [从多桶模式迁移到单桶模式](#migrate-from-multi-bucket-to-single-bucket-mode)
 
-## Data migration
+## 数据迁移
 
-:::info KUDOS
-This document is contributed by our community contributor [TreeDy](https://github.com/Treedy2020). We may not actively maintain this document.
+:::info 致谢
+本文档由社区贡献者 [TreeDy](https://github.com/Treedy2020) 贡献。我们可能不会积极维护此文档。
 :::
 
-A common scenario is processing large datasets on a powerful instance (e.g., with a GPU) and then migrating the entire RAGFlow service to a different production environment (e.g., a CPU-only server). This guide explains how to safely back up and restore your data using our provided migration script.
+一个常见场景是：在强性能实例（例如带 GPU）上处理大型数据集，然后将整个 RAGFlow 服务迁移到另一个生产环境（例如纯 CPU 服务器）。本指南说明如何使用我们提供的迁移脚本安全地备份和恢复数据。
 
-### Identify your data
+### 确认您的数据
 
-By default, RAGFlow uses Docker volumes to store all persistent data, including your database, uploaded files, and search indexes. You can see these volumes by running:
+默认情况下，RAGFlow 使用 Docker 卷存储所有持久化数据，包括数据库、上传的文件和搜索索引。您可以通过运行以下命令查看这些卷：
 
 ```bash
 docker volume ls
 ```
 
-The output will look similar to this:
+输出大致如下：
 
 ```text
 DRIVER    VOLUME NAME
@@ -37,133 +37,133 @@ local     docker_mysql_data
 local     docker_redis_data
 ```
 
-These volumes contain all the data you need to migrate.
+这些卷包含了您需要迁移的所有数据。
 
 :::note
-The volume name prefix (e.g., `docker_`) comes from the Docker Compose project name. By default it is `docker` (derived from the directory name). If you started RAGFlow with `docker compose -p <project_name>`, your volumes will be prefixed with `<project_name>_` instead, for example `ragflow_mysql_data`.
+卷名称前缀（例如 `docker_`）来自 Docker Compose 项目名称。默认情况下是 `docker`（源自目录名称）。如果您使用 `docker compose -p <project_name>` 启动 RAGFlow，卷的前缀将是 `<project_name>_`，例如 `ragflow_mysql_data`。
 :::
 
-### Step 1: Stop RAGFlow services
+### 第 1 步：停止 RAGFlow 服务
 
-Before starting the migration, you must stop all running RAGFlow services on the **source machine**. Navigate to the project's root directory and run:
+在开始迁移之前，您必须停止**源机器**上所有正在运行的 RAGFlow 服务。导航到项目根目录并运行：
 
 ```bash
 docker compose -f docker/docker-compose.yml down
 ```
 
-If you started RAGFlow with a custom project name (e.g., `docker compose -p ragflow`), include it in the command:
+如果您使用自定义项目名称启动 RAGFlow（例如 `docker compose -p ragflow`），请在命令中包含它：
 
 ```bash
 docker compose -p ragflow -f docker/docker-compose.yml down
 ```
 
-**Important:** Do **not** use the `-v` flag (e.g., `docker compose down -v`), as this will delete all your data volumes. The migration script includes a check and will prevent you from running it if services are active.
+**注意：** 请**不要**使用 `-v` 标志（例如 `docker compose down -v`），因为这会删除所有数据卷。迁移脚本包含检查机制，如果检测到服务仍在运行，将阻止您执行迁移。
 
-### Step 2: Back up your data
+### 第 2 步：备份数据
 
-We provide a convenient script to package all your data volumes into a single backup folder.
+我们提供了一个便捷脚本，将所有数据卷打包到一个备份文件夹中。
 
-For a quick reference of the script's commands and options, you can run:
+要快速查看脚本的命令和选项，可以运行：
 ```bash
 bash docker/migration.sh help
 ```
 
-To create a backup, run the following command from the project's root directory:
+要创建备份，请从项目根目录运行以下命令：
 
 ```bash
 bash docker/migration.sh backup
 ```
 
-This will create a `backup/` folder in your project root containing compressed archives of your data volumes.
+这将在项目根目录创建一个 `backup/` 文件夹，其中包含数据卷的压缩归档。
 
-You can also specify a custom name for your backup folder:
+您也可以为备份文件夹指定自定义名称：
 
 ```bash
 bash docker/migration.sh backup my_ragflow_backup
 ```
 
-This will create a folder named `my_ragflow_backup/` instead.
+这将创建一个名为 `my_ragflow_backup/` 的文件夹。
 
-If you started RAGFlow with a custom project name (e.g., `docker compose -p ragflow`), use the `-p` flag so the script can find the correct volumes:
+如果您使用自定义项目名称启动 RAGFlow（例如 `docker compose -p ragflow`），请使用 `-p` 标志以便脚本找到正确的卷：
 
 ```bash
 bash docker/migration.sh -p ragflow backup
 bash docker/migration.sh -p ragflow backup my_ragflow_backup
 ```
 
-### Step 3: Transfer the backup folder
+### 第 3 步：传输备份文件夹
 
-Copy the entire backup folder (e.g., `backup/` or `my_ragflow_backup/`) from your source machine to the RAGFlow project directory on your **target machine**. You can use tools like `scp`, `rsync`, or a physical drive for the transfer.
+将整个备份文件夹（例如 `backup/` 或 `my_ragflow_backup/`）从源机器复制到**目标机器**上的 RAGFlow 项目目录中。您可以使用 `scp`、`rsync` 或物理驱动器等工具进行传输。
 
-### Step 4: Restore your data
+### 第 4 步：恢复数据
 
-On the **target machine**, ensure that RAGFlow services are not running. Then, use the migration script to restore your data from the backup folder.
+在**目标机器**上，确保 RAGFlow 服务未运行。然后，使用迁移脚本从备份文件夹恢复数据。
 
-If your backup folder is named `backup/`, run:
+如果备份文件夹名为 `backup/`，运行：
 
 ```bash
 bash docker/migration.sh restore
 ```
 
-If you used a custom name, specify it in the command:
+如果您使用了自定义名称，请在命令中指定：
 
 ```bash
 bash docker/migration.sh restore my_ragflow_backup
 ```
 
-If the target machine uses a custom project name, use the `-p` flag to ensure the volumes are created with the correct prefix:
+如果目标机器使用自定义项目名称，请使用 `-p` 标志以确保使用正确的前缀创建卷：
 
 ```bash
 bash docker/migration.sh -p ragflow restore
 bash docker/migration.sh -p ragflow restore my_ragflow_backup
 ```
 
-The script will automatically create the necessary Docker volumes and unpack the data.
+脚本将自动创建必要的 Docker 卷并解包数据。
 
-**Note:** If the script detects that Docker volumes with the same names already exist on the target machine, it will warn you that restoring will overwrite the existing data and ask for confirmation before proceeding.
+**注意：** 如果脚本检测到目标机器上已存在同名 Docker 卷，将警告您恢复会覆盖现有数据，并在继续前请求确认。
 
-### Step 5: Start RAGFlow services
+### 第 5 步：启动 RAGFlow 服务
 
-Once the restore process is complete, you can start the RAGFlow services on your new machine:
+恢复过程完成后，可以在新机器上启动 RAGFlow 服务：
 
 ```bash
 docker compose -f docker/docker-compose.yml up -d
 ```
 
-If you use a custom project name:
+如果使用自定义项目名称：
 
 ```bash
 docker compose -p ragflow -f docker/docker-compose.yml up -d
 ```
 
-**Note:** If you already have built a service by docker compose before, you may need to backup your data for target machine like this guide above and run like:
+**注意：** 如果您之前已经通过 docker compose 构建了服务，可能需要像上述指南一样备份目标机器的数据，然后运行：
 
 ```bash
-# Please backup by `bash docker/migration.sh backup backup_dir_name` before you do the following line.
-# !!! this line -v flag will delete the original docker volume
+# 在执行以下命令前，请先通过 `bash docker/migration.sh backup backup_dir_name` 进行备份。
+# !!! 以下命令中的 -v 标志将删除原有的 Docker 卷
 docker compose -f docker/docker-compose.yml down -v
 docker compose -f docker/docker-compose.yml up -d
 ```
 
-Your RAGFlow instance is now running with all the data from your original machine.
+您的 RAGFlow 实例现在已在新机器上运行，并带有原始机器的所有数据。
 
-## Migrate from multi-bucket to single-bucket mode
+## 从多桶模式迁移到单桶模式
 
-:::info KUDOS
-This document is contributed by our community contributor [arogan178](https://github.com/arogan178). We may not actively maintain this document.
+:::info 致谢
+本文档由社区贡献者 [arogan178](https://github.com/arogan178) 贡献。我们可能不会积极维护此文档。
 :::
 
-By default, RAGFlow creates one bucket per Knowledge Base (dataset) and one bucket per user folder. This can be problematic when:
+默认情况下，RAGFlow 为每个知识库（数据集）创建一个桶，为每个用户文件夹创建一个桶。这在以下情况下可能会带来问题：
 
-- Your cloud provider charges per bucket
-- Your IAM policy restricts bucket creation
-- You want all data organized in a single bucket with directory structure
+- 您的云服务商按桶计费
+- 您的 IAM 策略限制桶的创建
+- 您希望所有数据组织在单个桶中，使用目录结构
 
-The **Single Bucket Mode** allows you to configure RAGFlow to use a single bucket with a directory structure instead of multiple buckets.
+**单桶模式**允许您将 RAGFlow 配置为使用单个桶加目录结构，而非多个桶。
 
-### How it works
+### 工作原理
 
-#### Default mode (Multiple buckets)
+#### 默认模式（多桶）
 
 ```
 bucket: kb_12345/
@@ -174,7 +174,7 @@ bucket: folder_abc/
   └── file_3.txt
 ```
 
-#### Single bucket mode (with prefix_path)
+#### 单桶模式（含 prefix_path）
 
 ```
 bucket: ragflow-bucket/
@@ -187,22 +187,22 @@ bucket: ragflow-bucket/
           └── file_3.txt
 ```
 
-### Configuration
+### 配置
 
-#### MinIO configuration
+#### MinIO 配置
 
-Edit your `service_conf.yaml` or set environment variables:
+编辑您的 `service_conf.yaml` 或设置环境变量：
 
 ```yaml
 minio:
   user: "your-access-key"
   password: "your-secret-key"
   host: "minio.example.com:443"
-  bucket: "ragflow-bucket" # Default bucket name
-  prefix_path: "ragflow" # Optional prefix path
+  bucket: "ragflow-bucket" # 默认桶名称
+  prefix_path: "ragflow" # 可选前缀路径
 ```
 
-Or using environment variables:
+或使用环境变量：
 
 ```bash
 export MINIO_USER=your-access-key
@@ -212,7 +212,7 @@ export MINIO_BUCKET=ragflow-bucket
 export MINIO_PREFIX_PATH=ragflow
 ```
 
-#### S3 configuration (already supported)
+#### S3 配置（已支持）
 
 ```yaml
 s3:
@@ -224,9 +224,9 @@ s3:
   region: "us-east-1"
 ```
 
-### IAM policy example
+### IAM 策略示例
 
-When using single bucket mode, you only need permissions for one bucket:
+使用单桶模式时，您只需要一个桶的权限：
 
 ```json
 {
@@ -244,30 +244,30 @@ When using single bucket mode, you only need permissions for one bucket:
 }
 ```
 
-### Migration from multi-bucket to single bucket
+### 从多桶迁移到单桶
 
-If you're migrating from multi-bucket mode to single-bucket mode:
+如果要从多桶模式迁移到单桶模式：
 
-1. **Set environment variables** for the new configuration
-2. **Restart RAGFlow** services
-3. **Migrate existing data** (optional):
+1. 为新的配置**设置环境变量**
+2. **重启** RAGFlow 服务
+3. （可选）**迁移现有数据**：
 
 ```bash
-# Example using mc (MinIO Client)
+# 使用 mc（MinIO Client）的示例
 mc alias set old-minio http://old-minio:9000 ACCESS_KEY SECRET_KEY
 mc alias set new-minio https://new-minio:443 ACCESS_KEY SECRET_KEY
 
-# List all knowledge base buckets
+# 列出所有知识库桶
 mc ls old-minio/ | grep kb_ | while read -r line; do
     bucket=$(echo $line | awk '{print $5}')
-    # Copy each bucket to the new structure
+    # 将每个桶复制到新结构
     mc cp --recursive old-minio/$bucket/ new-minio/ragflow-bucket/ragflow/$bucket/
 done
 ```
 
-### Toggle between modes
+### 模式切换
 
-#### Enable single bucket mode
+#### 启用单桶模式
 
 ```yaml
 minio:
@@ -275,39 +275,39 @@ minio:
   prefix_path: "ragflow"
 ```
 
-#### Disable (Use multi-bucket mode)
+#### 禁用（使用多桶模式）
 
 ```yaml
 minio:
-  # Leave bucket and prefix_path empty or commented out
+  # 将 bucket 和 prefix_path 留空或注释掉
   # bucket: ''
   # prefix_path: ''
 ```
 
-### Troubleshooting
+### 故障排除
 
-#### Issue: Access Denied errors
+#### 问题：Access Denied 错误
 
-**Solution**: Ensure your IAM policy grants access to the bucket specified in the configuration.
+**解决方案**：确保您的 IAM 策略授予了对配置中指定桶的访问权限。
 
-#### Issue: Files not found after switching modes
+#### 问题：切换模式后找不到文件
 
-**Solution**: The path structure changes between modes. You'll need to migrate existing data.
+**解决方案**：不同模式之间的路径结构会发生变化，需要迁移现有数据。
 
-#### Issue: Connection fails with HTTPS
+#### 问题：HTTPS 连接失败
 
-**Solution**: Ensure `secure: True` is set in the MinIO connection (automatically handled for port 443).
+**解决方案**：确保 MinIO 连接中设置了 `secure: True`（对于 443 端口会自动处理）。
 
-### Storage backends supported
+### 支持的存储后端
 
-- ✅ **MinIO** - Full support with single bucket mode
-- ✅ **AWS S3** - Full support with single bucket mode
-- ✅ **Alibaba OSS** - Full support with single bucket mode
-- ✅ **Azure Blob** - Uses container-based structure (different paradigm)
-- ⚠️ **OpenDAL** - Depends on underlying storage backend
+- ✅ **MinIO** - 全面支持单桶模式
+- ✅ **AWS S3** - 全面支持单桶模式
+- ✅ **阿里云 OSS** - 全面支持单桶模式
+- ✅ **Azure Blob** - 使用基于容器的结构（不同范式）
+- ⚠️ **OpenDAL** - 取决于底层存储后端
 
-### Performance considerations
+### 性能考虑
 
-- **Single bucket mode** may have slightly better performance for bucket listing operations
-- **Multi-bucket mode** provides better isolation and organization for large deployments
-- Choose based on your specific requirements and infrastructure constraints
+- **单桶模式**：在桶列表操作方面性能可能略好
+- **多桶模式**：在大型部署中提供更好的隔离性和组织结构
+- 请根据您的具体需求和基础设施约束进行选择

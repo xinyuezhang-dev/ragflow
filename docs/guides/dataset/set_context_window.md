@@ -5,23 +5,22 @@ sidebar_custom_props: {
    categoryIcon: LucideListChevronsUpDown
 }
 ---
-# Set context window size
+# 设置上下文窗口大小
 
-Set context window size for images and tables to improve long-context RAG performances.
+设置图片和表格的上下文窗口大小，以改善长上下文 RAG 的性能。
 
 ---
 
-RAGFlow leverages built-in DeepDoc, along with external document models like MinerU and Docling, to parse document layouts. In previous versions, images and tables extracted based on document layout were treated as independent chunks. Consequently, if a search query did not directly match the content of an image or table, these elements would not be retrieved. However, real-world documents frequently interweave charts and tables with surrounding text, which often describes them. Therefore, recalling charts based on this contextual text is an essential capability.
+RAGFlow 利用内置 DeepDoc 以及 MinerU、Docling 等外部文档模型来解析文档版面。在之前的版本中，基于文档版面提取的图片和表格被视为独立的分块。因此，如果搜索查询未能直接匹配图片或表格的内容，这些元素就不会被检索到。然而，实际文档通常将图表和表格与周围描述它们的文本交织在一起。因此，基于这些上下文文本来召回图表是一项必不可少的能力。
 
-To address this, RAGFlow 0.23.0 introduces the **Image & table context window** feature. Inspired by key principles of the research-focused, open-source multimodal RAG project RAG-Anything, this functionality allows surrounding text and adjacent visuals to be grouped into a single chunk based on a user-configurable window size. This ensures they are retrieved together, significantly improving the recall accuracy for charts and tables.
+为此，RAGFlow 0.23.0 引入了 **Image & table context window** 功能。受面向研究的多模态开源 RAG 项目 RAG-Anything 关键原理的启发，此功能允许根据用户可配置的窗口大小，将周围文本与相邻的视觉元素组合到同一个分块中。这确保了它们一起被检索到，显著提高了图表和表格的召回准确性。
 
-## Procedure
+## 操作步骤
 
-1. On your dataset's **Configuration** page, find the **Image & table context window** slider:
+1. 在数据集的 **Configuration** 页面上，找到 **Image & table context window** 滑块：
 
 ![](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/image_table_context_window.png)
 
+2. 根据需要调整上下文 token 的数量。
 
-2. Adjust the number of context tokens according to your needs.
-
-   *The number in the red box indicates that approximately **N tokens** of text from above and below the image/table will be captured and inserted into the image or table chunk as contextual information. The capture process intelligently optimizes boundaries at punctuation marks to preserve semantic integrity. *
+   *红色框中的数字表示大约捕获图片/表格上方和下方**N 个 token**的文本，并作为上下文信息插入图片或表格分块中。捕获过程会在标点处智能优化边界，以保持语义完整性。*

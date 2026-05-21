@@ -6,128 +6,127 @@ sidebar_custom_props: {
 }
 ---
 
-# Ingestion pipeline quickstart
+# 数据摄入管道快速入门
 
-RAGFlow's ingestion pipeline is a customizable, step-by-step workflow that prepares your documents for high-quality AI retrieval and answering. You can think of it as building blocks: you connect different processing "components" to create a pipeline tailored to your specific documents and needs.
+RAGFlow 的数据摄入管道是一个可定制、分步骤的工作流，用于准备文档以实现高质量的 AI 检索和回答。您可以将其理解为积木搭建：将不同的处理"组件"连接起来，创建适合特定文档和需求的管道。
 
 ---
 
-RAGFlow is an open-source RAG platform with strong document processing capabilities. Its built-in module, DeepDoc, uses intelligent parsing to split documents for accurate retrieval. To handle diverse real-world needs—like varied file sources, complex layouts, and richer semantics—RAGFlow now introduces the *ingestion pipeline*.
+RAGFlow 是一个开源 RAG 平台，具有强大的文档处理能力。其内置模块 DeepDoc 使用智能解析来分割文档以实现准确检索。为了应对多样化的实际需求——如不同的文件来源、复杂的排版和更丰富的语义——RAGFlow 现在引入了*数据摄入管道*。
 
-The ingestion pipeline lets you customize every step of document processing:
+数据摄入管道让您可以自定义文档处理的每个步骤：
 
-- Apply different parsing and splitting rules per scenario
-- Add preprocessing like summarization or keyword extraction
-- Connect to cloud drives and online data sources
-- Use advanced layout-aware models for tables and mixed content
+- 按场景应用不同的解析和分割规则
+- 添加预处理，如摘要生成或关键词提取
+- 连接到云盘和在线数据源
+- 使用高级版面感知模型处理表格和混合内容
 
-This flexible pipeline adapts to your data, improving answer quality in RAG.
+这个灵活的管道可以适应您的数据，提高 RAG 中的回答质量。
 
-## 1. Understand the core pipeline components
+## 1. 了解核心管道组件
 
-- **Parser** component: Reads and understands your files (PDFs, images, emails, etc.), extracting text and structure.
-- **Transformer** component: Enhances text by using AI to add summaries, keywords, or questions to improve search.
-- **Chunker** component: Splits long text into optimal-sized segments ("chunks") for better AI retrieval.
-- **Indexer** component: The final step. Sends the processed data to the document engine (supports hybrid full-text and vector search).
+- **Parser** 组件：读取并理解您的文件（PDF、图片、邮件等），提取文本和结构。
+- **Transformer** 组件：通过使用 AI 添加摘要、关键词或问题来增强文本，以改善搜索效果。
+- **Chunker** 组件：将长文本分割为大小合适的段落（"分块"），以便更好地进行 AI 检索。
+- **Indexer** 组件：最后一步。将处理后的数据发送到文档引擎（支持混合全文和向量搜索）。
 
-## 2. Create an ingestion pipeline
+## 2. 创建数据摄入管道
 
-1. Go to the **Agent** page.
-2. Click **Create agent** and start from a blank canvas or a pre-built template (recommended for beginners).
-3. On the canvas, drag and connect components from the right-side panel to design your flow (e.g., Parser → Chunker → Transformer → Indexer).
+1. 前往 **Agent** 页面。
+2. 点击**创建 Agent**，从空白画布或预构建模板（推荐初学者使用）开始。
+3. 在画布上，从右侧面板拖放并连接组件来设计您的流程（如 Parser → Chunker → Transformer → Indexer）。
 
-*Now let's build a typical ingestion pipeline!*
+*现在让我们构建一个典型的数据摄入管道！*
 
-## 3. Configure Parser component
+## 3. 配置 Parser 组件
 
-A **Parser** component converts your files into structured text while preserving layout, tables, headers, and other formatting. Its supported files 8 categories, 23+ formats including PDF, Image, Audio, Video, Email, Spreadsheet (Excel), Word, PPT, HTML, and Markdown. The following are some key configurations:
+**Parser** 组件将您的文件转换为结构化文本，同时保留排版、表格、标题和其他格式。它支持 8 个大类、23 种以上格式的文件，包括 PDF、图片、音频、视频、邮件、电子表格（Excel）、Word、PPT、HTML 和 Markdown。以下是一些关键配置：
 
-- For PDF files, choose one of the following: 
-  - **DeepDoc** (Default): RAGFlow's built-in model. Best for scanned documents or complex layouts with tables.
-  - **MinerU**: Industry-leading for complex elements like mathematical formulas and intricate layouts.
-  - **Naive**: Simple text extraction. Use for clean, text-based PDFs without complex elements.
-- For image files: Default uses OCR. Can also configure Vision Language Models (VLMs) for advanced visual understanding.
-- For Email Files: Select specific fields to parse (e.g., "subject", "body") for precise extraction.
-- For Spreadsheets: Outputs in HTML format, preserving row/column structure.
-- For Word/PPT: Outputs in JSON format, retaining document hierarchy (titles, paragraphs, slides).
-- For Text & Markup (HTML/MD): Automatically strips formatting tags, outputting clean text.
+- 对于 PDF 文件，选择以下之一：
+  - **DeepDoc**（默认）：RAGFlow 的内置模型。最适合扫描文档或带有表格的复杂排版。
+  - **MinerU**：在处理数学公式和复杂排版方面业界领先。
+  - **Naive**：简单的文本提取。适用于不含复杂元素的纯文本 PDF。
+- 对于图片文件：默认使用 OCR。也可以配置视觉语言模型（VLM）进行高级视觉理解。
+- 对于邮件文件：选择要解析的特定字段（如"主题"、"正文"）进行精确提取。
+- 对于电子表格：以 HTML 格式输出，保留行列结构。
+- 对于 Word/PPT：以 JSON 格式输出，保留文档层级（标题、段落、幻灯片）。
+- 对于文本与标记（HTML/MD）：自动去除格式化标签，输出干净文本。
 
 ![](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/parser1.png)
 ![](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/parser2.png)
 
-## 4. Configure Chunker component
+## 4. 配置 Chunker 组件
 
-The chunker component splits text intelligently. It's goal is to prevent AI context window overflow and improve semantic accuracy in hybrid search. There are two core methods (Can be used sequentially):
+Chunker 组件智能地分割文本。其目标是防止 AI 上下文窗口溢出，并提高混合搜索中的语义准确性。有两种核心方法（可以顺序使用）：
 
-- By Tokens (Default):
-  - Chunk Size: Default is 512 tokens. Balance between retrieval quality and model compatibility.
-  - Overlap: Set **Overlapped percent** to duplicate end of one chunk into start of next. Improves semantic continuity.
-  - Separators: Default uses `\n` (newlines) to split at natural paragraph boundaries first, avoiding mid-sentence cuts.
-- By Title (Hierarchical):
-  - Best for structured documents like manuals, papers, legal contracts.
-  - System splits document by chapter/section structure. Each chunk represents a complete structural unit.
+- 按 Token（默认）：
+  - 分块大小：默认为 512 token。需要在检索质量和模型兼容性之间取得平衡。
+  - 重叠：设置**重叠百分比**，将一个分块的末尾部分复制到下一个分块的开头。这可以提高语义连续性。
+  - 分隔符：默认使用 `\n`（换行符），优先在自然段落边界分割，避免在句子中间截断。
+- 按标题（层级式）：
+  - 最适合结构化文档，如手册、论文、法律合同。
+  - 系统按章节/段落结构分割文档。每个分块代表一个完整的结构单元。
 
-:::caution IMPORTANT
-In the current design, if using both Token and Title methods, connect the **Token chunker** component first, then **Title chunker** component. Connecting **Title chunker** directly to **Parser** may cause format errors for Email, Image, Spreadsheet, and Text files.
+:::caution 重要
+在当前设计中，如果同时使用 Token 和 Title 方法，请先连接 **Token chunker** 组件，再连接 **Title chunker** 组件。将 **Title chunker** 直接连接到 **Parser** 可能会导致邮件、图片、电子表格和文本文件出现格式错误。
 :::
 
-## 5. Configure Transformer component 
+## 5. 配置 Transformer 组件
 
-A **Transformer** component is designed to bridge the "Semantic Gap". Generally speaking, it uses AI models to add semantic metadata, making your content more discoverable during retrieval. It has four generation types:
+**Transformer** 组件旨在弥合"语义鸿沟"。一般来说，它使用 AI 模型添加语义元数据，使您的内容在检索时更容易被发现。它有四种生成类型：
 
-- Summary: Create concise overviews.
-- Keywords: Extract key terms.
-- Questions: Generate questions each text chunk can answer.
-- Metadata: Custom metadata extraction.
+- 摘要（Summary）：创建简洁概述。
+- 关键词（Keywords）：提取关键术语。
+- 问题（Questions）：生成每个文本块可以回答的问题。
+- 元数据（Metadata）：自定义元数据提取。
 
-If you have multiple **Transformers**, ensure that you separate **Transformer** components for each function (e.g., one for Summary, another for Keywords).
+如果您有多个 **Transformer**，请确保为每个功能分别使用单独的 **Transformer** 组件（如一个用于摘要，另一个用于关键词）。
 
-The following are some key configurations:
+以下是一些关键配置：
 
-- Model modes: (choose one)
-  - Improvise: More creative, good for question generation.
-  - Precise: Strictly faithful to text, good for Summary/Keyword extraction.
-  - Balance: Middle ground for most scenarios.
-- Prompt engineering: System prompts for each generation type are open and customizable.
-- Connection: **Transformer** can connect after **Parser** (processes whole document) OR after **Chunker** (processes each chunk).
-- Variable referencing: The node doesn't auto-acquire content. In the User prompt, manually reference upstream variables by typing `/` and selecting the specific output (e.g., `/{Parser.output}` or `/{Chunker.output}`).
-- Series connection: When chaining **Transformers**, the second **Transformer** component will process the output of the first (e.g., generate Keywords from a Summary) if variables are correctly referenced.
+- 模型模式：（选择一种）
+  - Improvise：更有创意，适合生成问题。
+  - Precise：严格忠实于文本，适合摘要/关键词提取。
+  - Balance：大多数场景的折中方案。
+- 提示词工程：每种生成类型的系统提示词都是开放可定制的。
+- 连接方式：**Transformer** 可以连接到 **Parser** 之后（处理整个文档），也可以连接到 **Chunker** 之后（处理每个分块）。
+- 变量引用：该节点不会自动获取内容。在用户提示词中，通过输入 `/` 并选择特定输出（如 `/{Parser.output}` 或 `/{Chunker.output}`）来手动引用上游变量。
+- 串联连接：当串联 **Transformer** 时，如果变量引用正确，第二个 **Transformer** 组件将处理第一个的输出（如从摘要生成关键词）。
 
 ![](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/transformer1.png)
 ![](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/transformer2.png)
 ![](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/transformer3.png)
 
-## 6. Configure Indexer component
+## 6. 配置 Indexer 组件
 
-The **Indexer** component indexes for optimal retrieval. It is the final step writes processed data to the search engine (such as Infinity, Elasticsearch, OpenSearch). The following are some key configurations:
+**Indexer** 组件为最佳检索效果进行索引。这是最后一步，将处理后的数据写入搜索引擎（如 Infinity、Elasticsearch、OpenSearch）。以下是一些关键配置：
 
-- Search methods:
-  - Full-text: Keyword search for exact matches (codes, names).
-  - Embedding: Semantic search using vector similarity.
-  - Hybrid (Recommended): Both methods combined for best recall.
-- Retrieval Strategy:
-  - Processed text (Default): Indexes the chunked text.
-  - Questions: Indexes generated questions. Often yields higher similarity matching than text-to-text.
-  - Augmented context: Indexes summaries instead of raw text. Good for broad topic matching.
-- Filename weight: Slider to include document filename as semantic information in retrieval.
-- Embedding model: Automatically uses the model set when creating the dataset.
+- 检索方式：
+  - 全文检索（Full-text）：用于精确匹配（代码、名称）的关键词搜索。
+  - 嵌入（Embedding）：使用向量相似度进行语义搜索。
+  - 混合（Hybrid，推荐）：两种方法结合，获得最佳召回率。
+- 检索策略：
+  - 处理后文本（默认）：对分块后的文本进行索引。
+  - 问题：对生成的问题进行索引。通常比文本到文本的匹配具有更高的相似度。
+  - 增强上下文：对摘要而非原始文本进行索引。适合广泛主题匹配。
+- 文件名权重：滑动条，将文档文件名作为检索中的语义信息。
+- 嵌入模型：自动使用创建数据集时设置的模型。
 
 ![](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/indexer.png)
 
-:::caution IMPORTANT
-To search across multiple datasets simultaneously, all selected datasets must use the same embedding model.
+:::caution 重要
+要同时搜索多个数据集，所有选定的数据集必须使用相同的嵌入模型。
 :::
 
-## 7. Test run
+## 7. 测试运行
 
-Click **Run** on your pipeline canvas to upload a sample file and see the step-by-step results.
+在管道画布上点击**运行**，上传示例文件并查看分步结果。
 
-## 8. Connect pipeline to a dataset
+## 8. 将管道连接到数据集
 
-1. When creating or editing a dataset, find the **Ingestion pipeline** section.
-2. Click **Choose pipeline** and select your saved pipeline.
+1. 创建或编辑数据集时，找到 **Ingestion pipeline** 部分。
+2. 点击**选择管道**并选择您保存的管道。
 
 ![](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/dataset_ingestion_settings.png)
 
-*Now, any files uploaded to this dataset will be processed by your custom pipeline.*
-
+*现在，上传到此数据集的任何文件都将通过您的自定义管道进行处理。*

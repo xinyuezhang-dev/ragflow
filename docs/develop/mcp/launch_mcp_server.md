@@ -5,80 +5,80 @@ sidebar_custom_props: {
   categoryIcon: LucideTvMinimalPlay
 }
 ---
-# Launch RAGFlow MCP server
+# 启动 RAGFlow MCP 服务器
 
-Launch an MCP server from source or via Docker.
+从源码或通过 Docker 启动 MCP 服务器。
 
 ---
 
-A RAGFlow Model Context Protocol (MCP) server is designed as an independent component to complement the RAGFlow server. Note that an MCP server must operate alongside a properly functioning RAGFlow server. 
+RAGFlow Model Context Protocol (MCP) 服务器设计为独立组件，与 RAGFlow 服务器配合使用。请注意，MCP 服务器必须与正常运行 RAGFlow 服务器一起工作。
 
-An MCP server can start up in either self-host mode (default) or host mode: 
+MCP 服务器可以以自托管模式（默认）或主机模式启动：
 
-- **Self-host mode**:  
-  When launching an MCP server in self-host mode, you must provide an API key to authenticate the MCP server with the RAGFlow server. In this mode, the MCP server can access *only* the datasets of a specified tenant on the RAGFlow server.
-- **Host mode**:  
-  In host mode, each MCP client can access their own datasets on the RAGFlow server. However, each client request must include a valid API key to authenticate the client with the RAGFlow server.
+- **自托管模式**：
+  以自托管模式启动 MCP 服务器时，必须提供 API 密钥以认证 MCP 服务器与 RAGFlow 服务器。在此模式下，MCP 服务器只能访问 RAGFlow 服务器上指定租户的数据集。
+- **主机模式**：
+  在主机模式下，每个 MCP 客户端可以访问自己在 RAGFlow 服务器上的数据集。但是，每个客户端请求都必须包含有效的 API 密钥以认证客户端与 RAGFlow 服务器。
 
-Once a connection is established, an MCP server communicates with its client in MCP HTTP+SSE (Server-Sent Events) mode, unidirectionally pushing responses from the RAGFlow server to its client in real time.
+连接建立后，MCP 服务器以 MCP HTTP+SSE（Server-Sent Events）模式与其客户端通信，将 RAGFlow 服务器的响应单向实时推送给客户端。
 
-## Prerequisites
+## 前置条件
 
-1. Ensure RAGFlow is upgraded to v0.18.0 or later.
-2. Have your RAGFlow API key ready. See [Acquire a RAGFlow API key](../acquire_ragflow_api_key.md).
+1. 确保 RAGFlow 已升级到 v0.18.0 或更高版本。
+2. 准备好您的 RAGFlow API 密钥。请参阅[获取 RAGFlow API 密钥](../acquire_ragflow_api_key.md)。
 
-:::tip INFO
-If you wish to try out our MCP server without upgrading RAGFlow, community contributor [yiminghub2024](https://github.com/yiminghub2024) 👏 shares their recommended steps [here](#launch-an-mcp-server-without-upgrading-ragflow).
+:::tip 提示
+如果您希望在不升级 RAGFlow 的情况下试用我们的 MCP 服务器，社区贡献者 [yiminghub2024](https://github.com/yiminghub2024) 👏 在[此处](#Launch-an-mcp-server-without-upgrading-ragflow)分享了推荐的步骤。
 :::
 
-## Launch an MCP server 
+## 启动 MCP 服务器
 
-You can start an MCP server either from source code or via Docker. 
+您可以从源码或通过 Docker 启动 MCP 服务器。
 
-### Launch from source code
+### 从源码启动
 
-1. Ensure that a RAGFlow server v0.18.0+ is properly running.
-2. Launch the MCP server:
+1. 确保 RAGFlow 服务器 v0.18.0+ 正在正常运行。
+2. 启动 MCP 服务器：
 
 
 ```bash
-# Launch the MCP server to work in self-host mode, run either of the following
+# 以自托管模式启动 MCP 服务器，运行以下任一命令
 uv run mcp/server/server.py --host=127.0.0.1 --port=9382 --base-url=http://127.0.0.1:9380 --api-key=ragflow-xxxxx
 # uv run mcp/server/server.py --host=127.0.0.1 --port=9382 --base-url=http://127.0.0.1:9380 --mode=self-host --api-key=ragflow-xxxxx
 
-# To launch the MCP server to work in host mode, run the following instead:
+# 要以主机模式启动 MCP 服务器，请改为运行以下命令：
 # uv run mcp/server/server.py --host=127.0.0.1 --port=9382 --base-url=http://127.0.0.1:9380 --mode=host
 ```
 
-Where: 
+其中：
 
-- `host`: The MCP server's host address.
-- `port`: The MCP server's listening port.
-- `base_url`: The address of the running RAGFlow server.
-- `mode`: The launch mode.
-  - `self-host`: (default) self-host mode.
-  - `host`: host mode.
-- `api_key`: Required in self-host mode to authenticate the MCP server with the RAGFlow server. See [here](../acquire_ragflow_api_key.md) for instructions on acquiring an API key.
+- `host`：MCP 服务器的主机地址。
+- `port`：MCP 服务器的监听端口。
+- `base_url`：正在运行的 RAGFlow 服务器地址。
+- `mode`：启动模式。
+  - `self-host`：（默认）自托管模式。
+  - `host`：主机模式。
+- `api_key`：自托管模式必需，用于认证 MCP 服务器与 RAGFlow 服务器。有关获取 API 密钥的说明，请参见[此处](../acquire_ragflow_api_key.md)。
 
-### Transports
+### 传输方式
 
-The RAGFlow MCP server supports two transports: the legacy SSE transport (served at `/sse`), introduced on November 5, 2024, and deprecated on March 26, 2025, and the streamable-HTTP transport (served at `/mcp`). The legacy SSE transport and the streamable HTTP transport with JSON responses are enabled by default. To disable either transport, use the flags `--no-transport-sse-enabled` or `--no-transport-streamable-http-enabled`. To disable JSON responses for the streamable HTTP transport,  use the `--no-json-response` flag.
+RAGFlow MCP 服务器支持两种传输方式：旧版 SSE 传输（通过 `/sse` 提供服务），于 2024 年 11 月 5 日引入，2025 年 3 月 26 日弃用；以及 streamable-HTTP 传输（通过 `/mcp` 提供服务）。旧版 SSE 传输和带有 JSON 响应的 streamable HTTP 传输默认启用。要禁用任一传输，请使用 `--no-transport-sse-enabled` 或 `--no-transport-streamable-http-enabled` 标志。要禁用 streamable HTTP 传输的 JSON 响应，请使用 `--no-json-response` 标志。
 
-### Launch from Docker
+### 从 Docker 启动
 
-#### 1. Enable MCP server
+#### 1. 启用 MCP 服务器
 
-The MCP server is designed as an optional component that complements the RAGFlow server and disabled by default. To enable MCP server:
+MCP 服务器设计为与 RAGFlow 服务器配合使用的可选组件，默认禁用。要启用 MCP 服务器：
 
-1. Navigate to **docker/docker-compose.yml**.
-2. Uncomment the `services.ragflow.command` section as shown below:
+1. 导航到 **docker/docker-compose.yml**。
+2. 按如下所示取消注释 `services.ragflow.command` 部分：
 
 ```yaml {6-13}
   services:
     ragflow:
       ...
       image: ${RAGFLOW_IMAGE}
-      # Example configuration to set up an MCP server:
+      # 配置 MCP 服务器的示例配置：
       command:
         - --enable-mcpserver
         - --mcp-host=0.0.0.0
@@ -87,35 +87,36 @@ The MCP server is designed as an optional component that complements the RAGFlow
         - --mcp-script-path=/ragflow/mcp/server/server.py
         - --mcp-mode=self-host
         - --mcp-host-api-key=ragflow-xxxxxxx
-        # Optional transport flags for the RAGFlow MCP server.
-        # If you set `mcp-mode` to `host`, you must add the --no-transport-streamable-http-enabled flag, because the streamable-HTTP transport is not yet supported in host mode.
-        # The legacy SSE transport and the streamable-HTTP transport with JSON responses are enabled by default.
-        # To disable a specific transport or JSON responses for the streamable-HTTP transport, use the corresponding flag(s):
-        #   - --no-transport-sse-enabled # Disables the legacy SSE endpoint (/sse)
-        #   - --no-transport-streamable-http-enabled #  Disables the streamable-HTTP transport (served at the /mcp endpoint)
-        #   - --no-json-response # Disables JSON responses for the streamable-HTTP transport
+        # RAGFlow MCP 服务器的可选传输标志。
+        # 如果将 `mcp-mode` 设置为 `host`，则必须添加 --no-transport-streamable-http-enabled 标志，
+        # 因为主机模式尚不支持 streamable-HTTP 传输。
+        # 旧版 SSE 传输和带有 JSON 响应的 streamable-HTTP 传输默认启用。
+        # 要禁用特定传输或 streamable-HTTP 传输的 JSON 响应，请使用相应的标志：
+        #   - --no-transport-sse-enabled # 禁用旧版 SSE 端点 (/sse)
+        #   - --no-transport-streamable-http-enabled # 禁用 streamable-HTTP 传输（通过 /mcp 端点提供服务）
+        #   - --no-json-response # 禁用 streamable-HTTP 传输的 JSON 响应
 ```
 
-Where: 
+其中：
 
-- `mcp-host`: The MCP server's host address.
-- `mcp-port`: The MCP server's listening port.
-- `mcp-base-url`: The address of the running RAGFlow server.
-- `mcp-script-path`: The file path to the MCP server’s main script.
-- `mcp-mode`: The launch mode.
-  - `self-host`: (default) self-host mode.
-  - `host`: host mode.
-- `mcp-host-api_key`: Required in self-host mode to authenticate the MCP server with the RAGFlow server. See [here](../acquire_ragflow_api_key.md) for instructions on acquiring an API key.
+- `mcp-host`：MCP 服务器的主机地址。
+- `mcp-port`：MCP 服务器的监听端口。
+- `mcp-base-url`：正在运行的 RAGFlow 服务器地址。
+- `mcp-script-path`：MCP 服务器主脚本的文件路径。
+- `mcp-mode`：启动模式。
+  - `self-host`：（默认）自托管模式。
+  - `host`：主机模式。
+- `mcp-host-api_key`：自托管模式必需，用于认证 MCP 服务器与 RAGFlow 服务器。有关获取 API 密钥的说明，请参见[此处](../acquire_ragflow_api_key.md)。
 
-:::tip INFO
-If you set `mcp-mode` to `host`, you must add the `--no-transport-streamable-http-enabled` flag, because the streamable-HTTP transport is not yet supported in host mode.
+:::tip 提示
+如果将 `mcp-mode` 设置为 `host`，则必须添加 `--no-transport-streamable-http-enabled` 标志，因为主机模式尚不支持 streamable-HTTP 传输。
 :::
 
-#### 2. Launch a RAGFlow server with an MCP server
+#### 2. 启动带有 MCP 服务器的 RAGFlow 服务器
 
-Run `docker compose -f docker-compose.yml up` to launch the RAGFlow server together with the MCP server.
+运行 `docker compose -f docker-compose.yml up` 来启动 RAGFlow 服务器和 MCP 服务器。
 
-*The following ASCII art confirms a successful launch:*
+*以下 ASCII 艺术表示启动成功：*
 
 ```bash
   docker-ragflow-cpu-1  | Starting MCP Server on 0.0.0.0:9382 with base URL http://127.0.0.1:9380...
@@ -166,49 +167,49 @@ Run `docker compose -f docker-compose.yml up` to launch the RAGFlow server toget
   ...
 ```
 
-#### Launch an MCP server without upgrading RAGFlow
+#### 在不升级 RAGFlow 的情况下启动 MCP 服务器
 
-:::info KUDOS
-This section is contributed by our community contributor [yiminghub2024](https://github.com/yiminghub2024). 👏
+:::info 致谢
+本节由社区贡献者 [yiminghub2024](https://github.com/yiminghub2024) 贡献。👏
 :::
 
-1. Prepare all MCP-specific files and directories.  
-   i. Copy the [mcp/](https://github.com/infiniflow/ragflow/tree/main/mcp) directory to your local working directory.  
-   ii. Copy [docker/docker-compose.yml](https://github.com/infiniflow/ragflow/blob/main/docker/docker-compose.yml) locally.  
-   iii. Copy [docker/entrypoint.sh](https://github.com/infiniflow/ragflow/blob/main/docker/entrypoint.sh) locally.  
-   iv. Install the required dependencies using `uv`:  
-       - Run `uv add mcp` or
-       - Copy [pyproject.toml](https://github.com/infiniflow/ragflow/blob/main/pyproject.toml) locally and run `uv sync --python 3.12`.
-2. Edit **docker-compose.yml** to enable MCP (disabled by default).
-3. Launch the MCP server:
+1. 准备所有 MCP 相关文件和目录。
+   i. 将 [mcp/](https://github.com/infiniflow/ragflow/tree/main/mcp) 目录复制到本地工作目录。
+   ii. 将 [docker/docker-compose.yml](https://github.com/infiniflow/ragflow/blob/main/docker/docker-compose.yml) 复制到本地。
+   iii. 将 [docker/entrypoint.sh](https://github.com/infiniflow/ragflow/blob/main/docker/entrypoint.sh) 复制到本地。
+   iv. 使用 `uv` 安装所需依赖：
+       - 运行 `uv add mcp` 或
+       - 将 [pyproject.toml](https://github.com/infiniflow/ragflow/blob/main/pyproject.toml) 复制到本地并运行 `uv sync --python 3.12`。
+2. 编辑 **docker-compose.yml** 以启用 MCP（默认禁用）。
+3. 启动 MCP 服务器：
 
 ```bash
 docker compose -f docker-compose.yml up -d
 ```
 
-### Check MCP server status
+### 检查 MCP 服务器状态
 
-Run the following to check the logs the RAGFlow server and the MCP server:
+运行以下命令查看 RAGFlow 服务器和 MCP 服务器的日志：
 
 ```bash
 docker logs docker-ragflow-cpu-1
 ```
 
-## Security considerations
+## 安全注意事项
 
-As MCP technology is still at early stage and no official best practices for authentication or authorization have been established, RAGFlow currently uses [API key](../acquire_ragflow_api_key.md) to validate identity for the operations described earlier. However, in public environments, this makeshift solution could expose your MCP server to potential network attacks. Therefore, when running a local SSE server, it is recommended to bind only to localhost (`127.0.0.1`) rather than to all interfaces (`0.0.0.0`). 
+由于 MCP 技术仍处于早期阶段，官方尚未建立认证或授权的最佳实践，RAGFlow 目前使用 [API 密钥](../acquire_ragflow_api_key.md) 来验证上述操作的合法性。但是，在公共网络环境中，这种权宜方案可能会使您的 MCP 服务器面临潜在的网络攻击。因此，在运行本地 SSE 服务器时，建议仅绑定到 localhost（`127.0.0.1`）而非所有接口（`0.0.0.0`）。
 
-For further guidance, see the [official MCP documentation](https://modelcontextprotocol.io/docs/concepts/transports#security-considerations).
+更多指导请参见[官方 MCP 文档](https://modelcontextprotocol.io/docs/concepts/transports#security-considerations)。
 
-## Frequently asked questions
+## 常见问题
 
-### When to use an API key for authentication?
+### 何时使用 API 密钥进行认证？
 
-The use of an API key depends on the operating mode of your MCP server. 
+API 密钥的使用取决于您的 MCP 服务器运行模式。
 
-- **Self-host mode** (default):  
-  When starting the MCP server in self-host mode, you should provide an API key when launching it to authenticate it with the RAGFlow server:  
-  - If launching from source, include the API key in the command. 
-  - If launching from Docker, update the API key in **docker/docker-compose.yml**.
-- **Host mode**:  
-  If your RAGFlow MCP server is working in host mode, include the API key in the `headers` of your client requests to authenticate your client with the RAGFlow server. An example is available [here](https://github.com/infiniflow/ragflow/blob/main/mcp/client/client.py).
+- **自托管模式**（默认）：
+  以自托管模式启动 MCP 服务器时，应在启动时提供 API 密钥以认证其与 RAGFlow 服务器：
+  - 如果从源码启动，请在命令中包含 API 密钥。
+  - 如果通过 Docker 启动，请在 **docker/docker-compose.yml** 中更新 API 密钥。
+- **主机模式**：
+  如果 RAGFlow MCP 服务器在主机模式下工作，请在客户端请求的 `headers` 中包含 API 密钥以认证客户端与 RAGFlow 服务器。[此处](https://github.com/infiniflow/ragflow/blob/main/mcp/client/client.py) 有一个示例。

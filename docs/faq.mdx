@@ -5,9 +5,9 @@ sidebar_custom_props: {
   sidebarIcon: LucideCircleQuestionMark
 }
 ---
-# FAQs
+# 常见问题
 
-Answers to questions about general features, troubleshooting, usage, and more.
+关于通用功能、故障排除、使用方法等问题的解答。
 
 ---
 
@@ -15,32 +15,32 @@ import TOCInline from '@theme/TOCInline';
 
 <TOCInline toc={toc} />
 
-## General features
+## 通用功能
 
 ---
 
-### What sets RAGFlow apart from other RAG products?
+### RAGFlow 与其他 RAG 产品有何不同？
 
-The "garbage in garbage out" status quo remains unchanged despite the fact that LLMs have advanced Natural Language Processing (NLP) significantly. In its response, RAGFlow introduces two unique features compared to other Retrieval-Augmented Generation (RAG) products.
+尽管 LLM 极大推动了自然语言处理（NLP）的发展，但"垃圾进垃圾出"的现状仍未改变。在应对这一问题上，RAGFlow 相比其他检索增强生成（RAG）产品引入了两个独特功能。
 
-- Fine-grained document parsing: Document parsing involves images and tables, with the flexibility for you to intervene as needed.
-- Traceable answers with reduced hallucinations: You can trust RAGFlow's responses as you can view the citations and references supporting them.
-
----
-
-### Which embedding models can be deployed locally?
-
-Starting from `v0.22.0`, we ship only the slim edition and no longer append the **-slim** suffix to the image tag.
+- 细粒度文档解析：文档解析涉及图片和表格，您可以根据需要灵活干预。
+- 可追溯答案，减少幻觉：您可以信任 RAGFlow 的回复，因为您可以查看支撑它们的引用和参考来源。
 
 ---
 
-### Where to find the version of RAGFlow? How to interpret it?
+### 哪些嵌入模型可以在本地部署？
 
-You can find the RAGFlow version number on the **System** page of the UI:
+从 `v0.22.0` 开始，我们仅发布精简版，不再在镜像标签后添加 **-slim** 后缀。
+
+---
+
+### 在哪里找到 RAGFlow 的版本？如何解读？
+
+您可以在 UI 的 **System** 页面找到 RAGFlow 版本号：
 
 ![Image](https://github.com/user-attachments/assets/20cf7213-2537-4e18-a88c-4dadf6228c6b)
 
-If you build RAGFlow from source, the version number is also in the system log:
+如果您从源码构建 RAGFlow，版本号也会出现在系统日志中：
 
 ```
         ____   ___    ______ ______ __
@@ -52,138 +52,138 @@ If you build RAGFlow from source, the version number is also in the system log:
 2025-02-18 10:10:43,835 INFO     1445658 RAGFlow version: v0.15.0-50-g6daae7f2
 ```
 
-Where:
+其中：
 
-- `v0.15.0`: The officially published release.
-- `50`: The number of git commits since the official release.
-- `g6daae7f2`: `g` is the prefix, and `6daae7f2` is the first seven characters of the current commit ID.
-
----
-
-### Why not use other open-source vector databases as the document engine?
-
-Currently, only Elasticsearch and [Infinity](https://github.com/infiniflow/infinity) meet the hybrid search requirements of RAGFlow. Most open-source vector databases have limited support for full-text search, and sparse embedding is not an alternative to full-text search. Additionally, these vector databases lack critical features essential to RAGFlow, such as phrase search and advanced ranking capabilities.
-
-These limitations led us to develop [Infinity](https://github.com/infiniflow/infinity), the AI-native database, from the ground up.
+- `v0.15.0`：正式发布的版本。
+- `50`：自正式发布以来的 git 提交次数。
+- `g6daae7f2`：`g` 是前缀，`6daae7f2` 是当前提交 ID 的前七位字符。
 
 ---
 
-### Differences between cloud.ragflow.io and a locally deployed open-source RAGFlow service?
+### 为什么不使用其他开源向量数据库作为文档引擎？
 
-cloud.ragflow.io demonstrates the capabilities of RAGFlow Enterprise. Its DeepDoc models are pre-trained using proprietary data and it offers much more sophisticated team permission controls. Essentially, cloud.ragflow.io serves as a preview of RAGFlow's forthcoming SaaS (Software as a Service) offering.
+目前，只有 Elasticsearch 和 [Infinity](https://github.com/infiniflow/infinity) 满足 RAGFlow 的混合搜索要求。大多数开源向量数据库对全文搜索的支持有限，而稀疏嵌入并不能替代全文搜索。此外，这些向量数据库缺乏 RAGFlow 所必需的关键功能，如短语搜索和高级排序能力。
 
-You can deploy an open-source RAGFlow service and call it from a Python client or through RESTful APIs. However, this is not supported on cloud.ragflow.io.
-
----
-
-### Why does it take longer for RAGFlow to parse a document than LangChain?
-
-We put painstaking effort into document pre-processing tasks like layout analysis, table structure recognition, and OCR (Optical Character Recognition) using our vision models. This contributes to the additional time required.
+这些局限性促使我们从零开始开发了 AI 原生数据库 [Infinity](https://github.com/infiniflow/infinity)。
 
 ---
 
-### Why does RAGFlow require more resources than other projects?
+### cloud.ragflow.io 与本地部署的开源 RAGFlow 服务之间的区别？
 
-RAGFlow has a number of built-in models for document structure parsing, which account for the additional computational resources.
+cloud.ragflow.io 展示了 RAGFlow 企业版的能力。其 DeepDoc 模型使用专有数据进行了预训练，并提供更精细的团队权限控制。本质上，cloud.ragflow.io 是 RAGFlow 即将推出的 SaaS（软件即服务）产品的预览。
 
----
-
-### Which architectures or devices does RAGFlow support?
-
-We officially support x86 CPU and nvidia GPU. While we also test RAGFlow on ARM64 platforms, we do not maintain RAGFlow Docker images for ARM. If you are on an ARM platform, follow [this guide](./develop/build_docker_image.mdx) to build a RAGFlow Docker image.
+您可以部署开源 RAGFlow 服务并通过 Python 客户端或 RESTful API 调用它。但是，cloud.ragflow.io 不支持此功能。
 
 ---
 
-### Do you offer an API for integration with third-party applications?
+### 为什么 RAGFlow 解析文档比 LangChain 耗时更长？
 
-The corresponding APIs are now available. See the [RAGFlow HTTP API Reference](./references/http_api_reference.md) or the [RAGFlow Python API Reference](./references/python_api_reference.md) for more information.
-
----
-
-### Do you support stream output?
-
-Yes, we do. Stream output is enabled by default in the chat assistant and agent. Note that you cannot disable stream output via RAGFlow's UI. To disable stream output in responses, use RAGFlow's Python or RESTful APIs:
-
-Python:
-
-- [Create chat completion](./references/python_api_reference.md#create-chat-completion)
-- [Converse with chat assistant](./references/python_api_reference.md#converse-with-chat-assistant)
-- [Converse with agent](./references/python_api_reference.md#converse-with-agent)
-
-RESTful:
-
-- [Create chat completion](./references/http_api_reference.md#create-chat-completion)
-- [Converse with chat assistant](./references/http_api_reference.md#converse-with-chat-assistant)
-- [Converse with agent](./references/http_api_reference.md#converse-with-agent)
+我们在文档预处理任务上投入了大量精力，包括使用我们的视觉模型进行布局分析、表格结构识别和 OCR（光学字符识别）。这导致了额外的处理时间。
 
 ---
 
-### Do you support sharing dialogue through URL?
+### 为什么 RAGFlow 比其他项目需要更多资源？
 
-No, this feature is not supported.
-
----
-
-### Do you support multiple rounds of dialogues, referencing previous dialogues as context for the current query?
-
-Yes, we support enhancing user queries based on existing context of an ongoing conversation:
-
-1. On the **Chat** page, hover over the desired assistant and select **Edit**.
-2. In the **Chat Configuration** popup, click the **Prompt engine** tab.
-3. Switch on **Multi-turn optimization** to enable this feature.
+RAGFlow 内置了多个文档结构解析模型，这导致了额外的计算资源消耗。
 
 ---
 
-### Key differences between AI search and chat?
+### RAGFlow 支持哪些架构或设备？
 
-- **AI search**: This is a single-turn AI conversation using a predefined retrieval strategy (a hybrid search of weighted keyword similarity and weighted vector similarity) and the system's default chat model. It does not involve advanced RAG strategies like knowledge graph, auto-keyword, or auto-question. Retrieved chunks will be listed below the chat model's response.
-- **AI chat**: This is a multi-turn AI conversation where you can define your retrieval strategy (a weighted reranking score can be used to replace the weighted vector similarity in a hybrid search) and choose your chat model. In an AI chat, you can configure advanced RAG strategies, such as knowledge graphs, auto-keyword, and auto-question, for your specific case. Retrieved chunks are not displayed along with the answer.
-
-When debugging your chat assistant, you can use AI search as a reference to verify your model settings and retrieval strategy.
+我们官方支持 x86 CPU 和 Nvidia GPU。我们也在 ARM64 平台上测试 RAGFlow，但我们不维护 ARM 架构的 RAGFlow Docker 镜像。如果您使用的是 ARM 平台，请按照[本指南](./develop/build_docker_image.mdx)构建 RAGFlow Docker 镜像。
 
 ---
 
-## Troubleshooting
+### 是否提供用于集成第三方应用的 API？
+
+相关 API 现已可用。请参阅 [RAGFlow HTTP API 参考](./references/http_api_reference.md) 或 [RAGFlow Python API 参考](./references/python_api_reference.md) 了解更多信息。
 
 ---
 
-### Get a `Request error 404: undefined` when upgrading to v0.25.4
+### 是否支持流式输出？
 
-To resolve this issue, do either of the following:
+是的，我们支持。流式输出在聊天助手和 Agent 中默认启用。请注意，您无法通过 RAGFlow 的 UI 禁用流式输出。要在响应中禁用流式输出，请使用 RAGFlow 的 Python 或 RESTful API：
 
-- Pull the latest source code from the [main branch](https://github.com/infiniflow/ragflow), then pull and start the v0.25.4 image.
-- Update `RAGFLOW_IMAGE` from `infiniflow/ragflow:latest` to `infiniflow/ragflow:v0.25.4` in the [.env file](https://github.com/infiniflow/ragflow/blob/main/docker/.env), then restart the service.
+Python：
 
-### How to build the RAGFlow image from scratch?
+- [创建聊天补全](./references/python_api_reference.md#create-chat-completion)
+- [与聊天助手对话](./references/python_api_reference.md#converse-with-chat-assistant)
+- [与 Agent 对话](./references/python_api_reference.md#converse-with-agent)
 
-See [Build a RAGFlow Docker image](./develop/build_docker_image.mdx).
+RESTful：
+
+- [创建聊天补全](./references/http_api_reference.md#create-chat-completion)
+- [与聊天助手对话](./references/http_api_reference.md#converse-with-chat-assistant)
+- [与 Agent 对话](./references/http_api_reference.md#converse-with-agent)
 
 ---
 
-### Cannot access https://huggingface.co
+### 是否支持通过 URL 分享对话？
 
-A locally deployed RAGFlow downloads OCR models from [Huggingface website](https://huggingface.co) by default. If your machine is unable to access this site, the following error occurs and PDF parsing fails:
+不支持此功能。
+
+---
+
+### 是否支持多轮对话，引用之前的对话作为当前查询的上下文？
+
+是的，我们支持基于正在进行的对话的现有上下文来增强用户查询：
+
+1. 在 **Chat** 页面，将鼠标悬停在所需的助手上，选择 **Edit**。
+2. 在 **Chat Configuration** 弹出窗口中，点击 **Prompt engine** 选项卡。
+3. 打开 **Multi-turn optimization** 以启用此功能。
+
+---
+
+### AI 搜索和聊天的关键区别是什么？
+
+- **AI 搜索**：这是单轮 AI 对话，使用预定义的检索策略（加权关键词相似度与加权向量相似度的混合搜索）和系统默认的聊天模型。它不涉及高级 RAG 策略，如知识图谱、自动关键词或自动问题。检索到的分块将显示在聊天模型回复的下方。
+- **AI 聊天**：这是多轮 AI 对话，您可以定义自己的检索策略（可以用加权重排序得分替代混合搜索中的加权向量相似度），并选择您的聊天模型。在 AI 聊天中，您可以针对具体场景配置高级 RAG 策略，如知识图谱、自动关键词和自动问题。检索到的分块不会与答案一起显示。
+
+在调试聊天助手时，您可以将 AI 搜索作为参考，用于验证您的模型设置和检索策略。
+
+---
+
+## 故障排除
+
+---
+
+### 升级到 v0.25.4 时出现 `Request error 404: undefined`
+
+要解决此问题，请执行以下任一操作：
+
+- 从 [main 分支](https://github.com/infiniflow/ragflow) 拉取最新源码，然后拉取并启动 v0.25.4 镜像。
+- 在 [.env 文件](https://github.com/infiniflow/ragflow/blob/main/docker/.env) 中将 `RAGFLOW_IMAGE` 从 `infiniflow/ragflow:latest` 更新为 `infiniflow/ragflow:v0.25.4`，然后重启服务。
+
+### 如何从零开始构建 RAGFlow 镜像？
+
+请参见[构建 RAGFlow Docker 镜像](./develop/build_docker_image.mdx)。
+
+---
+
+### 无法访问 https://huggingface.co
+
+本地部署的 RAGFlow 默认从 [Huggingface 网站](https://huggingface.co) 下载 OCR 模型。如果您的机器无法访问该网站，会出现以下错误且 PDF 解析失败：
 
 ```
 FileNotFoundError: [Errno 2] No such file or directory: '/root/.cache/huggingface/hub/models--InfiniFlow--deepdoc/snapshots/be0c1e50eef6047b412d1800aa89aba4d275f997/ocr.res'
 ```
 
-To fix this issue, use https://hf-mirror.com instead:
+要修复此问题，改用 https://hf-mirror.com：
 
-1. Stop all containers and remove all related resources:
+1. 停止所有容器并移除所有相关资源：
 
    ```bash
    cd ragflow/docker/
    docker compose down
    ```
 
-2. Uncomment the following line in **ragflow/docker/.env**:
+2. 取消注释 **ragflow/docker/.env** 中的以下行：
 
    ```
    # HF_ENDPOINT=https://hf-mirror.com
    ```
 
-3. Start up the server:
+3. 启动服务器：
 
    ```bash
    docker compose up -d
@@ -193,16 +193,16 @@ To fix this issue, use https://hf-mirror.com instead:
 
 ### `Fail to access model(Ollama/xxxxx)`
 
-Ollama may time out or fail during its first model load due to memory constraints or out-of-memory (OOM). It is best to test your local model in isolation first. If sharing hardware with other services, memory exhaustion is likely. To resolve this, switch to a smaller model or increase RAM.
+Ollama 在首次加载模型时可能因内存限制或内存不足（OOM）超时或失败。建议先单独测试您的本地模型。如果与其他服务共享硬件，很可能出现内存耗尽。要解决此问题，请换用更小的模型或增加 RAM。
 
 ---
 
 ### `MaxRetryError: HTTPSConnectionPool(host='hf-mirror.com', port=443)`
 
-This error suggests that you do not have Internet access or are unable to connect to hf-mirror.com. Try the following:
+此错误表明您没有互联网访问权限或无法连接到 hf-mirror.com。请尝试以下操作：
 
-1. Manually download the resource files from [huggingface.co/InfiniFlow/deepdoc](https://huggingface.co/InfiniFlow/deepdoc) to your local folder **~/deepdoc**.
-2. Add a volumes to **docker-compose.yml**, for example:
+1. 从 [huggingface.co/InfiniFlow/deepdoc](https://huggingface.co/InfiniFlow/deepdoc) 手动下载资源文件到本地文件夹 **~/deepdoc**。
+2. 在 **docker-compose.yml** 中添加卷挂载，例如：
 
    ```
    - ~/deepdoc:/ragflow/rag/res/deepdoc
@@ -212,13 +212,13 @@ This error suggests that you do not have Internet access or are unable to connec
 
 ### `RuntimeError: Unable to start Tika server.`
 
-This error is almost always caused by Java not being installed or not accessible in the environment. See [here](https://github.com/infiniflow/ragflow/issues/13194) for detailed instructions.
+此错误几乎总是由于 Java 未安装或在环境中不可访问导致的。请参见[此处](https://github.com/infiniflow/ragflow/issues/13194)获取详细说明。
 
 ---
 
 ### `Cannot stat '/etc/nginx/conf.d/ragflow.conf.python': No such file or directory`
 
-To resolve this, either download the missing file from the corresponding tag on [GitHub](https://github.com/infiniflow/ragflow) or update `~/ragflow/docker/docker-compose.yml` as follows: 
+要解决此问题，请从 [GitHub](https://github.com/infiniflow/ragflow) 上的对应 tag 下载缺失的文件，或按如下方式更新 `~/ragflow/docker/docker-compose.yml`：
 
 ![](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/docker-compose_missing.jpg)
 
@@ -226,7 +226,7 @@ To resolve this, either download the missing file from the corresponding tag on 
 
 ### `WARNING: can't find /ragflow/rag/res/borker.tm`
 
-Ignore this warning and continue. All system warnings can be ignored.
+忽略此警告并继续。所有系统警告都可以忽略。
 
 ---
 
@@ -234,9 +234,9 @@ Ignore this warning and continue. All system warnings can be ignored.
 
 ![anomaly](https://github.com/infiniflow/ragflow/assets/93570324/beb7ad10-92e4-4a58-8886-bfb7cbd09e5d)
 
-You will not log in to RAGFlow unless the server is fully initialized. Run `docker logs -f docker-ragflow-cpu-1`.
+除非服务器完全初始化，否则您将无法登录 RAGFlow。运行 `docker logs -f docker-ragflow-cpu-1`。
 
-*The server is successfully initialized, if your system displays the following:*
+*如果系统显示以下内容，则表示服务器已成功初始化：*
 
 ```
      ____   ___    ______ ______ __
@@ -255,35 +255,35 @@ You will not log in to RAGFlow unless the server is fully initialized. Run `dock
 
 ### `Realtime synonym is disabled, since no redis connection`
 
-Ignore this warning and continue. All system warnings can be ignored.
+忽略此警告并继续。所有系统警告都可以忽略。
 
 ![](https://github.com/infiniflow/ragflow/assets/93570324/ef5a6194-084a-4fe3-bdd5-1c025b40865c)
 
 ---
 
-### Why does my document parsing stall at under one percent?
+### 为什么我的文档解析卡在不到百分之一？
 
 ![stall](https://github.com/infiniflow/ragflow/assets/93570324/3589cc25-c733-47d5-bbfc-fedb74a3da50)
 
-Click the red cross beside the 'parsing status' bar, then restart the parsing process to see if the issue remains. If the issue persists and your RAGFlow is deployed locally, try the following:
+点击"解析状态"栏旁边的红色叉号，然后重新启动解析过程，看看问题是否仍然存在。如果问题持续且您的 RAGFlow 是本地部署的，请尝试以下操作：
 
-1. Check the log of your RAGFlow server to see if it is running properly:
+1. 检查 RAGFlow 服务器日志，确认其是否正常运行：
 
    ```bash
    docker logs -f docker-ragflow-cpu-1
    ```
 
-2. Check if the **task_executor.py** process exists.
-3. Check if your RAGFlow server can access hf-mirror.com or huggingface.com.
+2. 检查 **task_executor.py** 进程是否存在。
+3. 检查 RAGFlow 服务器是否可以访问 hf-mirror.com 或 huggingface.com。
 
 ---
 
-### Why does my pdf parsing stall near completion, while the log does not show any error?
+### 为什么我的 PDF 解析卡在接近完成，而日志没有显示任何错误？
 
-Click the red cross beside the 'parsing status' bar, then restart the parsing process to see if the issue remains. If the issue persists and your RAGFlow is deployed locally, the parsing process is likely killed due to insufficient RAM. Try increasing your memory allocation by increasing the `MEM_LIMIT` value in **docker/.env**.
+点击"解析状态"栏旁边的红色叉号，然后重新启动解析过程，看看问题是否仍然存在。如果问题持续且您的 RAGFlow 是本地部署的，解析过程很可能因内存不足而被终止。尝试通过增加 **docker/.env** 中的 `MEM_LIMIT` 值来增加内存分配。
 
 :::note
-Ensure that you restart up your RAGFlow server for your changes to take effect!
+请确保重启 RAGFlow 服务器以使更改生效！
 
 ```bash
 docker compose stop
@@ -301,11 +301,11 @@ docker compose up -d
 
 ### `Index failure`
 
-An index failure usually indicates an unavailable Elasticsearch service.
+索引失败通常表示 Elasticsearch 服务不可用。
 
 ---
 
-### How to check the log of RAGFlow?
+### 如何查看 RAGFlow 的日志？
 
 ```bash
 tail -f ragflow/docker/ragflow-logs/*.log
@@ -313,15 +313,15 @@ tail -f ragflow/docker/ragflow-logs/*.log
 
 ---
 
-### How to check the status of each component in RAGFlow?
+### 如何检查 RAGFlow 各组件的状态？
 
-1. Check the status of the Elasticsearch Docker container:
+1. 检查 Elasticsearch Docker 容器的状态：
 
    ```bash
    $ docker ps
    ```
 
-   *The following is an example result:*
+   *以下是示例结果：*
 
    ```bash
    5bc45806b680   infiniflow/ragflow:latest     "./entrypoint.sh"        11 hours ago   Up 11 hours               0.0.0.0:80->80/tcp, :::80->80/tcp, 0.0.0.0:443->443/tcp, :::443->443/tcp, 0.0.0.0:9380->9380/tcp, :::9380->9380/tcp   docker-ragflow-cpu-1
@@ -330,169 +330,169 @@ tail -f ragflow/docker/ragflow-logs/*.log
    cd29bcb254bc   quay.io/minio/minio:RELEASE.2023-12-20T01-00-02Z       "/usr/bin/docker-ent…"   2 weeks ago    Up 11 hours      0.0.0.0:9001->9001/tcp, :::9001->9001/tcp, 0.0.0.0:9000->9000/tcp, :::9000->9000/tcp     ragflow-minio
    ```
 
-2. Follow [this document](./guides/run_health_check.md) to check the health status of the Elasticsearch service.
+2. 按照[本文档](./guides/run_health_check.md)检查 Elasticsearch 服务的健康状态。
 
-:::danger IMPORTANT
-The status of a Docker container status does not necessarily reflect the status of the service. You may find that your services are unhealthy even when the corresponding Docker containers are up running. Possible reasons for this include network failures, incorrect port numbers, or DNS issues.
+:::danger 重要
+Docker 容器的状态并不一定反映服务的状态。您可能会发现即使对应的 Docker 容器正在运行，服务也不健康。可能的原因包括网络故障、端口号错误或 DNS 问题。
 :::
 
 ---
 
 ### `Exception: Can't connect to ES cluster`
 
-1. Check the status of the Elasticsearch Docker container:
+1. 检查 Elasticsearch Docker 容器的状态：
 
    ```bash
    $ docker ps
    ```
 
-   *The status of a healthy Elasticsearch component should look as follows:*
+   *健康的 Elasticsearch 组件状态应如下所示：*
 
    ```
    91220e3285dd   docker.elastic.co/elasticsearch/elasticsearch:8.11.3   "/bin/tini -- /usr/l…"   11 hours ago   Up 11 hours (healthy)     9300/tcp, 0.0.0.0:9200->9200/tcp, :::9200->9200/tcp           ragflow-es-01
    ```
 
-2. Follow [this document](./guides/run_health_check.md) to check the health status of the Elasticsearch service.
+2. 按照[本文档](./guides/run_health_check.md)检查 Elasticsearch 服务的健康状态。
 
-   :::danger IMPORTANT
-   The status of a Docker container status does not necessarily reflect the status of the service. You may find that your services are unhealthy even when the corresponding Docker containers are up running. Possible reasons for this include network failures, incorrect port numbers, or DNS issues.
+   :::danger 重要
+   Docker 容器的状态并不一定反映服务的状态。您可能会发现即使对应的 Docker 容器正在运行，服务也不健康。可能的原因包括网络故障、端口号错误或 DNS 问题。
    :::
 
-3. If your container keeps restarting, ensure `vm.max_map_count` >= 262144 as per [this README](https://github.com/infiniflow/ragflow?tab=readme-ov-file#-start-up-the-server). Updating the `vm.max_map_count` value in **/etc/sysctl.conf** is required, if you wish to keep your change permanent. Note that this configuration works only for Linux.
+3. 如果容器不断重启，请确保 `vm.max_map_count` >= 262144，如[此 README](https://github.com/infiniflow/ragflow?tab=readme-ov-file#-start-up-the-server) 所述。如果希望更改永久生效，需要在 **/etc/sysctl.conf** 中更新 `vm.max_map_count` 值。请注意，此配置仅适用于 Linux。
 
 ---
 
-### Can't start ES container and get `Elasticsearch did not exit normally`
+### 无法启动 ES 容器，提示 `Elasticsearch did not exit normally`
 
-This is because you forgot to update the `vm.max_map_count` value in **/etc/sysctl.conf** and your change to this value was reset after a system reboot.
+这是因为您忘记在 **/etc/sysctl.conf** 中更新 `vm.max_map_count` 值，而您对该值的更改在系统重启后被重置了。
 
 ---
 
 ### `{"data":null,"code":100,"message":"<NotFound '404: Not Found'>"}`
 
-Your IP address or port number may be incorrect. If you are using the default configurations, enter `http://<IP_OF_YOUR_MACHINE>` (**NOT 9380, AND NO PORT NUMBER REQUIRED!**) in your browser. This should work.
+您的 IP 地址或端口号可能不正确。如果您使用默认配置，请在浏览器中输入 `http://<IP_OF_YOUR_MACHINE>`（**不是 9380，也不需要端口号！**）。这样应该可以正常工作。
 
 ---
 
 ### `Ollama - Mistral instance running at 127.0.0.1:11434 but cannot add Ollama as model in RagFlow`
 
-A correct Ollama IP address and port is crucial to adding models to Ollama:
+正确的 Ollama IP 地址和端口对于将模型添加到 Ollama 至关重要：
 
-- If you are on cloud.ragflow.io, ensure that the server hosting Ollama has a publicly accessible IP address. Note that 127.0.0.1 is not a publicly accessible IP address.
-- If you deploy RAGFlow locally, ensure that Ollama and RAGFlow are in the same LAN and can communicate with each other.
+- 如果您使用的是 cloud.ragflow.io，请确保托管 Ollama 的服务器具有可公开访问的 IP 地址。请注意，127.0.0.1 不是可公开访问的 IP 地址。
+- 如果您在本地部署 RAGFlow，请确保 Ollama 和 RAGFlow 在同一局域网内，并可以相互通信。
 
-See [Deploy a local LLM](./guides/models/deploy_local_llm.mdx) for more information.
+请参见[部署本地 LLM](./guides/models/deploy_local_llm.mdx) 了解更多信息。
 
 ---
 
-### Do you offer examples of using DeepDoc to parse PDF or other files?
+### 是否提供使用 DeepDoc 解析 PDF 或其他文件的示例？
 
-Yes, we do. See the Python files under the **rag/app** folder.
+是的，我们提供。请参见 **rag/app** 文件夹下的 Python 文件。
 
 ---
 
 ### `FileNotFoundError: [Errno 2] No such file or directory`
 
-1. Check the status of the MinIO Docker container:
+1. 检查 MinIO Docker 容器的状态：
 
    ```bash
    $ docker ps
    ```
 
-   *The status of a healthy Elasticsearch component should look as follows:*
+   *健康的 MinIO 组件状态应如下所示：*
 
    ```bash
    cd29bcb254bc   quay.io/minio/minio:RELEASE.2023-12-20T01-00-02Z       "/usr/bin/docker-ent…"   2 weeks ago    Up 11 hours      0.0.0.0:9001->9001/tcp, :::9001->9001/tcp, 0.0.0.0:9000->9000/tcp, :::9000->9000/tcp     ragflow-minio
    ```
 
-2. Follow [this document](./guides/run_health_check.md) to check the health status of the Elasticsearch service.
+2. 按照[本文档](./guides/run_health_check.md)检查 Elasticsearch 服务的健康状态。
 
-:::danger IMPORTANT
-The status of a Docker container status does not necessarily reflect the status of the service. You may find that your services are unhealthy even when the corresponding Docker containers are up running. Possible reasons for this include network failures, incorrect port numbers, or DNS issues.
+:::danger 重要
+Docker 容器的状态并不一定反映服务的状态。您可能会发现即使对应的 Docker 容器正在运行，服务也不健康。可能的原因包括网络故障、端口号错误或 DNS 问题。
 :::
 
 ---
 
-## Usage
+## 使用方法
 
 ---
 
-### How to run RAGFlow with a locally deployed LLM?
+### 如何使用本地部署的 LLM 运行 RAGFlow？
 
-You can use Ollama or Xinference to deploy local LLM. See [here](./guides/models/deploy_local_llm.mdx) for more information.
+您可以使用 Ollama 或 Xinference 部署本地 LLM。请参见[此处](./guides/models/deploy_local_llm.mdx)了解更多信息。
 
 ---
 
-### How to add an LLM that is not supported?
+### 如何添加不受支持的 LLM？
 
-If your model is not currently supported but has APIs compatible with those of OpenAI, click **OpenAI-API-Compatible** on the **Model providers** page to configure your model:
+如果您的模型目前不受支持，但其 API 与 OpenAI 的 API 兼容，请在 **Model providers** 页面点击 **OpenAI-API-Compatible** 来配置您的模型：
 
 ![openai-api-compatible](https://github.com/user-attachments/assets/b1e964f2-b86e-41af-8528-fd8a96dc5f6f)
 
 ---
 
-### How to integrate RAGFlow with Ollama?
+### 如何将 RAGFlow 与 Ollama 集成？
 
-- If RAGFlow is locally deployed, ensure that your RAGFlow and Ollama are in the same LAN.
-- If you are using our online demo, ensure that the IP address of your Ollama server is public and accessible.
+- 如果 RAGFlow 是本地部署的，请确保 RAGFlow 和 Ollama 在同一局域网内。
+- 如果您使用的是在线演示版，请确保 Ollama 服务器的 IP 地址是公开且可访问的。
 
-See [here](./guides/models/deploy_local_llm.mdx) for more information.
+请参见[此处](./guides/models/deploy_local_llm.mdx)了解更多信息。
 
 ---
 
-### How to change the file size limit?
+### 如何更改文件大小限制？
 
-For a locally deployed RAGFlow: the total file size limit per upload is 1GB, with a batch upload limit of 32 files. There is no cap on the total number of files per account. To update this 1GB file size limit:
+对于本地部署的 RAGFlow：每次上传的总文件大小限制为 1GB，批量上传限制为 32 个文件。每个账户的文件总数没有上限。要更新此 1GB 文件大小限制：
 
-- In **docker/.env**, uncomment `# MAX_CONTENT_LENGTH=1073741824`, adjust the value as needed, and note that `1073741824` represents 1GB in bytes.
-- If you update the value of `MAX_CONTENT_LENGTH` in **docker/.env**, ensure that you update `client_max_body_size` in **nginx/nginx.conf** accordingly.
+- 在 **docker/.env** 中，取消注释 `# MAX_CONTENT_LENGTH=1073741824`，根据需要调整值，注意 `1073741824` 表示 1GB（字节）。
+- 如果您在 **docker/.env** 中更新了 `MAX_CONTENT_LENGTH` 的值，请确保在 **nginx/nginx.conf** 中相应更新 `client_max_body_size`。
 
-:::tip NOTE
-It is not recommended to manually change the 32-file batch upload limit. However, if you use RAGFlow's HTTP API or Python SDK to upload files, the 32-file batch upload limit is automatically removed.
+:::tip 注意
+不建议手动更改 32 个文件的批量上传限制。但是，如果您使用 RAGFlow 的 HTTP API 或 Python SDK 上传文件，32 个文件的批量上传限制会自动取消。
 :::
 
 ---
 
 ### `Error: Range of input length should be [1, 30000]`
 
-This error occurs because there are too many chunks matching your search criteria. Try reducing the **TopN** and increasing **Similarity threshold** to fix this issue:
+此错误是因为匹配搜索条件的分块过多。尝试减少 **TopN** 并提高 **Similarity threshold** 来修复此问题：
 
-1. Click **Chat** in the middle top of the page.
-2. Right-click the desired conversation > **Edit** > **Prompt engine**
-3. Reduce the **TopN** and/or raise **Similarity threshold**.
-4. Click **OK** to confirm your changes.
+1. 点击页面中上方的 **Chat**。
+2. 右键点击所需对话 > **Edit** > **Prompt engine**
+3. 减少 **TopN** 和/或提高 **Similarity threshold**。
+4. 点击 **OK** 确认更改。
 
 ![topn](https://github.com/infiniflow/ragflow/assets/93570324/7ec72ab3-0dd2-4cff-af44-e2663b67b2fc)
 
 ---
 
-### How to get an API key for integration with third-party applications?
+### 如何获取用于集成第三方应用的 API 密钥？
 
-See [Acquire a RAGFlow API key](./develop/acquire_ragflow_api_key.md).
-
----
-
-### How to upgrade RAGFlow?
-
-See [Upgrade RAGFlow](./administrator/upgrade_ragflow.mdx) for more information.
+请参见[获取 RAGFlow API 密钥](./develop/acquire_ragflow_api_key.md)。
 
 ---
 
-### How to switch the document engine to Infinity?
+### 如何升级 RAGFlow？
 
-To switch your document engine from Elasticsearch to [Infinity](https://github.com/infiniflow/infinity):
+请参见[升级 RAGFlow](./administrator/upgrade_ragflow.mdx) 了解更多信息。
 
-1. Stop all running containers:
+---
+
+### 如何将文档引擎切换为 Infinity？
+
+要将文档引擎从 Elasticsearch 切换到 [Infinity](https://github.com/infiniflow/infinity)：
+
+1. 停止所有正在运行的容器：
 
    ```bash
    $ docker compose -f docker/docker-compose.yml down -v
    ```
-   :::caution WARNING
-   `-v` will delete all Docker container volumes, and the existing data will be cleared.
+   :::caution 警告
+   `-v` 将删除所有 Docker 容器卷，现有数据将被清空。
    :::
 
-2. In **docker/.env**, set `DOC_ENGINE=${DOC_ENGINE:-infinity}`
-3. Restart your Docker image:
+2. 在 **docker/.env** 中，设置 `DOC_ENGINE=${DOC_ENGINE:-infinity}`
+3. 重启 Docker 镜像：
 
    ```bash
    $ docker compose -f docker-compose.yml up -d
@@ -500,205 +500,205 @@ To switch your document engine from Elasticsearch to [Infinity](https://github.c
 
 ---
 
-### Where are my uploaded files stored in RAGFlow's image?
+### 上传的文件存储在 RAGFlow 镜像的哪里？
 
-All uploaded files are stored in Minio, RAGFlow's object storage solution. For instance, if you upload your file directly to a dataset, it is located at `<knowledgebase_id>/filename`.
-
----
-
-### How to tune batch size for document parsing and embedding?
-
-You can control the batch size for document parsing and embedding by setting the environment variables `DOC_BULK_SIZE` and `EMBEDDING_BATCH_SIZE`. Increasing these values may improve throughput for large-scale data processing, but will also increase memory usage. Adjust them according to your hardware resources.
+所有上传的文件存储在 MinIO（RAGFlow 的对象存储解决方案）中。例如，如果您直接将文件上传到数据集，它位于 `<knowledgebase_id>/filename`。
 
 ---
 
-### How to accelerate the question-answering speed of my chat assistant?
+### 如何调整文档解析和嵌入的批量大小？
 
-See [here](./guides/chat/best_practices/accelerate_question_answering.mdx).
+您可以通过设置环境变量 `DOC_BULK_SIZE` 和 `EMBEDDING_BATCH_SIZE` 来控制文档解析和嵌入的批量大小。增大这些值可能会提高大规模数据处理的吞吐量，但也会增加内存使用量。请根据您的硬件资源进行调整。
 
 ---
 
-### How to accelerate the question-answering speed of my Agent?
+### 如何加速聊天助手的问答速度？
 
-See [here](./guides/agent/best_practices/accelerate_agent_question_answering.md).
+请参见[此处](./guides/chat/best_practices/accelerate_question_answering.mdx)。
 
-### How to use MinerU to parse PDF documents?
+---
 
-From v0.22.0 onwards, RAGFlow includes MinerU (&ge; 2.6.3) as an optional PDF parser of multiple backends. Please note that RAGFlow acts only as a *remote client* for MinerU, calling the MinerU API to parse PDFs and reading the returned files. To use this feature:
+### 如何加速 Agent 的问答速度？
 
-1. Prepare a reachable MinerU API service (FastAPI server).
-2. In the **.env** file or from the **Model providers** page in the UI, configure RAGFlow as a remote client to MinerU:
-   - `MINERU_APISERVER`: The MinerU API endpoint (e.g., `http://mineru-host:8886`).
-   - `MINERU_BACKEND`: The MinerU backend:
-      - `"pipeline"` (default)
+请参见[此处](./guides/agent/best_practices/accelerate_agent_question_answering.md)。
+
+### 如何使用 MinerU 解析 PDF 文档？
+
+从 v0.22.0 起，RAGFlow 包含 MinerU (&ge; 2.6.3) 作为可选的多后端 PDF 解析器。请注意，RAGFlow 仅作为 MinerU 的*远程客户端*，调用 MinerU API 解析 PDF 并读取返回的文件。要使用此功能：
+
+1. 准备一个可访问的 MinerU API 服务（FastAPI 服务器）。
+2. 在 **.env** 文件中或从 UI 的 **Model providers** 页面，将 RAGFlow 配置为 MinerU 的远程客户端：
+   - `MINERU_APISERVER`：MinerU API 端点（例如 `http://mineru-host:8886`）。
+   - `MINERU_BACKEND`：MinerU 后端：
+      - `"pipeline"`（默认）
       - `"vlm-http-client"`
       - `"vlm-transformers"`
       - `"vlm-vllm-engine"`
       - `"vlm-mlx-engine"`
       - `"vlm-vllm-async-engine"`
-      - `"vlm-lmdeploy-engine"`.
-   - `MINERU_SERVER_URL`: (optional) The downstream vLLM HTTP server (e.g., `http://vllm-host:30000`). Applicable when `MINERU_BACKEND` is set to `"vlm-http-client"`.
-   - `MINERU_OUTPUT_DIR`: (optional) The local directory for holding the outputs of the MinerU API service (zip/JSON) before ingestion.
-   - `MINERU_DELETE_OUTPUT`: Whether to delete temporary output when a temporary directory is used:
-     - `1`: Delete.
-     - `0`: Retain.
-3. In the web UI, navigate to your dataset's **Configuration** page and find the **Ingestion pipeline** section:
-   - If you decide to use a chunking method from the **Built-in** dropdown, ensure it supports PDF parsing, then select **MinerU** from the **PDF parser** dropdown.
-   - If you use a custom ingestion pipeline instead, select **MinerU** in the **PDF parser** section of the **Parser** component.
+      - `"vlm-lmdeploy-engine"`。
+   - `MINERU_SERVER_URL`：（可选）下游 vLLM HTTP 服务器（例如 `http://vllm-host:30000`）。当 `MINERU_BACKEND` 设置为 `"vlm-http-client"` 时适用。
+   - `MINERU_OUTPUT_DIR`：（可选）用于存放 MinerU API 服务输出（zip/JSON）的本地目录。
+   - `MINERU_DELETE_OUTPUT`：是否在使用临时目录时删除临时输出：
+     - `1`：删除。
+     - `0`：保留。
+3. 在 Web UI 中，导航到数据集的 **Configuration** 页面，找到 **Ingestion pipeline** 部分：
+   - 如果您选择使用 **Built-in** 下拉菜单中的分块方法，请确保它支持 PDF 解析，然后从 **PDF parser** 下拉菜单中选择 **MinerU**。
+   - 如果您使用自定义导入流程，请在 **Parser** 组件的 **PDF parser** 部分选择 **MinerU**。
 
 :::note
-All MinerU environment variables are optional. When set, these values are used to auto-provision a MinerU OCR model for the tenant on first use. To avoid auto-provisioning, skip the environment variable settings and only configure MinerU from the **Model providers** page in the UI.
+所有 MinerU 环境变量都是可选的。设置后，这些值将用于在首次使用时为租户自动配置 MinerU OCR 模型。要避免自动配置，请跳过环境变量设置，仅从 UI 的 **Model providers** 页面配置 MinerU。
 :::
 
-:::caution WARNING
-Third-party visual models are marked **Experimental**, because we have not fully tested these models for the aforementioned data extraction tasks.
+:::caution 警告
+第三方视觉模型标记为**实验性**，因为我们尚未针对上述数据提取任务对这些模型进行全面测试。
 :::
 ---
 
-### How to configure MinerU-specific settings?
+### 如何配置 MinerU 特定的设置？
 
-The table below summarizes the most frequently used MinerU environment variables for remote MinerU:
+下表总结了远程 MinerU 最常用的环境变量：
 
-| Environment variable   | Description                        | Default                             | Example                                                                                         |
+| 环境变量 | 描述 | 默认值 | 示例 |
 | ---------------------- | ---------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `MINERU_APISERVER`     | URL of the MinerU API service      | _unset_                             | `MINERU_APISERVER=http://your-mineru-server:8886`                                              |
-| `MINERU_BACKEND`       | MinerU parsing backend             | `pipeline`                          | `MINERU_BACKEND=pipeline\|vlm-transformers\|vlm-vllm-engine\|vlm-mlx-engine\|vlm-vllm-async-engine\|vlm-http-client` |
-| `MINERU_SERVER_URL`    | URL of remote vLLM server (for `vlm-http-client`) | _unset_ | `MINERU_SERVER_URL=http://your-vllm-server-ip:30000`                                           |
-| `MINERU_OUTPUT_DIR`    | Directory for MinerU output files  | System-defined temporary directory  | `MINERU_OUTPUT_DIR=/home/ragflow/mineru/output`                                                |
-| `MINERU_DELETE_OUTPUT` | Whether to delete MinerU output directory when a temp dir is used | `1` (delete temp output) | `MINERU_DELETE_OUTPUT=0`                                                                       |
+| `MINERU_APISERVER` | MinerU API 服务的 URL | *未设置* | `MINERU_APISERVER=http://your-mineru-server:8886` |
+| `MINERU_BACKEND` | MinerU 解析后端 | `pipeline` | `MINERU_BACKEND=pipeline\|vlm-transformers\|vlm-vllm-engine\|vlm-mlx-engine\|vlm-vllm-async-engine\|vlm-http-client` |
+| `MINERU_SERVER_URL` | 远程 vLLM 服务器的 URL（用于 `vlm-http-client`） | *未设置* | `MINERU_SERVER_URL=http://your-vllm-server-ip:30000` |
+| `MINERU_OUTPUT_DIR` | MinerU 输出文件的目录 | 系统定义的临时目录 | `MINERU_OUTPUT_DIR=/home/ragflow/mineru/output` |
+| `MINERU_DELETE_OUTPUT` | 是否在使用临时目录时删除 MinerU 输出目录 | `1`（删除临时输出） | `MINERU_DELETE_OUTPUT=0` |
 
-1. Set `MINERU_APISERVER` to point RAGFlow to your MinerU API server.
-2. Set `MINERU_BACKEND` to specify a parsing backend.
-3. If using the `"vlm-http-client"` backend, set `MINERU_SERVER_URL` to your vLLM server's URL. MinerU API expects `backend=vlm-http-client` and `server_url=http://<server>:30000` in the request body.
-4. Set `MINERU_OUTPUT_DIR` to specify where RAGFlow stores MinerU API output; otherwise, a system temp directory is used.
-5. Set `MINERU_DELETE_OUTPUT` to `0` to keep MinerU's temp output (useful for debugging).
+1. 设置 `MINERU_APISERVER` 将 RAGFlow 指向您的 MinerU API 服务器。
+2. 设置 `MINERU_BACKEND` 指定解析后端。
+3. 如果使用 `"vlm-http-client"` 后端，请将 `MINERU_SERVER_URL` 设置为您的 vLLM 服务器 URL。MinerU API 期望请求体中包含 `backend=vlm-http-client` 和 `server_url=http://<server>:30000`。
+4. 设置 `MINERU_OUTPUT_DIR` 指定 RAGFlow 存储 MinerU API 输出的位置；否则将使用系统临时目录。
+5. 设置 `MINERU_DELETE_OUTPUT` 为 `0` 以保留 MinerU 的临时输出（调试时很有用）。
 
-:::tip NOTE
-For information about other environment variables natively supported by MinerU, see [here](https://opendatalab.github.io/MinerU/usage/cli_tools/#environment-variables-description).
+:::tip 注意
+有关 MinerU 原生支持的其他环境变量的信息，请参见[此处](https://opendatalab.github.io/MinerU/usage/cli_tools/#environment-variables-description)。
 :::
 
 ---
 
-### How to use MinerU with a vLLM server for document parsing?
+### 如何使用 MinerU 配合 vLLM 服务器进行文档解析？
 
-RAGFlow supports MinerU's `vlm-http-client` backend, enabling you to delegate document parsing tasks to a remote vLLM server while calling MinerU via HTTP. To configure:
+RAGFlow 支持 MinerU 的 `vlm-http-client` 后端，使您能够在通过 HTTP 调用 MinerU 的同时将文档解析任务委托给远程 vLLM 服务器。配置方法：
 
-1. Ensure a MinerU API service is reachable (for example `http://mineru-host:8886`).
-2. Set up or point to a vLLM HTTP server (for example `http://vllm-host:30000`).
-3. Configure the following in your **docker/.env** file (or your shell if running from source):
+1. 确保 MinerU API 服务可访问（例如 `http://mineru-host:8886`）。
+2. 设置或指向一个 vLLM HTTP 服务器（例如 `http://vllm-host:30000`）。
+3. 在 **docker/.env** 文件（或从源码运行时的 shell 中）配置以下内容：
    - `MINERU_APISERVER=http://mineru-host:8886`
    - `MINERU_BACKEND="vlm-http-client"`
    - `MINERU_SERVER_URL="http://vllm-host:30000"`
-   MinerU API calls expect `backend=vlm-http-client` and `server_url=http://<server>:30000` in the request body.
-4. Configure `MINERU_OUTPUT_DIR` / `MINERU_DELETE_OUTPUT` as desired to manage the returned zip/JSON before ingestion.
+   MinerU API 调用期望请求体中包含 `backend=vlm-http-client` 和 `server_url=http://<server>:30000`。
+4. 根据需要配置 `MINERU_OUTPUT_DIR` / `MINERU_DELETE_OUTPUT` 来管理返回的 zip/JSON 文件。
 
-:::tip NOTE
-When using the `vlm-http-client` backend, the RAGFlow server requires no GPU, only network connectivity. This enables cost-effective distributed deployment with multiple RAGFlow instances sharing one remote vLLM server.
+:::tip 注意
+使用 `vlm-http-client` 后端时，RAGFlow 服务器不需要 GPU，仅需网络连接。这可以实现经济高效的分布式部署，多个 RAGFlow 实例共享一个远程 vLLM 服务器。
 :::
 
-### How to use an external Docling Serve server for document parsing?
+### 如何使用外部 Docling Serve 服务器进行文档解析？
 
-RAGFlow supports Docling in two modes:
+RAGFlow 支持两种 Docling 模式：
 
-1. **Local Docling** (existing mode): install Docling in the RAGFlow runtime (`USE_DOCLING=true`) and parse in-process.
-2. **External Docling Serve** (remote mode): point RAGFlow to a Docling Serve endpoint.
+1. **本地 Docling**（现有模式）：在 RAGFlow 运行时安装 Docling（`USE_DOCLING=true`）并进程内解析。
+2. **外部 Docling Serve**（远程模式）：将 RAGFlow 指向 Docling Serve 端点。
 
-To enable remote mode, set:
+要启用远程模式，请设置：
 
 ```bash
 DOCLING_SERVER_URL=http://your-docling-serve-host:5001
 ```
 
-Behavior:
+行为说明：
 
-- When `DOCLING_SERVER_URL` is set, RAGFlow sends PDFs to Docling Serve using `/v1/convert/source` (and falls back to `/v1alpha/convert/source` for older servers).
-- When `DOCLING_SERVER_URL` is not set, RAGFlow uses local in-process Docling.
+- 当设置了 `DOCLING_SERVER_URL` 时，RAGFlow 使用 `/v1/convert/source` 将 PDF 发送到 Docling Serve（对于较旧的服务器，会回退到 `/v1alpha/convert/source`）。
+- 当未设置 `DOCLING_SERVER_URL` 时，RAGFlow 使用本地进程内 Docling。
 
-### How to use PaddleOCR for document parsing?
+### 如何使用 PaddleOCR 进行文档解析？
 
-From v0.24.0 onwards, RAGFlow includes PaddleOCR as an optional PDF parser. Please note that RAGFlow acts only as a *remote client* for PaddleOCR, calling the PaddleOCR API to parse PDFs and reading the returned files.
+从 v0.24.0 起，RAGFlow 包含 PaddleOCR 作为可选的 PDF 解析器。请注意，RAGFlow 仅作为 PaddleOCR 的*远程客户端*，调用 PaddleOCR API 解析 PDF 并读取返回的文件。
 
-There are two main ways to configure and use PaddleOCR in RAGFlow:
+在 RAGFlow 中配置和使用 PaddleOCR 主要有两种方式：
 
-#### 1. Using PaddleOCR Official API
+#### 1. 使用 PaddleOCR 官方 API
 
-This method uses PaddleOCR's official API service with an access token.
+此方法使用 PaddleOCR 的官方 API 服务及访问令牌。
 
-**Step 1: Configure RAGFlow**
-- **Via Environment Variables:**
+**第 1 步：配置 RAGFlow**
+- **通过环境变量：**
    ```bash
-   # In your docker/.env file:
+   # 在 docker/.env 文件中：
    PADDLEOCR_API_URL=https://your-paddleocr-api-endpoint
    PADDLEOCR_ALGORITHM=PaddleOCR-VL
    PADDLEOCR_ACCESS_TOKEN=your-access-token-here
    ```
 
-- **Via UI:**
-   - Navigate to **Model providers** page
-   - Add a new OCR model with factory type "PaddleOCR"
-   - Configure the following fields:
-      - **PaddleOCR API URL**: Your PaddleOCR API endpoint
-      - **PaddleOCR Algorithm**: Select the algorithm corresponding to the API endpoint
-      - **AI Studio Access Token**: Your access token for the PaddleOCR API
+- **通过 UI：**
+   - 导航到 **Model providers** 页面
+   - 添加一个新的 OCR 模型，厂商类型为 "PaddleOCR"
+   - 配置以下字段：
+      - **PaddleOCR API URL**：您的 PaddleOCR API 端点
+      - **PaddleOCR Algorithm**：选择与 API 端点对应的算法
+      - **AI Studio Access Token**：PaddleOCR API 的访问令牌
 
-**Step 2: Usage in Dataset Configuration**
-- In your dataset's **Configuration** page, find the **Ingestion pipeline** section
-- If using built-in chunking methods that support PDF parsing, select **PaddleOCR** from the **PDF parser** dropdown
-- If using custom ingestion pipeline, select **PaddleOCR** in the **Parser** component
+**第 2 步：在数据集配置中使用**
+- 在数据集的 **Configuration** 页面中，找到 **Ingestion pipeline** 部分
+- 如果使用支持 PDF 解析的内置分块方法，请从 **PDF parser** 下拉菜单中选择 **PaddleOCR**
+- 如果使用自定义导入流程，请在 **Parser** 组件中选择 **PaddleOCR**
 
-**Notes:**
-- To obtain the API URL, visit the [PaddleOCR official website](https://aistudio.baidu.com/paddleocr), click the **API** button, choose the example code for the specific algorithm you want to use (e.g., PaddleOCR-VL), and copy the `API_URL`.
-- Access tokens can be obtained from the [AI Studio platform](https://aistudio.baidu.com/account/accessToken).
-- This method requires internet connectivity to reach the official PaddleOCR API.
+**注意：**
+- 要获取 API URL，请访问 [PaddleOCR 官方网站](https://aistudio.baidu.com/paddleocr)，点击 **API** 按钮，选择您要使用的特定算法示例代码（例如 PaddleOCR-VL），并复制 `API_URL`。
+- 访问令牌可以从 [AI Studio 平台](https://aistudio.baidu.com/account/accessToken) 获取。
+- 此方法需要互联网连接以访问官方 PaddleOCR API。
 
-#### 2. Using Self-Hosted PaddleOCR Service
+#### 2. 使用自托管 PaddleOCR 服务
 
-This method allows you to deploy your own PaddleOCR service and use it without an access token.
+此方法允许您部署自己的 PaddleOCR 服务，无需访问令牌即可使用。
 
-**Step 1: Deploy PaddleOCR Service**
-Follow the [PaddleOCR serving documentation](https://www.paddleocr.ai/latest/en/version3.x/deployment/serving.html) to deploy your own service. For layout parsing, you can use an endpoint like:
+**第 1 步：部署 PaddleOCR 服务**
+按照 [PaddleOCR 服务文档](https://www.paddleocr.ai/latest/en/version3.x/deployment/serving.html) 部署您自己的服务。对于布局解析，您可以使用类似以下端点：
 
 ```bash
 http://localhost:8080/layout-parsing
 ```
 
-**Step 2: Configure RAGFlow**
-- **Via Environment Variables:**
+**第 2 步：配置 RAGFlow**
+- **通过环境变量：**
   ```bash
   PADDLEOCR_API_URL=http://localhost:8080/layout-parsing
   PADDLEOCR_ALGORITHM=PaddleOCR-VL
-  # No access token required for self-hosted service
+  # 自托管服务不需要访问令牌
   ```
 
-- **Via UI:**
-   - Navigate to **Model providers** page
-   - Add a new OCR model with factory type "PaddleOCR"
-   - Configure the following fields:
-      - **PaddleOCR API URL**: The endpoint of your deployed service
-      - **PaddleOCR Algorithm**: Select the algorithm corresponding to the deployed service
-      - **AI Studio Access Token**: Leave empty
+- **通过 UI：**
+   - 导航到 **Model providers** 页面
+   - 添加一个新的 OCR 模型，厂商类型为 "PaddleOCR"
+   - 配置以下字段：
+      - **PaddleOCR API URL**：部署服务的端点
+      - **PaddleOCR Algorithm**：选择与部署服务对应的算法
+      - **AI Studio Access Token**：留空
 
-**Step 3: Usage in Dataset Configuration**
-- In your dataset's **Configuration** page, find the **Ingestion pipeline** section
-- If using built-in chunking methods that support PDF parsing, select **PaddleOCR** from the **PDF parser** dropdown
-- If using custom ingestion pipeline, select **PaddleOCR** in the **Parser** component
+**第 3 步：在数据集配置中使用**
+- 在数据集的 **Configuration** 页面中，找到 **Ingestion pipeline** 部分
+- 如果使用支持 PDF 解析的内置分块方法，请从 **PDF parser** 下拉菜单中选择 **PaddleOCR**
+- 如果使用自定义导入流程，请在 **Parser** 组件中选择 **PaddleOCR**
 
-#### Environment Variables Summary
+#### 环境变量汇总
 
-| Environment Variable | Description | Default | Required |
+| 环境变量 | 描述 | 默认值 | 是否必需 |
 |---------------------|-------------|---------|----------|
-| `PADDLEOCR_API_URL` | PaddleOCR API endpoint URL | `""` | Yes, when using environment variables |
-| `PADDLEOCR_ALGORITHM` | Algorithm to use for parsing | `"PaddleOCR-VL"` | No |
-| `PADDLEOCR_ACCESS_TOKEN` | Access token for official API | `None` | Only when using official API |
+| `PADDLEOCR_API_URL` | PaddleOCR API 端点 URL | `""` | 使用环境变量时必需 |
+| `PADDLEOCR_ALGORITHM` | 用于解析的算法 | `"PaddleOCR-VL"` | 否 |
+| `PADDLEOCR_ACCESS_TOKEN` | 官方 API 的访问令牌 | `None` | 仅使用官方 API 时需要 |
 
-Environment variables can be used for auto-provisioning, but are not required if configuring via UI. When environment variables are set, these values are used to auto-provision a PaddleOCR model for the tenant on first use.
+环境变量可用于自动配置，但如果通过 UI 配置则不是必需的。设置环境变量后，这些值将用于在首次使用时为租户自动配置 PaddleOCR 模型。
 
 
-### How do I use Ollama with RAGFlow for local LLM inference?
+### 如何使用 Ollama 配合 RAGFlow 进行本地 LLM 推理？
 
-RAGFlow supports Ollama as a local model provider for private, offline inference.
+RAGFlow 支持 Ollama 作为本地模型供应商，用于私密的离线推理。
 
-**Step 1: Start Ollama and pull a model**
+**第 1 步：启动 Ollama 并拉取模型**
 
 ```bash
 export OLLAMA_HOST=0.0.0.0
@@ -706,12 +706,12 @@ ollama serve
 ollama pull llama3
 ```
 
-**Step 2: Add Ollama in RAGFlow**
+**第 2 步：在 RAGFlow 中添加 Ollama**
 
-1. Go to **Settings** > **Model providers** > **Ollama**.
-2. Set the Base URL to `http://host.docker.internal:11434` (Docker) or `http://localhost:11434` (bare-metal).
-3. Enter the model name (e.g., `llama3`) and click **Save**.
+1. 前往 **Settings** > **Model providers** > **Ollama**。
+2. 将 Base URL 设置为 `http://host.docker.internal:11434`（Docker）或 `http://localhost:11434`（裸机）。
+3. 输入模型名称（例如 `llama3`）并点击 **Save**。
 
-**Step 3: Use Ollama in your assistant**
+**第 3 步：在助手中使用 Ollama**
 
-- Open an assistant's **Configuration** page and select the Ollama model under **Chat model**.
+- 打开助手的 **Configuration** 页面，在 **Chat model** 下选择 Ollama 模型。

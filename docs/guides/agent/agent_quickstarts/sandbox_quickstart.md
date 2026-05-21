@@ -5,72 +5,72 @@ sidebar_custom_props: {
   categoryIcon: LucideCodesandbox
 }
 ---
-# Sandbox quickstart
+# Sandbox 快速入门
 
-A secure, pluggable code execution backend designed for RAGFlow and other applications requiring isolated code execution environments.
+一个安全、可插拔的代码执行后端，专为 RAGFlow 以及其他需要隔离代码执行环境的应用而设计。
 
-RAGFlow's `CodeExec` agent component depends on a sandbox provider to run Python and JavaScript code. Configure one of the providers below before using `CodeExec`.
+RAGFlow 的 `CodeExec` Agent 组件依赖 Sandbox 提供者来运行 Python 和 JavaScript 代码。在使用 `CodeExec` 之前，请先配置以下提供者之一。
 
-## Features: 
+## 功能特性：
 
-- Seamless RAGFlow Integration — Works out-of-the-box with the code component of RAGFlow.
-- High Security — Uses gVisor for syscall-level sandboxing to isolate execution.
-- Customisable Sandboxing — Modify seccomp profiles easily to tailor syscall restrictions.
-- Pluggable Runtime Support — Extendable to support any programming language runtime.
-- Developer Friendly — Quick setup with a convenient Makefile.
+- 无缝 RAGFlow 集成——与 RAGFlow 的 Code 组件开箱即用。
+- 高安全性——使用 gVisor 进行系统调用级沙箱隔离。
+- 可定制沙箱——轻松修改 seccomp 配置文件以定制系统调用限制。
+- 可插拔运行时支持——可扩展支持任何编程语言运行时。
+- 开发者友好——通过便捷的 Makefile 快速设置。
 
-## Architecture
+## 架构
 
-The architecture consists of isolated Docker base images for each supported language runtime, managed by the executor manager service. The executor manager orchestrates sandboxed code execution using gVisor for syscall interception and optional seccomp profiles for enhanced syscall filtering.
+该架构由各语言运行时的隔离 Docker 基础镜像组成，由 executor manager 服务统一管理。executor manager 使用 gVisor 进行系统调用拦截，并通过可选的 seccomp 配置文件增强系统调用过滤，编排沙箱化的代码执行。
 
-## Provider options
+## 提供者选项
 
-RAGFlow supports two sandbox provider types:
+RAGFlow 支持两种 Sandbox 提供者类型：
 
-- `self_managed`: Runs code inside Docker-managed sandbox containers. Use this for the standard RAGFlow sandbox deployment.
-- `local`: Runs code as local Python or Node.js subprocesses. Use this only in trusted development environments.
+- `self_managed`：在 Docker 管理的沙箱容器中运行代码。用于标准 RAGFlow Sandbox 部署。
+- `local`：作为本地 Python 或 Node.js 子进程运行代码。仅在受信任的开发环境中使用。
 
-## Prerequisites
+## 前提条件
 
-- Linux distribution compatible with gVisor.
-- gVisor installed and configured.
-- Docker version 25.0 or higher (API 1.44+). Ensure your executor manager image ships with Docker CLI `29.1.0` or higher to stay compatible with the latest Docker daemons.
-- Docker Compose version 2.26.1 or higher (similar to RAGFlow requirements).
-- uv package and project manager installed.
-- (Optional) GNU Make for simplified command-line management.
+- 与 gVisor 兼容的 Linux 发行版。
+- 已安装并配置 gVisor。
+- Docker 版本 25.0 或更高（API 1.44+）。确保 executor manager 镜像搭载 Docker CLI `29.1.0` 或更高版本，以与最新的 Docker 守护进程保持兼容。
+- Docker Compose 版本 2.26.1 或更高（与 RAGFlow 要求类似）。
+- uv 包和项目管理器已安装。
+- （可选）GNU Make，用于简化的命令行管理。
 
-:::tip NOTE
-The error message `client version 1.43 is too old. Minimum supported API version is 1.44` indicates that your executor manager image's built-in Docker CLI version is lower than `29.1.0` required by the Docker daemon in use.
+:::tip 注意
+错误信息 `client version 1.43 is too old. Minimum supported API version is 1.44` 表示 executor manager 镜像内置的 Docker CLI 版本低于当前 Docker 守护进程所需的 `29.1.0`。
 :::
 
-## Build Docker base images
+## 构建 Docker 基础镜像
 
-The sandbox uses isolated base images for secure containerized execution environments.
+Sandbox 使用隔离的基础镜像来提供安全的容器化执行环境。
 
-### Option 1: Build from source
+### 方案一：从源码构建
 
-Build the runtime base images:
+构建运行时基础镜像：
 
 ```bash
 docker build -t sandbox-base-python:latest ./sandbox_base_image/python
 docker build -t sandbox-base-nodejs:latest ./sandbox_base_image/nodejs
 ```
 
-Alternatively, build all base images at once using the Makefile:
+也可以使用 Makefile 一次性构建所有基础镜像：
 
 ```bash
 make build
 ```
 
-Build the executor manager image:
+构建 executor manager 镜像：
 
 ```bash
 docker build -t sandbox-executor-manager:latest ./executor_manager
 ```
 
-### Option 2: Pull base images from Docker Hub
+### 方案二：从 Docker Hub 拉取基础镜像
 
-If you do not need to customize runtime dependencies, pull the published base images and tag them with the names used by standalone Docker Compose:
+如果不需要自定义运行时依赖，可以拉取已发布的基础镜像并标记为独立 Docker Compose 使用的名称：
 
 ```bash
 docker pull infiniflow/sandbox-base-python:latest
@@ -80,92 +80,92 @@ docker tag infiniflow/sandbox-base-python:latest sandbox-base-python:latest
 docker tag infiniflow/sandbox-base-nodejs:latest sandbox-base-nodejs:latest
 ```
 
-Then restart the standalone sandbox services:
+然后重启独立 Sandbox 服务：
 
 ```bash
 docker compose -f docker-compose.yml down
 docker compose -f docker-compose.yml up -d
 ```
 
-## Running with RAGFlow 
+## 与 RAGFlow 一起运行
 
-1. Verify that gVisor is properly installed and operational.
+1. 验证 gVisor 已正确安装并可用。
 
-2. Configure the .env file located at docker/.env:
+2. 配置位于 `docker/.env` 的 .env 文件：
 
-- Set `SANDBOX_ENABLED=1`.
-- Set `SANDBOX_PROVIDER_TYPE=self_managed` or `SANDBOX_PROVIDER_TYPE=local`.
-- For `self_managed`, include `sandbox` in `COMPOSE_PROFILES`.
-- For `local`, uncomment and adjust the `SANDBOX_LOCAL_*` variables.
+- 设置 `SANDBOX_ENABLED=1`。
+- 设置 `SANDBOX_PROVIDER_TYPE=self_managed` 或 `SANDBOX_PROVIDER_TYPE=local`。
+- 对于 `self_managed`，在 `COMPOSE_PROFILES` 中包含 `sandbox`。
+- 对于 `local`，取消注释并调整 `SANDBOX_LOCAL_*` 变量。
 
-3. Add the following entry to your /etc/hosts file to resolve the executor manager service:
+3. 在 `/etc/hosts` 文件中添加以下条目以解析 executor manager 服务：
 
     ```bash
     127.0.0.1 es01 infinity mysql minio redis sandbox-executor-manager
     ```
 
-4. Start the RAGFlow service as usual.
+4. 照常启动 RAGFlow 服务。
 
-## Environment variables
+## 环境变量
 
-The variables in `docker/.env` are grouped by scope.
+`docker/.env` 中的变量按作用域分组。
 
-### Shared variables
+### 共享变量
 
-These variables apply to sandbox support in general:
+这些变量适用于 Sandbox 支持的通用设置：
 
-- `SANDBOX_ENABLED`: Enables sandbox support in RAGFlow.
-- `SANDBOX_PROVIDER_TYPE`: Selects the active provider. Supported values are `self_managed` and `local`.
-- `SANDBOX_HOST`: The executor manager host used by the self-managed provider and the legacy HTTP fallback.
-- `SANDBOX_ARTIFACT_BUCKET`: MinIO bucket used for files generated by sandbox code.
-- `SANDBOX_ARTIFACT_EXPIRE_DAYS`: Number of days before sandbox artifacts expire.
+- `SANDBOX_ENABLED`：在 RAGFlow 中启用 Sandbox 支持。
+- `SANDBOX_PROVIDER_TYPE`：选择活动提供者。支持的值为 `self_managed` 和 `local`。
+- `SANDBOX_HOST`：self-managed 提供者和传统 HTTP 回退使用的 executor manager 主机地址。
+- `SANDBOX_ARTIFACT_BUCKET`：用于存储 Sandbox 代码生成文件的 MinIO 存储桶。
+- `SANDBOX_ARTIFACT_EXPIRE_DAYS`：Sandbox 产物过期前的天数。
 
-### Self-managed variables
+### Self-managed 变量
 
-These variables apply when `SANDBOX_PROVIDER_TYPE=self_managed`:
+这些变量在 `SANDBOX_PROVIDER_TYPE=self_managed` 时生效：
 
-- `COMPOSE_PROFILES`: Must include `sandbox` to start `sandbox-executor-manager` with RAGFlow.
-- `SANDBOX_EXECUTOR_MANAGER_IMAGE`: Docker image for the executor manager service.
-- `SANDBOX_EXECUTOR_MANAGER_POOL_SIZE`: Number of Python and Node.js sandbox containers kept in the pool.
-- `SANDBOX_BASE_PYTHON_IMAGE`: Python runtime image used by executor-managed containers.
-- `SANDBOX_BASE_NODEJS_IMAGE`: Node.js runtime image used by executor-managed containers.
-- `SANDBOX_EXECUTOR_MANAGER_PORT`: Host port exposed by the executor manager.
-- `SANDBOX_ENABLE_SECCOMP`: Enables the optional seccomp profile for sandbox containers.
-- `SANDBOX_MAX_MEMORY`: Memory limit for each sandbox runtime container.
-- `SANDBOX_TIMEOUT`: Default execution timeout.
+- `COMPOSE_PROFILES`：必须包含 `sandbox` 才能与 RAGFlow 一起启动 `sandbox-executor-manager`。
+- `SANDBOX_EXECUTOR_MANAGER_IMAGE`：executor manager 服务的 Docker 镜像。
+- `SANDBOX_EXECUTOR_MANAGER_POOL_SIZE`：池中保持的 Python 和 Node.js Sandbox 容器数量。
+- `SANDBOX_BASE_PYTHON_IMAGE`：executor 管理的容器使用的 Python 运行时镜像。
+- `SANDBOX_BASE_NODEJS_IMAGE`：executor 管理的容器使用的 Node.js 运行时镜像。
+- `SANDBOX_EXECUTOR_MANAGER_PORT`：executor manager 暴露的宿主机端口。
+- `SANDBOX_ENABLE_SECCOMP`：为 Sandbox 容器启用可选的 seccomp 配置文件。
+- `SANDBOX_MAX_MEMORY`：每个 Sandbox 运行时容器的内存限制。
+- `SANDBOX_TIMEOUT`：默认执行超时时间。
 
-### Local variables
+### Local 变量
 
-These variables apply when `SANDBOX_PROVIDER_TYPE=local`:
+这些变量在 `SANDBOX_PROVIDER_TYPE=local` 时生效：
 
-- `SANDBOX_LOCAL_ENABLED`: Explicitly enables local code execution.
-- `SANDBOX_LOCAL_PYTHON_BIN`: Python executable used by local execution.
-- `SANDBOX_LOCAL_NODE_BIN`: Node.js executable used by local execution.
-- `SANDBOX_LOCAL_WORK_DIR`: Working directory for local execution files and artifacts.
-- `SANDBOX_LOCAL_TIMEOUT`: Maximum local execution time in seconds.
-- `SANDBOX_LOCAL_MAX_MEMORY_MB`: Address-space memory limit for local child processes.
-- `SANDBOX_LOCAL_MAX_OUTPUT_BYTES`: Maximum stdout and stderr size.
-- `SANDBOX_LOCAL_MAX_ARTIFACTS`: Maximum number of artifacts collected after execution.
-- `SANDBOX_LOCAL_MAX_ARTIFACT_BYTES`: Maximum size for each artifact.
-- `OPENBLAS_NUM_THREADS`, `OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `NUMEXPR_NUM_THREADS`, `BLIS_NUM_THREADS`, `VECLIB_MAXIMUM_THREADS`: Optional native math library thread limits for local Python subprocesses.
+- `SANDBOX_LOCAL_ENABLED`：显式启用本地代码执行。
+- `SANDBOX_LOCAL_PYTHON_BIN`：本地执行使用的 Python 可执行文件。
+- `SANDBOX_LOCAL_NODE_BIN`：本地执行使用的 Node.js 可执行文件。
+- `SANDBOX_LOCAL_WORK_DIR`：本地执行文件和产物的工��目录。
+- `SANDBOX_LOCAL_TIMEOUT`：本地最大执行时间（秒）。
+- `SANDBOX_LOCAL_MAX_MEMORY_MB`：本地子进程的地址空间内存限制。
+- `SANDBOX_LOCAL_MAX_OUTPUT_BYTES`：stdout 和 stderr 的最大大小。
+- `SANDBOX_LOCAL_MAX_ARTIFACTS`：执行后收集的最大产物数量。
+- `SANDBOX_LOCAL_MAX_ARTIFACT_BYTES`：每个产物的最大大小。
+- `OPENBLAS_NUM_THREADS`、`OMP_NUM_THREADS`、`MKL_NUM_THREADS`、`NUMEXPR_NUM_THREADS`、`BLIS_NUM_THREADS`、`VECLIB_MAXIMUM_THREADS`：本地 Python 子进程的可选原生数学库线程限制。
 
-## Running standalone
+## 独立运行
 
-### Manual setup
+### 手动设置
 
-1. Initialize the environment variables:
+1. 初始化环境变量：
 
     ```bash
     cp .env.example .env
     ```
 
-2. Launch the sandbox services with Docker Compose:
+2. 使用 Docker Compose 启动 Sandbox 服务：
 
     ```bash
     docker compose -f docker-compose.yml up
     ```
 
-3. Test the sandbox setup:
+3. 测试 Sandbox 设置：
 
     ```bash
     source .venv/bin/activate
@@ -174,23 +174,23 @@ These variables apply when `SANDBOX_PROVIDER_TYPE=local`:
     uv run tests/sandbox_security_tests_full.py
     ```
 
-### Using Makefile
+### 使用 Makefile
 
-Run all setup, build, launch, and tests with a single command:
+通过一条命令运行全部设置、构建、启动和测试：
 
 ```bash
 make
 ```
 
-### Monitoring
+### 监控
 
-To follow logs of the executor manager container:
+查看 executor manager 容器的日志：
 
 ```bash
 docker logs -f sandbox-executor-manager
 ```
 
-Or use the Makefile shortcut:
+或使用 Makefile 快捷命令：
 
 ```bash
 make logs

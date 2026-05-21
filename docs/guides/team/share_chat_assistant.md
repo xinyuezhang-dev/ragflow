@@ -5,6 +5,6 @@ sidebar_custom_props: {
   categoryIcon: LucideShare2
 }
 ---
-# Share chat assistant
+# 共享对话助手
 
-Sharing chat assistant is currently exclusive to RAGFlow Enterprise, but will be made available in due course.
+共享对话助手目前为 RAGFlow 企业版专属功能，将在适当时候开放。

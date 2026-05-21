@@ -3,59 +3,62 @@ sidebar_position: 2
 slug: /what-is-agent-context-engine
 ---
 
-# What is Agent context engine?
+# 什么是智能体上下文引擎？
 
-From 2025, a silent revolution began beneath the dazzling surface of AI Agents. While the world marveled at agents that could write code, analyze data, and automate workflows, a fundamental bottleneck emerged: why do even the most advanced agents still stumble on simple questions, forget previous conversations, or misuse available tools?
+从 2025 年开始，一场静默的革命在 AI 智能体（Agent）耀眼表象的底层悄然展开。当世界惊叹于智能体可以编写代码、分析数据和自动化工作流时，一个根本性的瓶颈浮现了：为什么即使最先进的智能体仍会在简单问题上出错、忘记之前的对话或误用可用工具？
 
-The answer lies not in the intelligence of the Large Language Model (LLM) itself, but in the quality of the Context it receives. An LLM, no matter how powerful, is only as good as the information we feed it. Today’s cutting-edge agents are often crippled by a cumbersome, manual, and error-prone process of context assembly—a process known as Context Engineering.
+答案不在于大语言模型（LLM）本身的智能，而在于它接收到的上下文（Context）的质量。LLM 无论多么强大，其表现都取决于我们提供的信息。当今最前沿的智能体往往因上下文组装过程繁琐、手动且容易出错而步履蹒跚——这个过程被称为上下文工程（Context Engineering）。
 
-This is where the Agent Context Engine comes in. It is not merely an incremental improvement but a foundational shift, representing the evolution of RAG from a singular technique into the core data and intelligence substrate for the entire Agent ecosystem.
+这正是智能体上下文引擎（Agent Context Engine）的用武之地。它不仅仅是渐进式的改进，而是一次基础性的转变，代表着 RAG 从单一技术演进为整个智能体生态系统的核心数据与智能基座。
 
-## Beyond the hype: The reality of today's "intelligent" Agents
-Today, the “intelligence” behind most AI Agents hides a mountain of human labor. Developers must:
+## 超越炒作：当今"智能"智能体的现实
 
-- Hand-craft elaborate prompt templates
-- Hard-code document-retrieval logic for every task
-- Juggle tool descriptions, conversation history, and knowledge snippets inside a tiny context window
-- Repeat the whole process for each new scenario
+如今，大多数 AI 智能体背后的"智能"掩盖了海量的人工劳动。开发者必须：
 
-This pattern is called Context Engineering. It is deeply tied to expert know-how, almost impossible to scale, and prohibitively expensive to maintain. When an enterprise needs to keep dozens of distinct agents alive, the artisanal workshop model collapses under its own weight.
+- 手工编写复杂的提示词模板
+- 为每个任务硬编码文档检索逻辑
+- 在有限的上下文窗口内兼顾工具描述、对话历史与知识片段
+- 对每个新场景重复整个流程
 
-The mission of an Agent Context Engine is to turn Context Engineering from an “art” into an industrial-grade science.
+这种模式被称为上下文工程。它深度依赖专家经验，几乎无法规模化，且维护成本高昂。当企业需要在生产环境中维持数十个不同的智能体时，这种手工作坊模式便会在自身重压下崩溃。
 
-Deconstructing the Agent Context Engine
-So, what exactly is an Agent Context Engine? It is a unified, intelligent, and automated platform responsible for the end-to-end process of assembling the optimal context for an LLM or Agent at the moment of inference. It moves from artisanal crafting to industrialized production.
-At its core, an Agent Context Engine is built on a triumvirate of next-generation retrieval capabilities, seamlessly integrated into a single service layer:
+智能体上下文引擎的使命，正是将上下文工程从一门"手艺"转变为一门工业化科学。
 
-1. The Knowledge Core (Advanced RAG): This is the evolution of traditional RAG. It moves beyond simple chunk-and-embed to intelligently process static, private enterprise knowledge. Techniques like TreeRAG (building LLM-generated document outlines for "locate-then-expand" retrieval) and GraphRAG (extracting entity networks to find semantically distant connections) work to close the "semantic gap." The engine’s Ingestion Pipeline acts as the ETL for unstructured data, parsing multi-format documents and using LLMs to enrich content with summaries, metadata, and structure before indexing.
+## 解构智能体上下文引擎
 
-2. The Memory Layer: An Agent’s intelligence is defined by its ability to learn from interaction. The Memory Layer is a specialized retrieval system for dynamic, episodic data: conversation history, user preferences, and the agent’s own internal state (e.g., "waiting for human input"). It manages the lifecycle of this data—storing raw dialogue, triggering summarization into semantic memory, and retrieving relevant past interactions to provide continuity and personalization. Technologically, it is a close sibling to RAG, but focused on a temporal stream of data.
+那么，智能体上下文引擎究竟是什么？它是一个统一的、智能的、自动化的平台，负责在推理时刻为 LLM 或智能体组装最优上下文的端到端流程。它从手工打造走向工业化生产。
 
-3. The Tool Orchestrator: As MCP (Model Context Protocol) enables the connection of hundreds of internal services as tools, a new problem arises: tool selection. The Context Engine solves this with Tool Retrieval. Instead of dumping all tool descriptions into the prompt, it maintains an index of tools and—critically—an index of Skills (best practices on when and how to use tools). For a given task, it retrieves only the most relevant tools and instructions, transforming the LLM’s job from "searching a haystack" to "following a recipe."
+在其核心，智能体上下文引擎建立在下一代检索能力的"三驾马车"之上，三者无缝整合为一个服务层：
 
-## Why we need a dedicated engine? The case for a unified substrate
+1. 知识核心（高级 RAG）：这是传统 RAG 的进化。它超越了简单的分块与嵌入，能够智能地处理静态的私有企业知识。TreeRAG（构建 LLM 生成的文档大纲以实现"先定位再展开"的检索）和 GraphRAG（提取实体网络以发现语义上距离遥远的关联）等技术致力于弥合"语义鸿沟"。引擎的摄取流水线（Ingestion Pipeline）充当非结构化数据的 ETL，解析多格式文档，并使用 LLM 在索引前以摘要、元数据和结构信息丰富内容。
 
-The necessity of an Agent Context Engine becomes clear when we examine the alternative: siloed, manually wired components.
+2. 记忆层：智能体的智能取决于其从交互中学习的能力。记忆层是一个专门面向动态、情景数据的检索系统：对话历史、用户偏好以及智能体自身的内部状态（例如"等待人工输入"）。它管理这些数据的生命周期——存储原始对话，触发总结形成语义记忆，并检索相关历史交互以提供连续性和个性化。从技术上讲，它与 RAG 是近亲，但专注于时间流数据。
 
-- The Data Silo Problem: Knowledge, memory, and tools reside in separate systems, requiring complex integration for each new agent.
-- The Assembly Line Bottleneck: Developers spend more time on context plumbing than on agent logic, slowing innovation to a crawl.
-- The "Context Ownership" Dilemma: In manually engineered systems, context logic is buried in code, owned by developers, and opaque to business users. An Engine makes context a configurable, observable, and customer-owned asset.
+3. 工具编排器：随着 MCP（模型上下文协议）使得数百个内部服务可以作为工具进行连接，一个新问题随之而来：工具选择。上下文引擎通过工具检索来解决这一问题。它不是将所有工具描述都塞进提示词中，而是维护一个工具索引，以及——至关重要的——一个技能（Skills）索引（记录何时以及如何使用工具的最佳实践）。对于给定任务，它仅检索最相关的工具和指令，将 LLM 的工作从"大海捞针"转变为"按食谱烹饪"。
 
-The shift from Context Engineering to a Context Platform/Engine marks the maturation of enterprise AI, as summarized in the table below:
+## 为什么需要专门的引擎？统一基座的必要性
 
-| Dimension           | Context engineering (present)                                              | Context engineering/Platform (future)                                                               |
-| ------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Context creation    | Manual, artisanal work by developers and prompt engineers.                 | Automated, driven by intelligent ingestion pipelines and configurable rules.                        |
-| Context delivery    | Hard-coded prompts and static retrieval logic embedded in agent workflows. | Dynamic, real-time retrieval and assembly based on the agent's live state and intent.               |
-| Context maintenance | A development and operational burden, logic locked in code.                | A manageable platform function, with visibility and control returned to the business.               |
+当我们审视另一条路径——孤立、手动连接的组件——时，智能体上下文引擎的必要性便一目了然：
 
+- 数据孤岛问题：知识、记忆和工具分处不同系统，每个新智能体都需要复杂的集成工作。
+- 装配线瓶颈：开发者花费在上下文管道上的时间远超智能体逻辑本身，拖慢了创新步伐。
+- "上下文归属权"困境：在手工工程的系统中，上下文逻辑深埋于代码中，由开发者掌控，对业务用户不透明。而引擎使上下文成为可配置、可观测、客户自主拥有的资产。
 
-## RAGFlow: A resolute march toward the context engine of Agents
+从上下文工程到上下文平台/引擎的转变，标志着企业 AI 的成熟化，如下表所示：
 
-This is the future RAGFlow is forging.
+| 维度           | 上下文工程（当前）                                                          | 上下文工程/平台（未来）                                                             |
+| -------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| 上下文创建     | 由开发者和提示工程师进行手工、作坊式的工作。                                 | 由智能摄取流水线和可配置规则驱动的自动化流程。                                       |
+| 上下文交付     | 硬编码的提示词和嵌入在智能体工作流中的静态检索逻辑。                          | 基于智能体实时状态与意图的动态、实时检索与组装。                                     |
+| 上下文维护     | 开发和运维负担，逻辑锁定在代码中。                                           | 可管理的平台功能，可见性和控制权交还业务方。                                         |
 
-We left behind the label of “yet another RAG system” long ago. From DeepDoc—our deeply-optimized, multimodal document parser—to the bleeding-edge architectures that bridge semantic chasms in complex RAG scenarios, all the way to a full-blown, enterprise-grade ingestion pipeline, every evolutionary step RAGFlow takes is a deliberate stride toward the ultimate form: an Agentic Context Engine.
+## RAGFlow：坚定迈向智能体上下文引擎
 
-We believe tomorrow’s enterprise AI advantage will hinge not on who owns the largest model, but on who can feed that model the highest-quality, most real-time, and most relevant context. An Agentic Context Engine is the critical infrastructure that turns this vision into reality.
+这正是 RAGFlow 正在锻造的未来。
 
-In the paradigm shift from “hand-crafted prompts” to “intelligent context,” RAGFlow is determined to be the most steadfast propeller and enabler. We invite every developer, enterprise, and researcher who cares about the future of AI agents to follow RAGFlow’s journey—so together we can witness and build the cornerstone of the next-generation AI stack.
+我们早已不是"又一个 RAG 系统"。从 DeepDoc——我们深度优化的多模态文档解析器，到弥合复杂 RAG 场景中语义鸿沟的前沿架构，再到完备的企业级摄取流水线，RAGFlow 的每一步进化都是朝着终极形态——智能体上下文引擎（Agentic Context Engine）迈出的坚定步伐。
+
+我们相信，未来企业 AI 的优势不在于谁拥有最大的模型，而在于谁能向模型提供最高质量、最实时、最相关的上下文。智能体上下文引擎正是将这一愿景变为现实的关键基础设施。
+
+在从"手工提示词"到"智能上下文"的范式转变中，RAGFlow 决心成为最坚定的推动者与赋能者。我们诚邀每一位关心 AI 智能体未来的开发者、企业和研究者关注 RAGFlow 的进程——共同见证并构建下一代 AI 技术栈的基石。
+

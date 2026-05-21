@@ -5,70 +5,70 @@ sidebar_custom_props: {
   categoryIcon: LucideVariable
 }
 ---
-# Set variables
+# 设置变量
 
-Set variables to be used together with the system prompt for your LLM.
+设置变量以配合 LLM 的系统提示词使用。
 
 ---
 
-When configuring the system prompt for a chat model, variables play an important role in enhancing flexibility and reusability. With variables, you can dynamically adjust the system prompt to be sent to your model. In the context of RAGFlow, if you have defined variables in **Chat setting**, except for the system's reserved variable `{knowledge}`, you are required to pass in values for them from RAGFlow's [HTTP API](../../references/http_api_reference.md#converse-with-chat-assistant) or through its [Python SDK](../../references/python_api_reference.md#converse-with-chat-assistant).
+在配置对话模型的系统提示词时，变量在增强灵活性和可重用性方面发挥着重要作用。通过变量，您可以动态调整发送给模型的系统提示词。在 RAGFlow 中，如果您在**Chat setting**中定义了变量，除系统保留变量 `{knowledge}` 外，您需要通过 RAGFlow 的 [HTTP API](../../references/http_api_reference.md#converse-with-chat-assistant) 或 [Python SDK](../../references/python_api_reference.md#converse-with-chat-assistant) 为它们传入值。
 
-:::danger IMPORTANT
-In RAGFlow, variables are closely linked with the system prompt. When you add a variable in the **Variable** section, include it in the system prompt. Conversely, when deleting a variable, ensure it is removed from the system prompt; otherwise, an error would occur.
+:::danger 重要
+在 RAGFlow 中，变量与系统提示词紧密关联。当您在 **Variable** 部分添加变量时，请将其包含在系统提示词中。反之，删除变量时，请确保将其从系统提示词中移除；否则会出现错误。
 :::
 
-## Where to set variables
+## 在哪里设置变量
 
 ![](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/chat_variables.jpg)
 
-## 1. Manage variables
+## 1. 管理变量
 
-In the **Variable** section, you add, remove, or update variables.
+在 **Variable** 部分，您可以添加、删除或修改变量。
 
-### `{knowledge}` - a reserved variable
+### `{knowledge}` - 保留变量
 
-`{knowledge}` is the system's reserved variable, representing the chunks retrieved from the dataset(s) specified by **Knowledge bases** under the **Assistant settings** tab. If your chat assistant is associated with certain datasets, you can keep it as is.
+`{knowledge}` 是系统保留变量，表示从 **Assistant settings** 选项卡中 **Knowledge bases** 指定的数据集中检索到的分块。如果您的对话助手关联了特定数据集，可以保持原样。
 
-:::info NOTE
-It currently makes no difference whether  `{knowledge}` is set as optional or mandatory, but please note this design will be updated in due course.
+:::info 注意
+目前 `{knowledge}` 设为可选或必填没有区别，但请注意此设计将在适当时候更新。
 :::
 
-From v0.17.0 onward, you can start an AI chat without specifying datasets. In this case, we recommend removing the `{knowledge}` variable to prevent unnecessary reference and keeping the **Empty response** field empty to avoid errors.
+从 v0.17.0 起，您可以在不指定数据集的情况下启动 AI 对话。此时，建议移除 `{knowledge}` 变量以避免不必要的引用，同时将 **Empty response** 字段留空以避免错误。
 
-### Custom variables
+### 自定义变量
 
-Besides `{knowledge}`, you can also define your own variables to pair with the system prompt. To use these custom variables, you must pass in their values through RAGFlow's official APIs. The **Optional** toggle determines whether these variables are required in the corresponding APIs:
+除了 `{knowledge}`，您还可以定义自己的变量来与系统提示词配合使用。要使用这些自定义变量，必须通过 RAGFlow 官方 API 传入它们的值。**Optional** 开关决定这些变量在相应 API 中是否为必填项：
 
-- **Disabled** (Default): The variable is mandatory and must be provided.
-- **Enabled**: The variable is optional and can be omitted if not needed.
+- **禁用**（默认）：变量为必填项，必须提供。
+- **启用**：变量为可选项，如果不需要可以省略。
 
-## 2. Update system prompt
+## 2. 更新系统提示词
 
-After you add or remove variables in the **Variable** section, ensure your changes are reflected in the system prompt to avoid inconsistencies or errors. Here's an example:
+在 **Variable** 部分添加或删除变量后，请确保这些更改反映在系统提示词中，以避免不一致或错误。以下是一个示例：
 
 ```
-You are an intelligent assistant. Please answer the question by summarizing chunks from the specified dataset(s)...
+你是一个智能助手。请通过总结指定数据集中的分块来回答问题...
 
-Your answers should follow a professional and {style} style.
+你的回答应遵循专业和{style}的风格。
 
 ...
 
-Here is the knowledge base:
+以下是知识库：
 {knowledge}
-The above is the knowledge base.
+以上是知识库。
 ```
 
-:::tip NOTE
-If you have removed `{knowledge}`, ensure that you thoroughly review and update the entire system prompt to achieve optimal results.
+:::tip 注意
+如果移除了 `{knowledge}`，请确保仔细审查并更新整个系统提示词，以获得最佳效果。
 :::
 
-## APIs
+## API
 
-The *only* way to pass in values for the custom variables defined in the **Chat Configuration** dialogue is to call RAGFlow's [HTTP API](../../references/http_api_reference.md#converse-with-chat-assistant) or through its [Python SDK](../../references/python_api_reference.md#converse-with-chat-assistant).
+为 **Chat Configuration** 对话框中定义的自定义变量传入值的*唯一*方式是调用 RAGFlow 的 [HTTP API](../../references/http_api_reference.md#converse-with-chat-assistant) 或 [Python SDK](../../references/python_api_reference.md#converse-with-chat-assistant)。
 
 ### HTTP API
 
-See [Converse with chat assistant](../../references/http_api_reference.md#converse-with-chat-assistant). Here's an example:
+参见[与对话助手对话](../../references/http_api_reference.md#converse-with-chat-assistant)。以下是示例：
 
 ```json {9}
 curl --request POST \
@@ -91,7 +91,7 @@ curl --request POST \
 
 ### Python API
 
-See [Converse with chat assistant](../../references/python_api_reference.md#converse-with-chat-assistant). Here's an example:
+参见[与对话助手对话](../../references/python_api_reference.md#converse-with-chat-assistant)。以下是示例：
 
 ```python {18}
 from ragflow_sdk import RAGFlow

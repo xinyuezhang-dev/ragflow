@@ -6,73 +6,73 @@ sidebar_custom_props: {
 }
 
 ---
-# RAGFlow MCP client examples
+# RAGFlow MCP 客户端示例
 
-Python and curl MCP client examples.
+Python 和 curl MCP 客户端示例。
 
 ------
 
-## Example MCP Python client
+## MCP Python 客户端示例
 
-We provide a *prototype* MCP client example for testing [here](https://github.com/infiniflow/ragflow/blob/main/mcp/client/client.py).
+我们在[此处](https://github.com/infiniflow/ragflow/blob/main/mcp/client/client.py)提供了一个*原型* MCP 客户端示例用于测试。
 
-:::info IMPORTANT
-If your MCP server is running in host mode, include your acquired API key in your client's `headers` when connecting asynchronously to it:
+:::info 重要
+如果您的 MCP 服务器在主机模式下运行，请在异步连接时在客户端的 `headers` 中包含您获取的 API 密钥：
 
 ```python
 async with sse_client("http://localhost:9382/sse", headers={"api_key": "YOUR_KEY_HERE"}) as streams:
-    # Rest of your code...
+    # 其余代码...
 ```
 
-Alternatively, to comply with [OAuth 2.1 Section 5](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-12#section-5), you can run the following code *instead* to connect to your MCP server:
+或者，为了符合 [OAuth 2.1 第 5 节](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-12#section-5) 的规定，您可以运行以下代码*替代*上述方式来连接到 MCP 服务器：
 
 ```python
 async with sse_client("http://localhost:9382/sse", headers={"Authorization": "YOUR_KEY_HERE"}) as streams:
-    # Rest of your code...
+    # 其余代码...
 ```
 :::
 
-## Use curl to interact with the RAGFlow MCP server
+## 使用 curl 与 RAGFlow MCP 服务器交互
 
-When interacting with the MCP server via HTTP requests, follow this initialization sequence:
+通过 HTTP 请求与 MCP 服务器交互时，请按照以下初始化顺序操作：
 
-1. **The client sends an `initialize` request** with protocol version and capabilities.
-2. **The server replies with an `initialize` response**, including the supported protocol and capabilities.
-3. **The client confirms readiness with an `initialized` notification**.  
-   _The connection is established between the client and the server, and further operations (such as tool listing) may proceed._
+1. **客户端发送 `initialize` 请求**，包含协议版本和能力。
+2. **服务器回复 `initialize` 响应**，包括支持的协议和能力。
+3. **客户端发送 `initialized` 通知确认就绪**。
+   *客户端与服务器之间的连接建立完成，后续操作（如列出工具）可以继续。*
 
-:::tip NOTE
-For more information about this initialization process, see [here](https://modelcontextprotocol.io/docs/concepts/architecture#1-initialization). 
+:::tip 注意
+有关此初始化过程的更多信息，请参见[此处](https://modelcontextprotocol.io/docs/concepts/architecture#1-initialization)。
 :::
 
-In the following sections, we will walk you through a complete tool calling process.
+在以下章节中，我们将带您完成一个完整的工具调用流程。
 
-### 1. Obtain a session ID
+### 1. 获取会话 ID
 
-Each curl request with the MCP server must include a session ID:
+每个与 MCP 服务器的 curl 请求都必须包含会话 ID：
 
 ```bash
 $ curl -N -H "api_key: YOUR_API_KEY" http://127.0.0.1:9382/sse
 ```
 
-:::tip NOTE
-See [here](../acquire_ragflow_api_key.md) for information about acquiring an API key.
+:::tip 注意
+有关获取 API 密钥的信息，请参见[此处](../acquire_ragflow_api_key.md)。
 :::
 
-#### Transport
+#### 传输
 
-The transport will stream messages such as tool results, server responses, and keep-alive pings.
+传输通道将流式传递工具结果、服务器响应和心跳保活等消息。
 
-_The server returns the session ID:_
+*服务器返回会话 ID：*
 
 ```bash
 event: endpoint
 data: /messages/?session_id=5c6600ef61b845a788ddf30dceb25c54
 ```
 
-### 2. Send an `Initialize` request
+### 2. 发送 `Initialize` 请求
 
-The client sends an `initialize` request with protocol version and capabilities:
+客户端发送 `initialize` 请求，包含协议版本和能力：
 
 ```bash
 session_id="5c6600ef61b845a788ddf30dceb25c54" && \
@@ -95,18 +95,18 @@ curl -X POST "http://127.0.0.1:9382/messages/?session_id=$session_id" \
   }' && \
 ```
 
-#### Transport
+#### 传输
 
-_The server replies with an `initialize` response, including the supported protocol and capabilities:_
+*服务器回复 `initialize` 响应，包括支持的协议和能力：*
 
 ```bash
 event: message
 data: {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26","capabilities":{"experimental":{"headers":{"host":"127.0.0.1:9382","user-agent":"curl/8.7.1","accept":"*/*","api_key":"ragflow-xxxxxxxxxxxx","accept-encoding":"gzip"}},"tools":{"listChanged":false}},"serverInfo":{"name":"docker-ragflow-cpu-1","version":"1.9.4"}}}
 ```
 
-### 3. Acknowledge readiness
+### 3. 确认就绪
 
-The client confirms readiness with an `initialized` notification:
+客户端发送 `initialized` 通知确认就绪：
 
 ```bash
 curl -X POST "http://127.0.0.1:9382/messages/?session_id=$session_id" \
@@ -119,9 +119,9 @@ curl -X POST "http://127.0.0.1:9382/messages/?session_id=$session_id" \
   }' && \
 ```
 
- _The connection is established between the client and the server, and further operations (such as tool listing) may proceed._
+*客户端与服务器之间的连接建立完成，后续操作（如列出工具）可以继续。*
 
-### 4. Tool listing
+### 4. 列出工具
 
 ```bash
 curl -X POST "http://127.0.0.1:9382/messages/?session_id=$session_id" \
@@ -135,7 +135,7 @@ curl -X POST "http://127.0.0.1:9382/messages/?session_id=$session_id" \
   }' && \
 ```
 
-#### Transport
+#### 传输
 
 ```bash
 event: message
@@ -143,7 +143,7 @@ data: {"jsonrpc":"2.0","id":3,"result":{"tools":[{"name":"ragflow_retrieval","de
 
 ```
 
-### 5. Tool calling
+### 5. 调用工具
 
 ```bash
 curl -X POST "http://127.0.0.1:9382/messages/?session_id=$session_id" \
@@ -164,7 +164,7 @@ curl -X POST "http://127.0.0.1:9382/messages/?session_id=$session_id" \
   }'
 ```
 
-#### Transport
+#### 传输
 
 ```bash
 event: message
@@ -172,12 +172,12 @@ data: {"jsonrpc":"2.0","id":4,"result":{...}}
 
 ```
 
-### A complete curl example
+### 完整的 curl 示例
 
 ```bash
 session_id="YOUR_SESSION_ID" && \
 
-# Step 1: Initialize request
+# 第 1 步：初始化请求
 curl -X POST "http://127.0.0.1:9382/messages/?session_id=$session_id" \
   -H "api_key: YOUR_API_KEY" \
   -H "Content-Type: application/json" \
@@ -197,7 +197,7 @@ curl -X POST "http://127.0.0.1:9382/messages/?session_id=$session_id" \
 
 sleep 2 && \
 
-# Step 2: Initialized notification
+# 第 2 步：就绪通知
 curl -X POST "http://127.0.0.1:9382/messages/?session_id=$session_id" \
   -H "api_key: YOUR_API_KEY" \
   -H "Content-Type: application/json" \
@@ -209,7 +209,7 @@ curl -X POST "http://127.0.0.1:9382/messages/?session_id=$session_id" \
 
 sleep 2 && \
 
-# Step 3: Tool listing
+# 第 3 步：列出工具
 curl -X POST "http://127.0.0.1:9382/messages/?session_id=$session_id" \
   -H "api_key: YOUR_API_KEY" \
   -H "Content-Type: application/json" \
@@ -222,7 +222,7 @@ curl -X POST "http://127.0.0.1:9382/messages/?session_id=$session_id" \
 
 sleep 2 && \
 
-# Step 4: Tool call
+# 第 4 步：调用工具
 curl -X POST "http://127.0.0.1:9382/messages/?session_id=$session_id" \
   -H "api_key: YOUR_API_KEY" \
   -H "Content-Type: application/json" \

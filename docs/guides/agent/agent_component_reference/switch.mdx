@@ -5,48 +5,46 @@ sidebar_custom_props: {
   categoryIcon: LucideSplit
 }
 ---
-# Switch component
+# Switch 组件
 
-A component that evaluates whether specified conditions are met and directs the follow of execution accordingly. 
+评估指定条件是否满足并据此控制执行流程的组件。
 
 ---
 
-A **Switch** component evaluates conditions based on the output of specific components, directing the flow of execution accordingly to enable complex branching logic.
+**Switch** 组件基于特定组件的输出来评估条件，据此控制执行流程，实现复杂的分支逻辑。
 
-## Scenarios
+## 适用场景
 
-A **Switch** component is essential for condition-based direction of execution flow. While it shares similarities with the [Categorize](./categorize.mdx) component, which is also used in multi-pronged strategies, the key distinction lies in their approach: the evaluation of the **Switch** component is rule-based, whereas the **Categorize** component involves AI and uses an LLM for decision-making. 
+**Switch** 组件对于基于条件的执行流程控制必不可少。虽然它与 [Categorize](./categorize.mdx) 组件有相似之处（都用于多分支策略），但关键区别在于它们的方法：**Switch** 组件的评估是基于规则的，而 **Categorize** 组件涉及 AI 并使用 LLM 进行决策。
 
-## Configurations
+## 配置说明
 
-### Case n
+### 分支 n
 
-A **Switch** component must have at least one case, each with multiple specified conditions. When multiple conditions are specified for a case, you must set the logical relationship between them to either AND or OR.
+**Switch** 组件必须至少有一个分支，每个分支可以包含多个指定条件。当一个分支指定了多个条件时，必须设置它们之间的逻辑关系为 AND 或 OR。
 
-Once a new case is added, navigate to the **Switch** component on the canvas, find the **+** button next to the case, and click it to specify the downstream component(s).
+添加新分支后，导航到画布上的 **Switch** 组件，找到该分支旁边的 **+** 按钮，点击它来指定下游组件。
 
+#### 条件
 
-#### Condition
+评估特定组件的输出是否满足指定条件
 
-Evaluates whether the output of specific components meets certain conditions
-
-:::danger IMPORTANT
-When you have added multiple conditions for a specific case, a **Logical operator** field appears, requiring you to set the logical relationship between these conditions as either AND or OR.
+:::danger 重要
+当您为某个分支添加了多个条件时，会出现**逻辑运算符**字段，需要您将这些条件之间的逻辑关系设置为 AND 或 OR。
 :::
 
-- **Operator**: The operator required to form a conditional expression.
-  - Equals (default)
+- **运算符**：构成条件表达式所需的运算符。
+  - Equals（默认）
   - Not equal
   - Greater than
   - Greater equal
   - Less than
   - Less equal
-  - Contains 
-  - Not contains 
+  - Contains
+  - Not contains
   - Starts with
   - Ends with
   - Is empty
   - Not empty
-- **Value**: A single value, which can be an integer, float, or string.  
-  - Delimiters, multiple values, or expressions are *not* supported.
-
+- **Value**：单个值，可以是整数、浮点数或字符串。
+  - 不支持分隔符、多个值或表达式。

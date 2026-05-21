@@ -5,41 +5,38 @@ sidebar_custom_props: {
   categoryIcon: LucideBlocks
 }
 ---
-# Token chunker component
+# Token chunker 组件
 
-A component that splits texts into chunks, respecting a maximum token limit and using delimiters to find optimal breakpoints.
+将文本分割为分块的组件，遵循最大 token 限制并使用分隔符找到最佳分割点。
 
 ---
 
-A **Token chunker** component is a text splitter that creates chunks by respecting a recommended maximum token length, using delimiters to ensure logical chunk breakpoints. It splits long texts into appropriately-sized, semantically related chunks.
+**Token chunker** 组件是一种文本分割器，在推荐的最大 token 长度内创建分块，使用分隔符确保逻辑上的分割点。它将长文本分割为大小适当、语义相关的分块。
 
+## 适用场景
 
-## Scenario
+**Token chunker** 组件是可选的，通常紧跟在 **Parser** 或 **Title chunker** 之后。
 
-A **Token chunker** component is optional, usually placed immediately after **Parser** or **Title chunker**.
+## 配置说明
 
-## Configurations
+### 推荐分块大小
 
-### Recommended chunk size
+每个创建的分块的推荐最大 token 限制。**Token chunker** 组件在指定的分隔符处分块。如果在达到分隔符之前达到了 token 限制，则在此时创建分块。
 
-The recommended maximum token limit for each created chunk. The **Token chunker** component creates chunks at specified delimiters. If this token limit is reached before a delimiter, a chunk is created at that point.
+### 重叠百分比 (%)
 
-### Overlapped percent (%)
+定义分块之间的重叠百分比。适当的重叠可以确保语义连贯性，同时避免为 LLM 产生过多冗余 token。
 
-This defines the overlap percentage between chunks. An appropriate degree of overlap ensures semantic coherence without creating excessive, redundant tokens for the LLM.
+- 默认值：0
+- 最大值：30%
 
-- Default: 0
-- Maximum: 30%
+### 分隔符
 
+默认为 `\n`。点击右侧的**回收站**按钮可删除它，或点击 **+ 添加**来添加分隔符。
 
-### Delimiters
+### 输出
 
-Defaults to `\n`. Click the right-hand **Recycle bin** button to remove it, or click **+ Add** to add a delimiter.
+**Token chunker** 组件输出的全局变量名称，可以被数据摄入管道中的后续组件引用。
 
-
-### Output
-
-The global variable name for the output of the **Token chunker** component, which can be referenced by subsequent components in the ingestion pipeline.
-
-- Default: `chunks`
-- Type: `Array<Object>`
+- 默认值：`chunks`
+- 类型：`Array<Object>`

@@ -5,127 +5,127 @@ sidebar_custom_props: {
   categoryIcon: LucideFilePlay
 }
 ---
-# Parser component
+# Parser 组件
 
-A component that sets the parsing rules for your dataset.
+为数据集设置解析规则的组件。
 
 ---
 
-A **Parser** component is autopopulated on the ingestion pipeline canvas and required in all ingestion pipeline workflows. Just like the **Extract** stage in the traditional ETL process, a **Parser** component in an ingestion pipeline defines how various file types are parsed into structured data. Click the component to display its configuration panel. In this configuration panel, you set the parsing rules for various file types.
+**Parser** 组件会自动出现在数据摄入管道画布上，是所有数据摄入管道工作流中的必需组件。就像传统 ETL 流程中的**提取（Extract）**阶段一样，数据摄入管道中的 **Parser** 组件定义如何将各种文件类型解析为结构化数据。点击该组件显示其配置面板。在此配置面板中，您可以为各种文件类型设置解析规则。
 
-## Configurations
+## 配置说明
 
-Within the configuration panel, you can add multiple parsers and set the corresponding parsing rules or remove unwanted parsers. Please ensure your set of parsers covers all required file types; otherwise, an error would occur when you select this ingestion pipeline on your dataset's **Files** page.
+在配置面板中，您可以添加多个解析器并设置相应的解析规则，或移除不需要的解析器。请确保您的解析器集合覆盖了所有需要的文件类型；否则，在数据集的 **Files** 页面上选择该数据摄入管道时会出现错误。
 
-The **Parser** component supports parsing the following file types:
+**Parser** 组件支持解析以下文件类型：
 
-| File type     | File format              |
-|---------------|--------------------------|
-| PDF           | PDF                      |
-| Spreadsheet   | XLSX, XLS, CSV           |
-| Image         | PNG, JPG, JPEG, GIF, TIF |
-| Email         | EML                      |
-| Text & Markup | TXT, MD, MDX, HTML, JSON |
-| Word          | DOCX                     |
-| PowerPoint    | PPTX, PPT                |
-| Audio         | MP3, WAV                 |
-| Video         | MP4, AVI, MKV            |
+| 文件类型         | 文件格式                      |
+|-----------------|------------------------------|
+| PDF             | PDF                          |
+| 电子表格         | XLSX、XLS、CSV                |
+| 图片            | PNG、JPG、JPEG、GIF、TIF      |
+| 邮件            | EML                          |
+| 文本与标记       | TXT、MD、MDX、HTML、JSON      |
+| Word            | DOCX                         |
+| PowerPoint      | PPTX、PPT                     |
+| 音频            | MP3、WAV                      |
+| 视频            | MP4、AVI、MKV                 |
 
-### Detect multi-column layout
+### 检测多栏布局
 
-Optimizes the parser to detect and reorder multi-column pages into a logical sequence. Ideal for PDF documents with two-column or newspaper-style layouts.
+优化解析器以检测多栏页面并将其重排序为逻辑顺序。非常适合双栏或报纸风格排版的 PDF 文档。
 
-### Remove original table of contents
+### 移除原始目录
 
-Strips the original table of contents from PDF files. Once enabled, the table of contents is not chunked or parsed for retrieval.
+去除 PDF 文件的原始目录。启用后，目录不会被分块或解析用于检索。
 
-### PDF parser
+### PDF 解析器
 
-The output of a PDF parser is `json`. In the PDF parser, you select the parsing method that works best with your PDFs.
+PDF 解析器的输出为 `json`。在 PDF 解析器中，您可以选择最适合您的 PDF 的解析方法。
 
-- DeepDoc: (Default) The default visual model performing OCR, TSR, and DLR tasks on complex PDFs, but can be time-consuming.
-- Naive: Skip OCR, TSR, and DLR tasks if *all* your PDFs are plain text.
-- [MinerU](https://github.com/opendatalab/MinerU): (Experimental) An open-source tool that converts PDF into machine-readable formats.
-- [Docling](https://github.com/docling-project/docling): (Experimental) An open-source document processing tool for gen AI.
-- A third-party visual model from a specific model provider.
+- DeepDoc：（默认）默认的视觉模型，对复杂 PDF 执行 OCR、TSR 和 DLR 任务，但可能比较耗时。
+- Naive：如果*所有* PDF 都是纯文本的，可以跳过 OCR、TSR 和 DLR 任务。
+- [MinerU](https://github.com/opendatalab/MinerU)：（实验性）一个将 PDF 转换为机器可读格式的开源工具。
+- [Docling](https://github.com/docling-project/docling)：（实验性）一个面向生成式 AI 的开源文档处理工具。
+- 来自特定模型提供商的第三方视觉模型。
 
-:::danger IMPORTANT
-Starting from v0.22.0, RAGFlow includes MinerU (&ge; 2.6.3) as an optional PDF parser of multiple backends. Please note that RAGFlow acts only as a *remote client* for MinerU, calling the MinerU API to parse documents and reading the returned files. To use this feature:
+:::danger 重要
+从 v0.22.0 开始，RAGFlow 包含 MinerU（&ge; 2.6.3）作为可选的多后端 PDF 解析器。请注意，RAGFlow 仅作为 MinerU 的*远程客户端*，调用 MinerU API 解析文档并读取返回的文件。要使用此功能：
 :::
 
-1. Prepare a reachable MinerU API service (FastAPI server).
-2. In the **.env** file or from the **Model providers** page in the UI, configure RAGFlow as a remote client to MinerU:
-   - `MINERU_APISERVER`: The MinerU API endpoint (e.g., `http://mineru-host:8886`).
-   - `MINERU_BACKEND`: The MinerU backend:
-      - `"pipeline"` (default)
+1. 准备一个可访问的 MinerU API 服务（FastAPI 服务器）。
+2. 在 **.env** 文件中或通过 UI 的 **Model providers** 页面，将 RAGFlow 配置为 MinerU 的远程客户端：
+   - `MINERU_APISERVER`：MinerU API 端点（如 `http://mineru-host:8886`）。
+   - `MINERU_BACKEND`：MinerU 后端：
+      - `"pipeline"`（默认）
       - `"vlm-http-client"`
       - `"vlm-transformers"`
       - `"vlm-vllm-engine"`
       - `"vlm-mlx-engine"`
       - `"vlm-vllm-async-engine"`
-      - `"vlm-lmdeploy-engine"`.
-   - `MINERU_SERVER_URL`: (optional) The downstream vLLM HTTP server (e.g., `http://vllm-host:30000`). Applicable when `MINERU_BACKEND` is set to `"vlm-http-client"`. 
-   - `MINERU_OUTPUT_DIR`: (optional) The local directory for holding the outputs of the MinerU API service (zip/JSON) before ingestion.
-   - `MINERU_DELETE_OUTPUT`: Whether to delete temporary output when a temporary directory is used:
-     - `1`: Delete.
-     - `0`: Retain.
-3. In the web UI, navigate to your dataset's **Configuration** page and find the **Ingestion pipeline** section:  
-   - If you decide to use a chunking method from the **Built-in** dropdown, ensure it supports PDF parsing, then select **MinerU** from the **PDF parser** dropdown.
-   - If you use a custom ingestion pipeline instead, select **MinerU** in the **PDF parser** section of the **Parser** component.
+      - `"vlm-lmdeploy-engine"`。
+   - `MINERU_SERVER_URL`：（可选）下游 vLLM HTTP 服务器（如 `http://vllm-host:30000`）。当 `MINERU_BACKEND` 设置为 `"vlm-http-client"` 时适用。
+   - `MINERU_OUTPUT_DIR`：（可选）存放 MinerU API 服务输出文件（zip/JSON）的本地目录，用于数据摄入前。
+   - `MINERU_DELETE_OUTPUT`：使用临时目录时是否删除临时输出：
+     - `1`：删除。
+     - `0`：保留。
+3. 在 Web UI 中，导航到数据集的 **Configuration** 页面，找到 **Ingestion pipeline** 部分：
+   - 如果使用 **Built-in** 下拉菜单中的分块方法，请确保它支持 PDF 解析，然后从 **PDF parser** 下拉菜单中选择 **MinerU**。
+   - 如果使用自定义数据摄入管道，请在 **Parser** 组件的 **PDF parser** 部分中选择 **MinerU**。
 
-To use an external Docling Serve instance (instead of local in-process Docling), set:
+要使用外部 Docling Serve 实例（而非本地进程内 Docling），请设置：
 
-- `DOCLING_SERVER_URL`: The Docling Serve API endpoint (for example, `http://docling-host:5001`).
+- `DOCLING_SERVER_URL`：Docling Serve API 端点（例如 `http://docling-host:5001`）。
 
-When `DOCLING_SERVER_URL` is set, RAGFlow sends PDF content to Docling Serve (`/v1/convert/source`, with fallback to `/v1alpha/convert/source`) and ingests the returned markdown/text. If the variable is not set, RAGFlow keeps using local Docling (`USE_DOCLING=true` + installed package) behavior.
+当设置 `DOCLING_SERVER_URL` 后，RAGFlow 将 PDF 内容发送到 Docling Serve（`/v1/convert/source`，回退到 `/v1alpha/convert/source`），并摄入返回的 markdown/文本。如果未设置该变量，RAGFlow 将继续使用本地 Docling（`USE_DOCLING=true` + 已安装的包）行为。
 
 :::note
-All MinerU environment variables are optional. When set, these values are used to auto-provision a MinerU OCR model for the tenant on first use. To avoid auto-provisioning, skip the environment variable settings and only configure MinerU from the **Model providers** page in the UI.
+所有 MinerU 环境变量都是可选的。设置这些值后，会在首次使用时为租户自动配置 MinerU OCR 模型。要避免自动配置，请跳过环境变量设置，仅从 UI 中的 **Model providers** 页面配置 MinerU。
 :::
 
-:::caution WARNING
-Third-party visual models are marked **Experimental**, because we have not fully tested these models for the aforementioned data extraction tasks.
+:::caution 警告
+第三方视觉模型标记为**实验性**，因为我们尚未对这些模型在以上数据提取任务中的表现进行完整测试。
 :::
 
-### Spreadsheet parser
+### 电子表格解析器
 
-A spreadsheet parser outputs `html`, preserving the original layout and table structure. You may remove this parser if your dataset contains no spreadsheets.
+电子表格解析器输出 `html`，保留原始布局和表格结构。如果数据集中没有电子表格，可以移除此解析器。
 
-### Image parser
+### 图片解析器
 
-An Image parser uses a native OCR model for text extraction by default. You may select an alternative VLM model, provided that you have properly configured it on the **Model provider** page.
+图片解析器默认使用原生 OCR 模型进行文本提取。如果已在 **Model provider** 页面正确配置，您可以选择替代的 VLM 模型。
 
-### Email parser
+### 邮件解析器
 
-With the Email parser, you select the fields to parse from Emails, such as **subject** and **body**. The parser will then extract text from these specified fields.
+通过邮件解析器，您可以选择要从邮件中解析的字段，如**主题**和**正文**。解析器会从这些指定字段中提取文本。
 
-### Text&Markup parser
+### 文本与标记解析器
 
-A Text&Markup parser automatically removes all formatting tags (e.g., those from HTML and Markdown files) to output clean, plain text only.
+文本与标记解析器自动移除所有格式化标签（如 HTML 和 Markdown 文件中的标签），仅输出干净的纯文本。
 
-### Word parser
+### Word 解析器
 
-A Word parser outputs `json`, preserving the original document structure information, including titles, paragraphs, tables, headers, and footers.
+Word 解析器输出 `json`，保留原始文档结构信息，包括标题、段落、表格、页眉和页脚。
 
-### PowerPoint (PPT) parser
+### PowerPoint (PPT) 解析器
 
-A PowerPoint parser extracts content from PowerPoint files into `json`, processing each slide individually and distinguishing between its title, body text, and notes.
+PowerPoint 解析器将 PowerPoint 文件的内容提取为 `json`，单独处理每个幻灯片，区分标题、正文和备注。
 
-### Audio parser
+### 音频解析器
 
-An Audio parser transcribes audio files to text. To use this parser, you must first configure an ASR model on the **Model provider** page.
+音频解析器将音频文件转写为文本。要使用此解析器，必须先在 **Model provider** 页面配置 ASR 模型。
 
-### Video parser
+### 视频解析器
 
-A Video parser transcribes video files to text. To use this parser, you must first configure a VLM model on the **Model provider** page.
+视频解析器将视频文件转写为文本。要使用此解析器，必须先在 **Model provider** 页面配置 VLM 模型。
 
-## Output
+## 输出
 
-The global variable names for the output of the **Parser** component, which can be referenced by subsequent components in the ingestion pipeline.
+**Parser** 组件输出的全局变量名称，可以被数据摄入管道中的后续组件引用。
 
-| Variable name | Type            |
-|---------------|-----------------|
-| `markdown`    | `string`        |
-| `text`        | `string`        |
-| `html`        | `string`        |
-| `json`        | `Array<Object>` |
+| 变量名      | 类型              |
+|------------|-------------------|
+| `markdown` | `string`          |
+| `text`     | `string`          |
+| `html`     | `string`          |
+| `json`     | `Array<Object>`   |

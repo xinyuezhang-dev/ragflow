@@ -5,62 +5,62 @@ sidebar_custom_props: {
   categoryIcon: LucideBlocks
 }
 ---
-# Title chunker component
+# Title chunker 组件
 
-A component that splits texts into chunks by heading level.
+按标题级别将文本分割为分块的组件。
 
 ---
 
-A **Token chunker** component is a text splitter that uses specified heading level as delimiter to define chunk boundaries and create chunks.
+**Title chunker** 组件是一种文本分割器，使用指定的标题级别作为分隔符来定义分块边界并创建分块。
 
-## Scenario
+## 适用场景
 
-A **Title chunker** component is optional, usually placed immediately after **Parser**.
+**Title chunker** 组件是可选的，通常紧跟在 **Parser** 之后。
 
-:::caution WARNING
-Placing a **Title chunker** after a **Token chunker** is invalid and will cause an error. Please note that this restriction is not currently system-enforced and requires your attention.
+:::caution 警告
+将 **Title chunker** 放在 **Token chunker** 之后是无效的，会导致错误。请注意，此限制目前不由系统强制执行，需要您自行留意。
 :::
 
-## Configurations
+## 配置说明
 
-### Hierarchy or Group
+### 层级或分组
 
-Select how a document is split:
+选择文档的分割方式：
 
-- Hierarchy: Construct a heading tree and produce self-contained chunks, each carrying its full ancestral path (e.g. Part 1 › Chapter 3 › Section 2 + body text). Best for highly structured texts — such as legal statutes, regulations, contracts, and technical specs — where each chunk must be identifiable by its position in the hierarchy.
-- Group: Split the document flat at a chosen heading level, merging adjacent small sections to ensure semantic flow. Chunks exclude ancestral path. Best for documents with flowing, contextually connected content — such as books, manuals, reports, and articles — where narrative coherence depends on keeping adjacent paragraphs together.
+- 层级（Hierarchy）：构建标题树并生成自包含的分块，每个分块携带其完整的层级路径（如 第一部分 › 第三章 › 第二节 + 正文）。最适合高度结构化的文本——如法律法规、合同和技术规范——其中每个分块需要能通过其在层级中的位置来标识。
+- 分组（Group）：在选定的标题级别上平铺分割文档，合并相邻的较小段落以确保语义流畅。分块不包含层级路径。最适合内容流畅连续的文档——如书籍、手册、报告和文章——其中叙事连贯性依赖于将相邻段落保持在一起。
 
-#### Separate parent-heading content
+#### 分离父标题内容
 
-:::tip NOTE
-Available only when **Hierarchy** is selected.
+:::tip 注意
+仅在选中 **Hierarchy** 时可用。
 :::
 
-When enabled, chunks include only their heading path and content; content immediately following a parent heading is kept as a separate chunk.
+启用后，分块仅包含其标题路径和内容；紧跟在父标题后的内容将作为单独的分块保留。
 
-#### Set first chunk as global context
+#### 将第一个分块设为全局上下文
 
-:::tip NOTE
-Available only when **Hierarchy** is selected.
+:::tip 注意
+仅在选中 **Hierarchy** 时可用。
 :::
 
-Treats the first split as a global heading to maintain consistent context across the document hierarchy. Ideal for resumes where the first section identifies the subject.
+将第一个分割结果视为全局标题，以在文档层级中保持一致的上下文。非常适合简历等第一段标识主题的文档。
 
-#### H3
+#### 标题级别
 
-Specifies the heading level to define chunk boundaries: 
+指定定义分块边界的标题级别：
 
 - H1
 - H2
-- H3 (Default)
+- H3（默认）
 - H4
 - H5
 
-Click **+ Add regular expressions** to add heading levels here or update the corresponding **Regular Expressions** fields for custom heading patterns.
+点击 **+ 添加正则表达式**在此处添加标题级别，或在相应的 **Regular Expressions** 字段中更新自定义标题匹配模式。
 
-### Output
+### 输出
 
-The global variable name for the output of the **Title chunker** component, which can be referenced by subsequent components in the ingestion pipeline.
+**Title chunker** 组件输出的全局变量名称，可以被数据摄入管道中的后续组件引用。
 
-- Default: `chunks`
-- Type: `Array<Object>`
+- 默认值：`chunks`
+- 类型：`Array<Object>`

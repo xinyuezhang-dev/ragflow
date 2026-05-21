@@ -5,30 +5,30 @@ sidebar_custom_props: {
   categoryIcon: LucideCode
 }
 ---
-# Set metadata
+# 设置元数据
 
-Manually add metadata to an uploaded file
+手动为已上传的文件添加元数据。
 
 ---
 
-On the **Dataset** page of your dataset, you can add metadata to any uploaded file. This approach enables you to 'tag' additional information like URL, author, date, and more to an existing file. In an AI-powered chat, such information will be sent to the LLM with the retrieved chunks for content generation.
+在数据集的 **Dataset** 页面上，您可以为任何已上传的文件添加元数据。这种方法允许您为现有文件"标记"额外信息，如 URL、作者、日期等。在 AI 驱动的对话中，这些信息将与检索到的分块一起发送给 LLM 进行内容生成。
 
-For example, if you have a dataset of HTML files and want the LLM to cite the source URL when responding to your query, add a `"url"` parameter to each file's metadata.
+例如，如果您有一个 HTML 文件数据集，希望 LLM 在回答查询时引用源 URL，可以为每个文件的元数据添加 `"url"` 参数。
 
 ![Set metadata](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/set_metadata.jpg)
 
-:::tip NOTE
-Ensure that your metadata is in JSON format; otherwise, your updates will not be applied.
+:::tip 注意
+确保元数据采用 JSON 格式；否则更新将不会生效。
 :::
 
 ![Input metadata](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/input_metadata.jpg)
 
-## Related APIs
+## 相关 API
 
-[Retrieve chunks](../../references/http_api_reference.md#retrieve-chunks)
+[检索分块](../../references/http_api_reference.md#retrieve-chunks)
 
-## Frequently asked questions
+## 常见问题
 
-### Can I set metadata for multiple documents at once?
+### 可否为多个文档同时设置元数据？
 
-From v0.23.0 onwards, you can set metadata for each document individually or have the LLM auto-generate metadata for multiple files. See [Extract metadata](./advanced/auto_metadata.md) for details.
+从 v0.23.0 起，您可以为每个文档单独设置元数据，也可以让 LLM 为多个文件自动生成元数据。详情参见[提取元数据](./advanced/auto_metadata.md)。

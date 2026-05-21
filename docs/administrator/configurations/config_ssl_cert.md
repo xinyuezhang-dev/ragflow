@@ -5,99 +5,99 @@ sidebar_custom_props: {
   categoryIcon: LucideCog
 }
 ---
-# Configure SSL certificates
+# 配置 SSL 证书
 
-Configure SSL certificates for a RAGFlow instance deployed via Docker.
+为通过 Docker 部署的 RAGFlow 实例配置 SSL 证书。
 
 ---
 
-This guide details how to configure SSL certificates for a RAGFlow instance deployed via Docker, using the container name `docker-ragflow-cpu-1` as an example.
+本指南详细介绍如何为通过 Docker 部署的 RAGFlow 实例配置 SSL 证书，以容器名称 `docker-ragflow-cpu-1` 为例。
 
-## 1. Prepare certificate files
+## 1. 准备证书文件
 
-Ensure you have Nginx-formatted certificate files ready:
+确保您已准备好 Nginx 格式的证书文件：
 
-- **Public Key**: Usually named `fullchain.pem` or `server.crt`.
-- **Private Key**: Usually named `privkey.pem` or `server.key`.
+- **公钥**：通常命名为 `fullchain.pem` 或 `server.crt`。
+- **私钥**：通常命名为 `privkey.pem` 或 `server.key`。
 
-If necessary, rename your files to match the standard:
+如有必要，请重命名文件以符合标准：
 
 ```bash
-# Rename bundle to fullchain.pem
+# 将证书包重命名为 fullchain.pem
 cp XXXXX_bundle.pem fullchain.pem
-# Rename private key to privkey.pem
+# 将私钥重命名为 privkey.pem
 cp XXXXX.key privkey.pem
 ```
 
-## 2. Confirm container status
+## 2. 确认容器状态
 
-Verify that your container is running:
+验证容器是否正在运行：
 
 ```bash
 docker ps
 ```
 
-## 3. Copy certificates to the container
+## 3. 将证书复制到容器
 
-Transfer the files from your host machine to the container's temporary directory:
+将文件从宿主机传输到容器的临时目录：
 
 ```bash
 docker cp ./fullchain.pem docker-ragflow-cpu-1:/tmp/fullchain.pem
 docker cp ./privkey.pem docker-ragflow-cpu-1:/tmp/privkey.pem
 ```
 
-## 4. Deploy certificates inside the container
+## 4. 在容器内部署证书
 
-Enter the container's interactive terminal:
+进入容器的交互式终端：
 
 ```bash
 docker exec -it docker-ragflow-cpu-1 /bin/bash
 ```
 
-Once inside, move the files and set appropriate permissions:
+进入后，移动文件并设置适当的权限：
 
 ```bash
 mkdir -p /etc/nginx/ssl
 mv /tmp/fullchain.pem /etc/nginx/ssl/
 mv /tmp/privkey.pem /etc/nginx/ssl/
 
-# Set permissions: 644 for public key, 600 for private key
+# 设置权限：公钥为 644，私钥为 600
 chmod 644 /etc/nginx/ssl/fullchain.pem
 chmod 600 /etc/nginx/ssl/privkey.pem
 ```
 
-## 5. Switch Nginx to HTTPS configuration
+## 5. 将 Nginx 切换到 HTTPS 配置
 
-Replace the default HTTP configuration with the HTTPS template:
+将默认的 HTTP 配置替换为 HTTPS 模板：
 
-1. Navigate to the configuration directory: `cd /etc/nginx/conf.d/`.
-2. Back up the original configuration: `mv ragflow.conf ragflow.conf.bak`.
-3. Enable the HTTPS template: `cp /etc/nginx/ragflow.https.conf ./ragflow.conf`.
+1. 进入配置目录：`cd /etc/nginx/conf.d/`。
+2. 备份原始配置：`mv ragflow.conf ragflow.conf.bak`。
+3. 启用 HTTPS 模板：`cp /etc/nginx/ragflow.https.conf ./ragflow.conf`。
 
-## 6. Edit the HTTPS template
+## 6. 编辑 HTTPS 模板
 
-1. Open the configuration file: `vi ragflow.conf`.
-2. Ensure `ssl_certificate` and `ssl_certificate_key` paths point to your files in `/etc/nginx/ssl/`.
-3. Verify the Nginx syntax: `nginx -t`.
+1. 打开配置文件：`vi ragflow.conf`。
+2. 确保 `ssl_certificate` 和 `ssl_certificate_key` 路径指向 `/etc/nginx/ssl/` 中的文件。
+3. 验证 Nginx 语法：`nginx -t`。
 
-## 7. Apply the configuration
+## 7. 应用配置
 
-Reload Nginx to apply changes:
+重新加载 Nginx 以应用更改：
 
 ```bash
 nginx -s reload
 ```
 
-If the changes do not take effect, exit the container and restart it:
+如果更改未生效，退出容器并重启：
 
 ```bash
 exit
 docker restart docker-ragflow-cpu-1
 ```
 
-## Configuration persistence
+## 配置持久化
 
-:::tip IMPORTANT
-Changes made via `docker cp` and `docker exec` are lost if the container is removed or stopped via `docker-compose down`.
-**Recommendation**: After a successful test, store the certificates on the host machine and use `volumes` in your `docker-compose.yaml` to mount the certificates and `ragflow.conf` permanently.
+:::tip 重要
+通过 `docker cp` 和 `docker exec` 所做的更改在容器被移除或通过 `docker-compose down` 停止后将会丢失。
+**建议**：测试成功后，将证书存储在宿主机上，并在 `docker-compose.yaml` 中使用 `volumes` 挂载证书和 `ragflow.conf`，以实现持久化。
 :::

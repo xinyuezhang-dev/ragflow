@@ -5,40 +5,40 @@ sidebar_custom_props: {
   categoryIcon: LucideUserCog
 }
 ---
-# Manage team members
+# 管理团队成员
 
-Invite or remove team members.
+邀请或移除团队成员。
 
 ---
 
-By default, each RAGFlow user is assigned a single team named after their name. RAGFlow allows you to invite RAGFlow users to your team. Your team members can help you:
+默认情况下，每个 RAGFlow 用户被分配一个以自己名字命名的团队。RAGFlow 允许您邀请其他 RAGFlow 用户加入您的团队。您的团队成员可以帮助您：
 
-- Upload documents to your shared datasets.
-- Parse documents in your shared datasets.
-- Use your shared Agents.
+- 向您共享的数据集上传文档。
+- 解析您共享的数据集中的文档。
+- 使用您共享的 Agent。
 
-:::tip NOTE
-- Your team members are currently *not* allowed to invite users to your team, and only you, the team owner, is permitted to do so.
-- Sharing added models with team members is only available in RAGFlow's Enterprise edition.
+:::tip 注意
+- 团队成员目前*不*允许邀请用户加入您的团队，只有您（团队所有者）有权这样做。
+- 与团队成员共享已添加的模型仅在 RAGFlow 企业版中可用。
 :::
 
-## Prerequisites
+## 前提条件
 
-1. Ensure that the invited team member is a RAGFlow user and that the Email address used is associated with a RAGFlow user account.
-2. To allow your team members to view and update your dataset, ensure that you set **Permissions** on its **Configuration** page from **Only me** to **Team**.
+1. 确保受邀团队成员是 RAGFlow 用户，且使用的电子邮件地址已关联 RAGFlow 用户账户。
+2. 要允许团队成员查看和更新您的数据集，请确保在数据集的 **Configuration** 页面上将 **Permissions** 从 **Only me** 更改为 **Team**。
 
-## Invite team members
+## 邀请团队成员
 
-Click on your avatar in the top right corner of the page, then select **Team** in the left-hand panel to access the **Team** page.
+点击页面右上角的头像，然后在左侧面板中选择 **Team** 进入 **Team** 页面。
 
 ![team_view](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/team_view.jpg)
 
-_On the **Team** page, you can view the information about members of your team and the teams you have joined._
+_在 **Team** 页面上，您可以查看团队成员的信息以及您已加入的团队。_
 
-You are, by default, the owner of your own team and the only person permitted to invite users to join your team or remove team members.
+默认情况下，您是自有团队的所有者，也是唯一有权邀请用户加入团队或移除团队成员的人。
 
 ![invite_user](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/invite_user.jpg)
 
-## Remove team members
+## 移除团队成员
 
 ![delete_invite](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/delete_invite.jpg)

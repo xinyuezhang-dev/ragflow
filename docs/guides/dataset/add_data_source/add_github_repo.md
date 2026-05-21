@@ -6,62 +6,64 @@ sidebar_custom_props: {
 }
 ---
 
-# Add GitHub repo
+# 添加 GitHub 仓库
 
-Link your GitHub repo for pull request or issue synchronization.
+关联您的 GitHub 仓库以同步 pull request 或 issue。
 
 ---
 
-This document explains how to link your GitHub repository to RAGFlow to synchronize pull requests and issues.
+本文档介绍如何将 GitHub 仓库关联到 RAGFlow 以同步 pull request 和 issue。
 
-## 1. GitHub configuration
+## 1. GitHub 配置
 
-Before configuring RAGFlow, you must prepare your GitHub account and generate the necessary credentials.
+在配置 RAGFlow 之前，必须先准备 GitHub 账户并生成必要的凭证。
 
-### Step a: Public email configuration
+### 步骤 a：公开邮箱配置
 
-To ensure smooth identity matching and permission synchronization between your organization and the RAG engine, it is a best practice to make your email visible.
+为确保组织与 RAG 引擎之间的身份匹配和权限同步顺畅，建议将邮箱设为可见。
 
-1. Go to your GitHub **Settings** > **Emails**.
-2. Uncheck "Keep my email addresses private".
-3. Go to **Public profile** and ensure your primary email is selected in the **Public email** dropdown.
+1. 进入 GitHub **Settings** > **Emails**。
+2. 取消勾选"Keep my email addresses private"。
+3. 进入 **Public profile**，确保在 **Public email** 下拉菜单中选择了您的主邮箱。
 
-### Step b: Generate a personal access token (PAT)
+### 步骤 b：生成个人访问令牌（PAT）
 
-1. Navigate to **Settings** > **Developer settings** > **Personal access tokens** > **Tokens (classic)**.
-2. Click **Generate new token (classic)**.
-3. **Required scopes:** - **`repo` (Full control):** Essential for accessing private repositories, PRs, and issues.
-    - **`read:org` (Optional):** If you are syncing repositories across an entire organization.
-    - **`workflow` (Optional):** Recommended if you intend to index GitHub Action logs or CI/CD metadata.
-4. **Copy the token:** Save this immediately; it will not be displayed again.
+1. 导航到 **Settings** > **Developer settings** > **Personal access tokens** > **Tokens (classic)**。
+2. 点击 **Generate new token (classic)**。
+3. **所需作用域：**
+   - **`repo`（完全控制）：** 访问私有仓库、PR 和 issue 所必需。
+   - **`read:org`（可选）：** 如果您要同步整个组织的仓库。
+   - **`workflow`（可选）：** 如果您打算索引 GitHub Action 日志或 CI/CD 元数据，建议勾选。
+4. **复制令牌：** 立即保存，此令牌不会再次显示。
 
-## 2. RAGFlow connector setup
+## 2. RAGFlow 连接器设置
 
-Once your GitHub token is ready, register the external data source within your RAGFlow instance.
+GitHub 令牌准备就绪后，在 RAGFlow 实例中注册外部数据源。
 
-1. **Access data sources:** Click on your profile icon in RAGFlow and select **Data source**.
-2. **Add GitHub connector:** Click **+ Add** and select the **GitHub** icon.
-3. **Input configuration:**
-    - **Source name:** Name it based on the repository (e.g., `ragflow-repo`).
-    - **Repo owner:** The username or organization (e.g., `infiniflow`).
-    - **Repo name:** The repository identifier (e.g., `ragflow`).
-    - **Access token:** Paste the PAT generated in section 1.
-    - **Include Pull Request** Whether to include pull requests in the selected repo.
-    - **Include Issues** Whether to include issues in the selected repo.
-4. Click **Save** to confirm your changes.  
-   *RAGFlow validates the connection immediately.*
+1. **访问数据源：** 在 RAGFlow 中点击您的个人头像，选择 **Data source**。
+2. **添加 GitHub 连接器：** 点击 **+ Add** 并选择 **GitHub** 图标。
+3. **输入配置：**
+   - **Source name：** 根据仓库命名（例如 `ragflow-repo`）。
+   - **Repo owner：** 用户名或组织名（例如 `infiniflow`）。
+   - **Repo name：** 仓库标识符（例如 `ragflow`）。
+   - **Access token：** 粘贴在第 1 节中生成的 PAT。
+   - **Include Pull Request**：是否包含所选仓库中的 pull request。
+   - **Include Issues**：是否包含所选仓库中的 issue。
+4. 点击 **Save** 确认更改。
+   *RAGFlow 会立即验证连接。*
 
-:::tip NOTE
-Currently deleted or modified files are not synchronized automatically. This feature is coming soon. Thanks to Gisselle-Gonzalez for requesting [this feature](https://github.com/infiniflow/ragflow/issues/13708).
+:::tip 注意
+目前，已删除或修改的文件不会自动同步。此功能即将推出。感谢 Gisselle-Gonzalez 提出[此功能请求](https://github.com/infiniflow/ragflow/issues/13708)。
 :::
 
-## 3. Dataset binding & ingestion
+## 3. 数据集绑定与数据摄入
 
-Finally, link the connector to a specific knowledge base to begin the RAG process.
+最后，将连接器关联到特定知识库以启动 RAG 流程。
 
-1. **Create/select dataset:** Go to the **Dataset** tab and enter your target dataset.
-2. **Link external source:** Click **+ Add file** and select **External data source**.
-3. **Select GitHub source:** Pick the connector you just created.
-4. **Trigger initial sync:** - The files from the repo will appear in your file list.
-    - Select the files and click **Run/parsing**.
-    - **Parser selection:** For codebases, use the **"Naive"** parser for general text extraction or a specific code-aware template if available in your current version.
+1. **创建/选择数据集：** 进入 **Dataset** 选项卡，进入目标数据集。
+2. **关联外部源：** 点击 **+ Add file** 并选择 **External data source**。
+3. **选择 GitHub 源：** 选择刚刚创建的连接器。
+4. **触发初始同步：**
+   - 仓库中的文件将出现在文件列表中。
+   - 选择文件并点击 **Run/parsing**。
+   - **解析器选择：** 对于代码库，使用 **"Naive"** 解析器进行通用文本提取，或使用当前版本中可用的特定代码感知模板。

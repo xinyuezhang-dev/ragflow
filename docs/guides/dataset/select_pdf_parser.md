@@ -5,19 +5,19 @@ sidebar_custom_props: {
   categoryIcon: LucideFileText
 }
 ---
-# Select PDF parser
+# 选择 PDF 解析器
 
-Select a visual model for parsing your PDFs.
+选择用于解析 PDF 的视觉模型。
 
 ---
 
-RAGFlow isn't one-size-fits-all. It is built for flexibility and supports deeper customization to accommodate more complex use cases. From v0.17.0 onwards, RAGFlow decouples DeepDoc-specific data extraction tasks from chunking methods **for PDF files**. This separation enables you to autonomously select a visual model for OCR (Optical Character Recognition), TSR (Table Structure Recognition), and DLR (Document Layout Recognition) tasks that balances speed and performance to suit your specific use cases. If your PDFs contain only plain text, you can opt to skip these tasks by selecting the **Naive** option, to reduce the overall parsing time.
+RAGFlow 并非一刀切的方案。它专为灵活性而构建，支持更深入的定制以适应更复杂的用例。从 v0.17.0 起，RAGFlow 将 DeepDoc 特定的数据提取任务与**PDF 文件**的分块方法解耦。这种分离使您能够自主选择一个在速度和性能之间取得平衡的视觉模型，用于 OCR（光学字符识别）、TSR（表格结构识别）和 DLR（文档版面识别）任务，以适应特定的用例。如果 PDF 仅包含纯文本，您可以选择 **Naive** 选项跳过这些任务，以减少整体解析时间。
 
 ![data extraction](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/data_extraction.jpg)
 
-## Prerequisites
+## 前提条件
 
-- The PDF parser dropdown menu appears only when you select a chunking method compatible with PDFs, including:
+- PDF parser 下拉菜单仅在选择与 PDF 兼容的分块方法时出现，包括：
   - **General**
   - **Manual**
   - **Paper**
@@ -25,67 +25,67 @@ RAGFlow isn't one-size-fits-all. It is built for flexibility and supports deeper
   - **Laws**
   - **Presentation**
   - **One**
-- To use a third-party visual model for parsing PDFs, ensure you have set a default VLM under **Set default models** on the **Model providers** page.
+- 要使用第三方视觉模型解析 PDF，请确保在 **Model providers** 页面的 **Set default models** 下设置了默认 VLM。
 
-## Quickstart
+## 快速入门
 
-1. On your dataset's **Configuration** page, select a chunking method, say **General**.
+1. 在数据集的 **Configuration** 页面，选择分块方法，例如 **General**。
 
-   _The **PDF parser** dropdown menu appears._
+   _此时出现 **PDF parser** 下拉菜单。_
 
-2. Select the option that works best with your scenario:
+2. 选择最适合您场景的选项：
 
-- DeepDoc: (Default) The default visual model performing OCR, TSR, and DLR tasks on PDFs, but can be time-consuming.
-- Naive: Skip OCR, TSR, and DLR tasks if _all_ your PDFs are plain text.
-- [MinerU](https://github.com/opendatalab/MinerU): (Experimental) An open-source tool that converts PDF into machine-readable formats.
-- [Docling](https://github.com/docling-project/docling): (Experimental) An open-source document processing tool for gen AI.
-- [OpenDataLoader](https://github.com/opendataloader-project/opendataloader-pdf): (Experimental) A deterministic, local-first PDF parser with structured JSON + Markdown output. Runs as a standalone service container so no Java runtime is needed on the RAGFlow host.
-- A third-party visual model from a specific model provider.
+- DeepDoc：（默认）对 PDF 执行 OCR、TSR 和 DLR 任务的默认视觉模型，但可能比较耗时。
+- Naive：如果*所有* PDF 都是纯文本，跳过 OCR、TSR 和 DLR 任务。
+- [MinerU](https://github.com/opendatalab/MinerU)：（实验性）将 PDF 转换为机器可读格式的开源工具。
+- [Docling](https://github.com/docling-project/docling)：（实验性）面向生成式 AI 的开源文档处理工具。
+- [OpenDataLoader](https://github.com/opendataloader-project/opendataloader-pdf)：（实验性）一个确定性的本地优先 PDF 解析器，输出结构化 JSON + Markdown。作为独立服务容器运行，因此 RAGFlow 宿主机无需 Java 运行时。
+- 来自特定模型提供商的第三方视觉模型。
 
-:::danger IMPORTANT
-Starting from v0.22.0, RAGFlow includes MinerU (&ge; 2.6.3) as an optional PDF parser of multiple backends. Please note that RAGFlow acts only as a *remote client* for MinerU, calling the MinerU API to parse documents and reading the returned files. To use this feature:
+:::danger 重要
+从 v0.22.0 开始，RAGFlow 包含 MinerU（&ge; 2.6.3）作为可选的多后端 PDF 解析器。请注意，RAGFlow 仅作为 MinerU 的*远程客户端*，调用 MinerU API 解析文档并读取返回的文件。要使用此功能：
 :::
 
-1. Prepare a reachable MinerU API service (FastAPI server).
-2. In the **.env** file or from the **Model providers** page in the UI, configure RAGFlow as a remote client to MinerU:
-   - `MINERU_APISERVER`: The MinerU API endpoint (e.g., `http://mineru-host:8886`).
-   - `MINERU_BACKEND`: The MinerU backend:
-      - `"pipeline"` (default)
+1. 准备一个可访问的 MinerU API 服务（FastAPI 服务器）。
+2. 在 **.env** 文件中或通过 UI 的 **Model providers** 页面，将 RAGFlow 配置为 MinerU 的远程客户端：
+   - `MINERU_APISERVER`：MinerU API 端点（如 `http://mineru-host:8886`）。
+   - `MINERU_BACKEND`：MinerU 后端：
+      - `"pipeline"`（默认）
       - `"vlm-http-client"`
       - `"vlm-transformers"`
       - `"vlm-vllm-engine"`
       - `"vlm-mlx-engine"`
       - `"vlm-vllm-async-engine"`
-      - `"vlm-lmdeploy-engine"`.
-   - `MINERU_SERVER_URL`: (optional) The downstream vLLM HTTP server (e.g., `http://vllm-host:30000`). Applicable when `MINERU_BACKEND` is set to `"vlm-http-client"`. 
-   - `MINERU_OUTPUT_DIR`: (optional) The local directory for holding the outputs of the MinerU API service (zip/JSON) before ingestion.
-   - `MINERU_DELETE_OUTPUT`: Whether to delete temporary output when a temporary directory is used:
-     - `1`: Delete.
-     - `0`: Retain.
-3. In the web UI, navigate to your dataset's **Configuration** page and find the **Ingestion pipeline** section:  
-   - If you decide to use a chunking method from the **Built-in** dropdown, ensure it supports PDF parsing, then select **MinerU** from the **PDF parser** dropdown.
-   - If you use a custom ingestion pipeline instead, select **MinerU** in the **PDF parser** section of the **Parser** component.
+      - `"vlm-lmdeploy-engine"`。
+   - `MINERU_SERVER_URL`：（可选）下游 vLLM HTTP 服务器（如 `http://vllm-host:30000`）。当 `MINERU_BACKEND` 设置为 `"vlm-http-client"` 时适用。
+   - `MINERU_OUTPUT_DIR`：（可选）存放 MinerU API 服务输出文件（zip/JSON）的本地目录，用于数据摄入前。
+   - `MINERU_DELETE_OUTPUT`：使用临时目录时是否删除临时输出：
+     - `1`：删除。
+     - `0`：保留。
+3. 在 Web UI 中，导航到数据集的 **Configuration** 页面，找到 **Ingestion pipeline** 部分：
+   - 如果使用 **Built-in** 下拉菜单中的分块方法，请确保它支持 PDF 解析，然后从 **PDF parser** 下拉菜单中选择 **MinerU**。
+   - 如果使用自定义数据摄入管道，请在 **Parser** 组件的 **PDF parser** 部分中选择 **MinerU**。
 
-To use an external Docling Serve instance (instead of local in-process Docling), set:
+要使用外部 Docling Serve 实例（而非本地进程内 Docling），请设置：
 
-- `DOCLING_SERVER_URL`: The Docling Serve API endpoint (for example, `http://docling-host:5001`).
+- `DOCLING_SERVER_URL`：Docling Serve API 端点（例如 `http://docling-host:5001`）。
 
-When `DOCLING_SERVER_URL` is set, RAGFlow sends PDF content to Docling Serve (`/v1/convert/source`, with fallback to `/v1alpha/convert/source`) and ingests the returned markdown/text. If the variable is not set, RAGFlow keeps using local Docling (`USE_DOCLING=true` + installed package) behavior.
+当设置 `DOCLING_SERVER_URL` 后，RAGFlow 将 PDF 内容发送到 Docling Serve（`/v1/convert/source`，回退到 `/v1alpha/convert/source`），并摄入返回的 markdown/文本。如果未设置该变量，RAGFlow 将继续使用本地 Docling（`USE_DOCLING=true` + 已安装的包）行为。
 
 :::note
-All MinerU environment variables are optional. When set, these values are used to auto-provision a MinerU OCR model for the tenant on first use. To avoid auto-provisioning, skip the environment variable settings and only configure MinerU from the **Model providers** page in the UI.
+所有 MinerU 环境变量都是可选的。设置这些值后，会在首次使用时为租户自动配置 MinerU OCR 模型。要避免自动配置，请跳过环境变量设置，仅从 UI 中的 **Model providers** 页面配置 MinerU。
 :::
 
-:::caution WARNING
-Third-party visual models are marked **Experimental**, because we have not fully tested these models for the aforementioned data extraction tasks.
+:::caution 警告
+第三方视觉模型标记为**实验性**，因为我们尚未对这些模型在以上数据提取任务中的表现进行完整测试。
 :::
 
-## Frequently asked questions
+## 常见问题
 
-### When should I select DeepDoc or a third-party visual model as the PDF parser?
+### 什么情况下应该选择 DeepDoc 或第三方视觉模型作为 PDF 解析器？
 
-Use a visual model to extract data if your PDFs contain formatted or image-based text rather than plain text. DeepDoc is the default visual model but can be time-consuming. You can also choose a lightweight or high-performance VLM depending on your needs and hardware capabilities.
+如果 PDF 包含格式化或图像型文本而非纯文本，请使用视觉模型提取数据。DeepDoc 是默认视觉模型，但可能比较耗时。您也可以根据需求和硬件能力选择轻量级或高性能的 VLM。
 
-### Can I select a visual model to parse my DOCX files?
+### 是否可以选择视觉模型来解析 DOCX 文件？
 
-No, you cannot. This dropdown menu is for PDFs only. To use this feature, convert your DOCX files to PDF first.
+不可以。此下拉菜单仅适用于 PDF。要使用此功能，请先将 DOCX 文件转换为 PDF。

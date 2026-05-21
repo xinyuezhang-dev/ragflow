@@ -5,51 +5,50 @@ sidebar_custom_props: {
   categoryIcon: LucideHome
 }
 ---
-# Begin component
+# Begin 组件
 
-The starting component in a workflow.
+工作流中的起始组件。
 
 ---
 
-The **Begin** component sets an opening greeting or accepts inputs from the user. It is automatically populated onto the canvas when you create an agent, whether from a template or from scratch (from a blank template). There should be only one **Begin** component in the workflow.
+**Begin** 组件设置开场问候语或接收用户输入。无论是从模板创建还是从零开始（空白模板），创建 Agent 时它会自动出现在画布上。工作流中只能有一个 **Begin** 组件。
 
-## Scenarios
+## 适用场景
 
-A **Begin** component is essential in all cases. Every agent includes a **Begin** component, which cannot be deleted.
+**Begin** 组件在所有情况下都是必需的。每个 Agent 都包含一个 **Begin** 组件，且不可删除。
 
-## Configurations
+## 配置说明
 
-Click the component to display its **Configuration** window. Here, you can set an opening greeting and the input parameters (global variables) for the agent.
+点击该组件显示其**配置**窗口。在此可以设置开场问候语和 Agent 的输入参数（全局变量）。
 
-### Mode
+### 模式
 
-Mode defines how the workflow is triggered.
+Mode 定义工作流的触发方式。
 
-- Conversational: The agent is triggered from a conversation.
-- Task: The agent starts without a conversation.
-- Webhook: Receive external HTTP requests via webhooks, enabling automated triggers and workflow initiation.  
-  *When selected, a unique Webhook URL is generated for the current agent.*
+- 对话模式（Conversational）：Agent 通过对话触发。
+- 任务模式（Task）：Agent 在无对话的情况下启动。
+- Webhook：通过 webhook 接收外部 HTTP 请求，实现自动触发和工作流启动。
+  *选中后，将为当前 Agent 生成唯一的 Webhook URL。*
 
 ![](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/webhook_mode.png)
 
-### Methods
+### 请求方法
 
-The supported HTTP methods. Available only when **Webhook** is selected as **Mode**.
+支持的 HTTP 方法。仅在 **Mode** 选择 **Webhook** 时可用。
 
+### 安全认证
 
-### Security
+身份认证方式，*仅*在 **Mode** 选择 **Webhook** 时可用。包括：
 
-The authentication method to choose, available *only* when **Webhook** is selected as **Mode**. Including:
-
-- **token**: Token-based authentication.
-- **basic**: Basic authentication.
-- **jwt**: JWT authentication.  
+- **token**：基于令牌的身份验证。
+- **basic**：基本身份验证。
+- **jwt**：JWT 身份验证。
 
 ### Schema
 
-The schema defines the data structure for HTTP requests received by the system in **Webhook** mode. It configurations include:
+Schema 定义了系统在 **Webhook** 模式下接收的 HTTP 请求的数据结构。其配置包括：
 
-- Content type:
+- Content type：
   - `application/json`
   - `multipart/form-data`
   - `application/x-www-form-urlencoded`
@@ -59,68 +58,68 @@ The schema defines the data structure for HTTP requests received by the system i
 - Header parameters
 - Request body parameters
 
-### Response
+### 响应
 
-Available only when **Webhook** is selected as **Mode**. 
+仅在 **Mode** 选择 **Webhook** 时可用。
 
-The response mode of the workflow, i.e., how the workflow respond to external HTTP requests. Supported options:
+工作流的响应模式，即工作流如何响应外部 HTTP 请求。支持的选项：
 
-- **Accepted response**: When an HTTP request is validated, a success response is returned immediately, and the workflow runs asynchronously in the background.
-  - When selected, you configure the corresponding HTTP status code and message in the **Begin** component.
-  - The HTTP status code to return is in the range of `200-399`.
-- **Final response**: The system returns the final processing result only after the entire workflow completes.
-  - When selected, you configure the corresponding HTTP status code and message in the [message](./message.md) component.
-  - The HTTP status code to return is in the range of `200-399`.
+- **Accepted response**：当 HTTP 请求通过验证后，立即返回成功响应，工作流在后台异步运行。
+  - 选择此项后，在 **Begin** 组件中配置相应的 HTTP 状态码和消息。
+  - 返回的 HTTP 状态码范围为 `200-399`。
+- **Final response**：系统仅在整个工作流完成后才返回最终处理结果。
+  - 选择此项后，在 [Message](./message.md) 组件中配置相应的 HTTP 状态码和消息。
+  - 返回的 HTTP 状态码范围为 `200-399`。
 
-### Opening greeting
+### 开场问候语
 
-**Conversational mode only.**
+**仅对话模式。**
 
-An agent in conversational mode begins with an opening greeting. It is the agent's first message to the user in conversational mode, which can be a welcoming remark or an instruction to guide the user forward.
+对话模式下的 Agent 以开场问候语开始。这是 Agent 在对话模式下对用户说的第一句话，可以是欢迎词或引导用户继续操作的说明。
 
-### Global variables
+### 全局变量
 
-You can define global variables within the **Begin** component, which can be either mandatory or optional. Once set, users will need to provide values for these variables when engaging with the agent. Click **+ Add variable** to add a global variable, each with the following attributes:
+您可以在 **Begin** 组件中定义全局变量，这些变量可以是必填的或可选的。设置后，用户在与 Agent 交互时需要为这些变量提供值。点击 **+ 添加变量**添加全局变量，每个变量具有以下属性：
 
-- **Name**: _Required_  
-  A descriptive name providing additional details about the variable.  
-- **Type**: _Required_  
-  The type of the variable:
-  - **Single-line text**: Accepts a single line of text without line breaks.
-  - **Paragraph text**: Accepts multiple lines of text, including line breaks.
-  - **Dropdown options**: Requires the user to select a value for this variable from a dropdown menu. And you are required to set _at least_ one option for the dropdown menu.
-  - **file upload**: Requires the user to upload one or multiple files.
-  - **Number**: Accepts a number as input.
-  - **Boolean**: Requires the user to toggle between on and off.
-- **Key**: _Required_  
-  The unique variable name.
-- **Optional**: A toggle indicating whether the variable is optional.
+- **Name**：*必填*
+  描述性名称，提供关于变量的附加说明。
+- **Type**：*必填*
+  变量的类型：
+  - **Single-line text**：接受单行文本，不含换行符。
+  - **Paragraph text**：接受多行文本，包含换行符。
+  - **Dropdown options**：要求用户从下拉菜单中选择变量的值。需要设置*至少*一个下拉选项。
+  - **file upload**：要求用户上传一个或多个文件。
+  - **Number**：接受数字输入。
+  - **Boolean**：要求用户在开和关之间切换。
+- **Key**：*必填*
+  唯一的变量名。
+- **Optional**：一个开关，表示该变量是否可选。
 
-:::tip NOTE
-To pass in parameters from a client, call:
+:::tip 注意
+要从客户端传入参数，请调用：
 
-- HTTP method [Converse with agent](../../../references/http_api_reference.md#converse-with-agent), or
-- Python method [Converse with agent](../../../references/python_api_reference.md#converse-with-agent).
-  :::
+- HTTP 方法 [Converse with agent](../../../references/http_api_reference.md#converse-with-agent)，或
+- Python 方法 [Converse with agent](../../../references/python_api_reference.md#converse-with-agent)。
+:::
 
-:::danger IMPORTANT
-If you set the key type as **file**, ensure the token count of the uploaded file does not exceed your model provider's maximum token limit; otherwise, the plain text in your file will be truncated and incomplete.
+:::danger 重要
+如果将键类型设置为 **file**，请确保上传文件的 token 数量不超过模型提供商的最大 token 限制；否则文件中的纯文本将被截断且不完整。
 :::
 
 :::note
-You can tune document parsing and embedding efficiency by setting the environment variables `DOC_BULK_SIZE` and `EMBEDDING_BATCH_SIZE`.
+您可以通过设置环境变量 `DOC_BULK_SIZE` 和 `EMBEDDING_BATCH_SIZE` 来调整文档解析和嵌入效率。
 :::
 
-## Frequently asked questions
+## 常见问题
 
-### Is the uploaded file in a dataset?
+### 上传的文件在数据集中吗？
 
-No. Files uploaded to an agent as input are not stored in a dataset and hence will not be processed using RAGFlow's built-in OCR, DLR or TSR models, or chunked using RAGFlow's built-in chunking methods.
+不。上传到 Agent 作为输入的文件不会存储在数据集中，因此不会使用 RAGFlow 内置的 OCR、DLR 或 TSR 模型进行处理，也不会使用 RAGFlow 内置的分块方法进行分块。
 
-### File size limit for an uploaded file
+### 上传文件的文件大小限制
 
-There is no _specific_ file size limit for a file uploaded to an agent. However, note that model providers typically have a default or explicit maximum token setting, which can range from 8196 to 128k: The plain text part of the uploaded file will be passed in as the key value, but if the file's token count exceeds this limit, the string will be truncated and incomplete.
+上传到 Agent 的文件没有*特定的*文件大小限制。但请注意，模型提供商通常有默认或显式的最大 token 设置，范围从 8196 到 128k 不等：上传文件的纯文本部分将作为键值传入，但如果文件的 token 数超过此限制，字符串将被截断且不完整。
 
-:::tip NOTE
-The variables `MAX_CONTENT_LENGTH` in `/docker/.env` and `client_max_body_size` in `/docker/nginx/nginx.conf` set the file size limit for each upload to a dataset or RAGFlow's File system. These settings DO NOT apply in this scenario.
+:::tip 注意
+`/docker/.env` 中的变量 `MAX_CONTENT_LENGTH` 和 `/docker/nginx/nginx.conf` 中的 `client_max_body_size` 设置的是每次上传到数据集或 RAGFlow 文件系统的文件大小限制。这些设置不适用于此场景。
 :::

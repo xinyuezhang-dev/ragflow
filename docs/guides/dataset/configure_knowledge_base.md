@@ -5,145 +5,145 @@ sidebar_custom_props: {
   categoryIcon: LucideCog
 }
 ---
-# Configure dataset
+# 配置数据集
 
-Most of RAGFlow's chat assistants and Agents are based on datasets. Each of RAGFlow's datasets serves as a knowledge source, *parsing* files uploaded from your local machine and file references generated in RAGFlow's File system into the real 'knowledge' for future AI chats. This guide demonstrates some basic usages of the dataset feature, covering the following topics:
+RAGFlow 的大多数对话助手和 Agent 都基于数据集。每个 RAGFlow 数据集作为一个知识源，将用户从本地上传的文件以及在 RAGFlow 文件系统中生成的文件引用*解析*为真正的"知识"，用于后续的 AI 对话。本指南演示数据集功能的一些基本用法，涵盖以下主题：
 
-- Create a dataset
-- Configure a dataset
-- Search for a dataset
-- Delete a dataset
+- 创建数据集
+- 配置数据集
+- 搜索数据集
+- 删除数据集
 
-## Create dataset
+## 创建数据集
 
-With multiple datasets, you can build more flexible, diversified question answering. To create your first dataset:
+拥有多个数据集可以构建更灵活、多样化的问答。要创建第一个数据集：
 
 ![create dataset](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/create_knowledge_base.jpg)
 
-_Each time a dataset is created, a folder with the same name is generated in the **root/.knowledgebase** directory._
+_每次创建数据集时，都会在 **root/.knowledgebase** 目录中生成一个同名文件夹。_
 
-## Configure dataset
+## 配置数据集
 
-The following screenshot shows the configuration page of a dataset. A proper configuration of your dataset is crucial for future AI chats. For example, choosing the wrong embedding model or chunking method would cause unexpected semantic loss or mismatched answers in chats. 
+以下截图显示数据集的配置页面。正确配置数据集对于未来的 AI 对话至关重要。例如，选择错误的嵌入模型或分块方法会导致意外的语义丢失或不匹配的对话回答。
 
 ![dataset configuration](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/configure_knowledge_base.jpg)
 
-This section covers the following topics:
+本节涵盖以下主题：
 
-- Select chunking method
-- Select embedding model
-- Upload file
-- Parse file
-- Intervene with file parsing results
-- Run retrieval testing
+- 选择分块方法
+- 选择嵌入模型
+- 上传文件
+- 解析文件
+- 干预文件解析结果
+- 运行检索测试
 
-### Select chunking method
+### 选择分块方法
 
-RAGFlow offers multiple built-in chunking template to facilitate chunking files of different layouts and ensure semantic integrity. From the **Built-in** chunking method dropdown under **Parse type**, you can choose the default template that suits the layouts and formats of your files. The following table shows the descriptions and the compatible file formats of each supported chunk template:
+RAGFlow 提供多种内置分块模板，方便对不同版面的文件进行分块并确保语义完整性。从 **Parse type** 下的 **Built-in** 分块方法下拉菜单中，可以选择适合文件版面和格式的默认模板。下表显示了每种支持的分块模板的描述和兼容的文件格式：
 
-| **Template** | Description                                                                   | File format                                                                                             |
-|--------------|-------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
-| General      | Files are consecutively chunked based on a preset chunk token number.         | MD, MDX, DOCX, XLSX, XLS (Excel 97-2003), PPT, PDF, TXT, JPEG, JPG, PNG, TIF, GIF, CSV, JSON, EML, HTML |
-| Q&A          | Retrieves relevant information and generates answers to respond to questions. | XLSX, XLS (Excel 97-2003), CSV/TXT                                                                      |
-| Resume       | Enterprise edition only. You can also try it out on cloud.ragflow.io.          | DOCX, PDF, TXT                                                                                          |
-| Manual       |                                                                               | PDF                                                                                                     |
-| Table        | The table mode uses TSI technology for efficient data parsing.                | XLSX, XLS (Excel 97-2003), CSV/TXT                                                                      |
-| Paper        |                                                                               | PDF                                                                                                     |
-| Book         |                                                                               | DOCX, PDF, TXT                                                                                          |
-| Laws         |                                                                               | DOCX, PDF, TXT                                                                                          |
-| Presentation |                                                                               | PDF, PPTX                                                                                               |
-| Picture      |                                                                               | JPEG, JPG, PNG, TIF, GIF                                                                                |
-| One          | Each document is chunked in its entirety (as one).                            | DOCX, XLSX, XLS (Excel 97-2003), PDF, TXT                                                               |
-| Tag          | The dataset functions as a tag set for the others.                            | XLSX, CSV/TXT                                                                                           |
+| **模板**       | 描述                                                      | 文件格式                                                                                             |
+|--------------|----------------------------------------------------------|------------------------------------------------------------------------------------------------------|
+| General      | 文件按预设的分块 token 数量连续分块。                         | MD, MDX, DOCX, XLSX, XLS (Excel 97-2003), PPT, PDF, TXT, JPEG, JPG, PNG, TIF, GIF, CSV, JSON, EML, HTML |
+| Q&A          | 检索相关信息并生成答案以回答问题。                              | XLSX, XLS (Excel 97-2003), CSV/TXT                                                                   |
+| Resume       | 仅企业版，也可在 cloud.ragflow.io 上试用。                     | DOCX, PDF, TXT                                                                                       |
+| Manual       |                                                          | PDF                                                                                                  |
+| Table        | 表格模式使用 TSI 技术进行高效数据解析。                          | XLSX, XLS (Excel 97-2003), CSV/TXT                                                                   |
+| Paper        |                                                          | PDF                                                                                                  |
+| Book         |                                                          | DOCX, PDF, TXT                                                                                       |
+| Laws         |                                                          | DOCX, PDF, TXT                                                                                       |
+| Presentation |                                                          | PDF, PPTX                                                                                            |
+| Picture      |                                                          | JPEG, JPG, PNG, TIF, GIF                                                                             |
+| One          | 每个文档整体作为一个分块。                                     | DOCX, XLSX, XLS (Excel 97-2003), PDF, TXT                                                            |
+| Tag          | 该数据集作为其他数据集的标签集。                                | XLSX, CSV/TXT                                                                                        |
 
-You can also change a file's chunking method on the **Files** page.
+您也可以在 **Files** 页面上更改文件的分块方法。
 
 ![change chunking method](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/change_chunking_method.jpg)
 
 <details>
-  <summary>From v0.21.0 onward, RAGFlow supports ingestion pipeline for customized data ingestion and cleansing workflows.</summary>
+  <summary>从 v0.21.0 起，RAGFlow 支持数据摄入管道，用于自定义数据摄入和清洗工作流。</summary>
    
-  To use a customized data pipeline:
+  要使用自定义数据管道：
 
-  1. On the **Agent** page, click **+ Create agent** > **Create from blank**.
-  2. Select **Ingestion pipeline** and name your data pipeline in the popup, then click **Save** to show the data pipeline canvas.
-  3. After updating your data pipeline, click **Save** on the top right of the canvas.
-  4. Navigate to the **Configuration** page of your dataset, select **Choose pipeline** in **Ingestion pipeline**.
+  1. 在 **Agent** 页面，点击 **+ 创建 Agent** > **Create from blank**。
+  2. 选择 **Ingestion pipeline** 并在弹出窗口中命名数据管道，然后点击 **Save** 显示数据管道画布。
+  3. 更新数据管道后，点击画布右上角的 **Save**。
+  4. 导航到数据集的 **Configuration** 页面，在 **Ingestion pipeline** 中选择 **Choose pipeline**。
      
-     *Your saved data pipeline will appear in the dropdown menu below.*
+     *您保存的数据管道将出现在下方的下拉菜单中。*
 
 </details>
 
-### Select embedding model
+### 选择嵌入模型
 
-An embedding model converts chunks into embeddings. It cannot be changed once the dataset has chunks. To switch to a different embedding model, you must delete all existing chunks in the dataset. The obvious reason is that we *must* ensure that files in a specific dataset are converted to embeddings using the *same* embedding model (ensure that they are compared in the same embedding space).
+嵌入模型将分块转换为嵌入向量。一旦数据集有了分块，嵌入模型就无法更改。要切换到不同的嵌入模型，必须删除数据集中的所有现有分块。原因很明显：我们*必须*确保特定数据集中的文件使用*相同*的嵌入模型转换为嵌入向量（确保它们在相同的嵌入空间中进行比较）。
 
-:::danger IMPORTANT
-Some embedding models are optimized for specific languages, so performance may be compromised if you use them to embed documents in other languages.
+:::danger 重要
+某些嵌入模型针对特定语言进行了优化，如果用于嵌入其他语言的文档，性能可能会受到影响。
 :::
 
-### Upload file
+### 上传文件
 
-- RAGFlow's File system allows you to link a file to multiple datasets, in which case each target dataset holds a reference to the file.
-- In **Knowledge Base**, you are also given the option of uploading a single file or a folder of files (bulk upload) from your local machine to a dataset, in which case the dataset holds file copies. 
+- RAGFlow 的文件系统允许将文件关联到多个数据集，此时每个目标数据集持有该文件的引用。
+- 在 **Knowledge Base** 中，您还可以选择从本地上传单个文件或文件夹（批量上传）到数据集，此时数据集持有文件副本。
 
-While uploading files directly to a dataset seems more convenient, we *highly* recommend uploading files to RAGFlow's File system and then linking them to the target datasets. This way, you can avoid permanently deleting files uploaded to the dataset. 
+虽然直接上传文件到数据集看起来更方便，但我们*强烈*建议先将文件上传到 RAGFlow 文件系统，然后再将它们关联到目标数据集。这样，可以避免永久删除已上传到数据集的文件。
 
-### Parse file
+### 解析文件
 
-File parsing is a crucial topic in dataset configuration. The meaning of file parsing in RAGFlow is twofold: chunking files based on file layout and building embedding and full-text (keyword) indexes on these chunks. After having selected the chunking method and embedding model, you can start parsing a file:
+文件解析是数据集配置中的一个关键话题。RAGFlow 中的文件解析有两层含义：根据文件版面进行分块，以及基于这些分块构建嵌入和全文（关键词）索引。选择分块方法和嵌入模型后，即可开始解析文件：
 
 ![parse file](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/parse_file.jpg)
 
-- As shown above, RAGFlow allows you to use a different chunking method for a particular file, offering flexibility beyond the default method. 
-- As shown above, RAGFlow allows you to enable or disable individual files, offering finer control over dataset-based AI chats. 
+- 如上所示，RAGFlow 允许对特定文件使用不同的分块方法，提供超出默认方法的灵活性。
+- 如上所示，RAGFlow 允许启用或禁用单个文件，提供对基于数据集的 AI 对话的更精细控制。
 
-### Intervene with file parsing results
+### 干预文件解析结果
 
-RAGFlow features visibility and explainability, allowing you to view the chunking results and intervene where necessary. To do so: 
+RAGFlow 具有可见性和可解释性，允许您查看分块结果并在必要时进行干预。操作如下：
 
-1. Click on the file that completes file parsing to view the chunking results: 
+1. 点击完成文件解析的文件查看分块结果：
 
-   _You are taken to the **Chunk** page:_
+   _您会进入 **Chunk** 页面：_
 
    ![chunks](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/file_chunks.jpg)
 
-2. Hover over each snapshot for a quick view of each chunk.
+2. 将鼠标悬停在各快照上快速查看每个分块。
 
-3. Double-click the chunked texts to add keywords, questions, tags, or make *manual* changes where necessary:
+3. 双击分块文本添加关键词、问题、标签或进行*手动*更改：
 
    ![update chunk](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/add_keyword_question.jpg)
 
-:::caution NOTE
-You can add keywords to a file chunk to increase its ranking for queries containing those keywords. This action increases its keyword weight and can improve its position in search list.  
+:::caution 注意
+您可以为文件分块添加关键词，以提高其在包含这些关键词的查询中的排名。此操作增加其关键词权重，可改善其在搜索结果列表中的位置。
 :::
 
-4. In Retrieval testing, ask a quick question in **Test text** to double-check if your configurations work:
+4. 在检索测试中，在 **Test text** 中快速提问，以二次确认配置是否有效：
 
-   _As you can tell from the following, RAGFlow responds with truthful citations._
+   _从以下可以看出，RAGFlow 以真实的引用作为回答。_
 
    ![retrieval test](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/retrieval_test.jpg)
 
-### Run retrieval testing
+### 运行检索测试
 
-RAGFlow uses multiple recall of both full-text search and vector search in its chats. Prior to setting up an AI chat, consider adjusting the following parameters to ensure that the intended information always turns up in answers:
+RAGFlow 在对话中使用全文搜索和向量搜索的多重召回。在设置 AI 对话之前，考虑调整以下参数以确保预期信息始终出现在答案中：
 
-- Similarity threshold: Chunks with similarities below the threshold will be filtered. By default, it is set to 0.2.
-- Vector similarity weight: The percentage by which vector similarity contributes to the overall score. By default, it is set to 0.3.
+- 相似度阈值：低于该阈值的分块将被过滤。默认设置为 0.2。
+- 向量相似度权重：向量相似度在总分中所占的百分比。默认设置为 0.3。
 
-See [Run retrieval test](./run_retrieval_test.md) for details.
+详情参见[运行检索测试](./run_retrieval_test.md)。
 
-## Search for dataset
+## 搜索数据集
 
-As of RAGFlow v0.25.4, the search feature is still in a rudimentary form, supporting only dataset search by name.
+截至 RAGFlow v0.25.4，搜索功能仍处于初级阶段，仅支持按名称搜索数据集。
 
 ![search dataset](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/search_datasets.jpg)
 
-## Delete dataset
+## 删除数据集
 
-You are allowed to delete a dataset. Hover your mouse over the three dot of the intended dataset card and the **Delete** option appears. Once you delete a dataset, the associated folder under **root/.knowledge** directory is AUTOMATICALLY REMOVED. The consequence is:
+您可以删除数据集。将鼠标悬停在目标数据集卡片的三点图标上，会出现 **Delete** 选项。删除数据集后，**root/.knowledge** 目录下的关联文件夹将自动删除。后果是：
 
-- The files uploaded directly to the dataset are gone;  
-- The file references, which you created from within RAGFlow's File system, are gone, but the associated files still exist. 
+- 直接上传到数据集的文件会消失；
+- 在 RAGFlow 文件系统内创建的文件引用会消失，但关联的文件仍然存在。
 
 ![delete dataset](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/delete_datasets.jpg)

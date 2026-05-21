@@ -5,55 +5,55 @@ sidebar_custom_props: {
   categoryIcon: LucideBookA
 }
 ---
-# Contribution guidelines
+# 贡献指南
 
-General guidelines for RAGFlow's community contributors.
+RAGFlow 社区贡献者通用指南。
 
 ---
 
-This document offers guidelines and major considerations for submitting your contributions to RAGFlow.
+本文档提供向 RAGFlow 提交贡献的指南和主要注意事项。
 
-- To report a bug, file a [GitHub issue](https://github.com/infiniflow/ragflow/issues/new/choose) with us.
-- For further questions, you can explore existing discussions or initiate a new one in [Discussions](https://github.com/orgs/infiniflow/discussions).
+- 要报告 Bug，请提交 [GitHub issue](https://github.com/infiniflow/ragflow/issues/new/choose)。
+- 如有进一步问题，您可以在 [Discussions](https://github.com/orgs/infiniflow/discussions) 中查看现有讨论或发起新讨论。
 
-## What you can contribute
+## 您可以贡献什么
 
-The list below mentions some contributions you can make, but it is not a complete list.
+以下列表列出了一些您可以做的贡献，但并非完整列表。
 
-- Proposing or implementing new features
-- Fixing a bug
-- Adding test cases or demos
-- Posting a blog or tutorial
-- Updates to existing documents, codes, or annotations.
-- Suggesting more user-friendly error codes
+- 提出或实现新功能
+- 修复 Bug
+- 添加测试用例或演示
+- 发布博客或教程
+- 更新现有文档、代码或注释
+- 建议更友好的错误码
 
-## File a pull request (PR)
+## 提交 Pull Request (PR)
 
-### General workflow
+### 通用流程
 
-1. Fork our GitHub repository.
-2. Clone your fork to your local machine:
+1. Fork 我们的 GitHub 仓库。
+2. 将 fork 克隆到本地：
 `git clone git@github.com:<yourname>/ragflow.git`
-3. Create a local branch: 
+3. 创建本地分支：
 `git checkout -b my-branch`
-4. Provide sufficient information in your commit message
-`git commit -m 'Provide sufficient info in your commit message'`
-5. Commit changes to your local branch, and push to GitHub: (include necessary commit message)
-`git push origin my-branch.`
-6. Submit a pull request for review.
+4. 在提交信息中提供充分的说明
+`git commit -m '在提交信息中提供充分的说明'`
+5. 将更改提交到本地分支，并推送到 GitHub：
+`git push origin my-branch`
+6. 提交 Pull Request 以供审核。
 
-### Before filing a PR
+### 提交 PR 前
 
-- Consider splitting a large PR into multiple smaller, standalone PRs to keep a traceable development history.
-- Ensure that your PR addresses just one issue, or keep any unrelated changes small.
-- Add test cases when contributing new features. They demonstrate that your code functions correctly and protect against potential issues from future changes.
+- 考虑将较大的 PR 拆分为多个较小的、独立的 PR，以保持可追溯的开发历史。
+- 确保您的 PR 只针对一个问题，或将不相关的更改控制在较小范围。
+- 贡献新功能时请添加测试用例。它们能证明您的代码功能正确，并防止未来更改带来的潜在问题。
 
-### Describing your PR
+### 描述您的 PR
 
-- Ensure that your PR title is concise and clear, providing all the required information.
-- Refer to a corresponding GitHub issue in your PR description if applicable.
-- Include sufficient design details for *breaking changes* or *API changes* in your description.
+- 确保 PR 标题简洁明了，提供所有必要信息。
+- 如适用，在 PR 描述中引用相应的 GitHub issue。
+- 对于*破坏性变更*或*API 变更*，请在描述中包含足够的设计细节。
 
-### Reviewing & merging a PR
+### 审核与合并 PR
 
-Ensure that your PR passes all Continuous Integration (CI) tests before merging it.
+确保您的 PR 在合并前通过所有持续集成 (CI) 测试。

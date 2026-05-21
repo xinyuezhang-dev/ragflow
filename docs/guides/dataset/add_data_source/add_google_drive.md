@@ -6,60 +6,59 @@ sidebar_custom_props: {
 }
 ---
 
-# Add Google Drive
+# 添加 Google Drive
 
-Add Google Drive as one of the data sources in RAGFlow.
+将 Google Drive 添加为 RAGFlow 的数据源之一。
 
 ---
 
-This document provides step-by-step instructions for integrating Google Drive as a data source in RAGFlow.
+本文档提供将 Google Drive 集成为 RAGFlow 数据源的分步说明。
 
-## 1. Create a Google Cloud project
+## 1. 创建 Google Cloud 项目
 
-You can either create a dedicated project for RAGFlow or use an existing Google Cloud external project. In this case, we create a Google Cloud project from scratch:
+您可以为 RAGFlow 创建专用项目，也可以使用现有的 Google Cloud 外部项目。本例中，我们从零开始创建 Google Cloud 项目：
 
-1. Open the project creation page `https://console.cloud.google.com/projectcreate`:  
+1. 打开项目创建页面 `https://console.cloud.google.com/projectcreate`：
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image1.jpeg?raw=true)
-2. Under **App Information**, provide an App name and your Gmail account as user support email:
+2. 在 **App Information** 下，提供应用名称和您的 Gmail 账户作为用户支持邮箱：
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image2.png?raw=true)
-3. Select **External**:
-   _Your app will start in testing mode and will only be available to a selected list of users._
+3. 选择 **External**：
+   _您的应用将以测试模式启动，仅对选定的用户列表可用。_
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image3.jpeg?raw=true)
-4: Click **Create** to confirm creation.
+4. 点击 **Create** 确认创建。
 
-## 2. Configure OAuth Consent Screen
+## 2. 配置 OAuth 同意屏幕
 
-You need to configure the OAuth Consent Screen because it is the step where you define how your app asks for permission and what specific data it wants to access on behalf of a user. It's a mandatory part of setting up OAuth 2.0 authentication with Google. Think of it as creating a standardized permission slip for your app. Without it, Google will not allow your app to request access to user data.
+您需要配置 OAuth 同意屏幕，因为在此步骤中，您需要定义应用如何请求权限以及希望代表用户访问哪些具体数据。这是设置 Google OAuth 2.0 认证的必需步骤。可以将其理解为为应用创建标准化的权限申请单。没有它，Google 将不允许您的应用请求访问用户数据。
 
-1. Go to **APIs & Services** → **OAuth consent screen**.
-2. Ensure **User Type** is set to **External**:  
+1. 进入 **APIs & Services** → **OAuth consent screen**。
+2. 确保 **User Type** 设置为 **External**：
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image4.jpeg?raw=true)
-3. Under Under **Test Users**, click **+ Add users** to add test users:  
+3. 在 **Test Users** 下，点击 **+ Add users** 添加测试用户：
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image5.jpeg?raw=true)
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image6.jpeg?raw=true)
 
-## 3. Create OAuth Client Credentials
+## 3. 创建 OAuth 客户端凭证
 
-1. Navigate to `https://console.cloud.google.com/auth/clients`.
-2. Select **Web Application** as **Application type** for the created project:  
+1. 导航到 `https://console.cloud.google.com/auth/clients`。
+2. 为创建的项目选择 **Web Application** 作为 **Application type**：
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image7.png?raw=true)
-3. Enter a client name.
-4. Add `http://localhost:9380/api/v1/connectors/google-drive/oauth/web/callback` as **Authorised redirect URIs**:
-5. Add **Authorised JavaScript origins**:
-   - If deploying RAGFlow from Docker, use `http://localhost:80`:  
+3. 输入客户端名称。
+4. 添加 `http://localhost:9380/api/v1/connectors/google-drive/oauth/web/callback` 作为 **Authorised redirect URIs**：
+5. 添加 **Authorised JavaScript origins**：
+   - 如果通过 Docker 部署 RAGFlow，使用 `http://localhost:80`：
      ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image8.png?raw=true)
-   - If building RAGFlow from source, use `http://localhost:9222`
+   - 如果从源码构建 RAGFlow，使用 `http://localhost:9222`
      ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image9.png?raw=true)
-
-6.  After saving, click **Download JSON** in the popup window; this credential file will later be uploaded into RAGFlow.
+6. 保存后，在弹出的窗口中点击 **Download JSON**；此凭证文件将随后上传到 RAGFlow 中。
 
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image10.png?raw=true)
 
-## 4. Add Scopes
+## 4. 添加作用域
 
-You need to add scopes to explicitly define the specific level of access your application requires from a user's Google Drive, such as read-only access to files. These scopes are presented to the user on the consent screen, ensuring transparency by showing exactly what permissions they are granted. To do so:
+您需要添加作用域来明确定义应用程序需要从用户 Google Drive 获取的具体访问级别，例如文件的只读访问权限。这些作用域会在同意屏幕上展示给用户，确保透明度，让用户清楚知道被授予了哪些权限。操作步骤如下：
 
-1. Click **Data Access** → **Add or remove scopes**, and add the following entries and click **Update**:
+1. 点击 **Data Access** → **Add or remove scopes**，添加以下条目并点击 **Update**：
 
 ```
 https://www.googleapis.com/auth/drive.readonly
@@ -71,23 +70,23 @@ https://www.googleapis.com/auth/admin.directory.user.readonly
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image11.jpeg?raw=true)
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image12.jpeg?raw=true)
 
-2. Click **Save** to save your data access changes:
+2. 点击 **Save** 保存数据访问更改：
 
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image13.jpeg?raw=true)
 
-## 5. Enable required APIs
+## 5. 启用所需 API
 
-You need to enable the required APIs (such as the Google Drive API) to formally grant your Google Cloud project permission to communicate with Google's services on behalf of your application. These APIs act as a gateway; even if you have valid OAuth credentials, Google will block requests to a disabled API. Enabling them ensures that when RAGFlow attempts to list or retrieve files, Google's servers recognize and authorize the request.
+您需要启用所需的 API（如 Google Drive API），正式授予 Google Cloud 项目代表您的应用与 Google 服务通信的权限。这些 API 充当网关；即使拥有有效的 OAuth 凭证，Google 也会阻止对已禁用 API 的请求。启用它们可确保 RAGFlow 尝试列出或检索文件时，Google 的服务器能够识别并授权该请求。
 
-1. Navigate to the Google API Library `https://console.cloud.google.com/apis/library`:  
+1. 导航到 Google API Library `https://console.cloud.google.com/apis/library`：
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image14.png?raw=true)
 
-2. Enable the following APIs:  
-   - Google Drive API 
-   - Admin SDK API 
-   - Google Sheets API 
+2. 启用以下 API：
+   - Google Drive API
+   - Admin SDK API
+   - Google Sheets API
    - Google Docs API
-  
+
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image15.png?raw=true)
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image16.png?raw=true)
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image17.png?raw=true)
@@ -95,18 +94,18 @@ You need to enable the required APIs (such as the Google Drive API) to formally 
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image19.png?raw=true)
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image21.png?raw=true)
 
-## 6. Add Google Drive as a data source in RAGFlow
+## 6. 在 RAGFlow 中添加 Google Drive 作为数据源
 
-1. Go to **Data Sources** inside RAGFlow and select **Google Drive**.
-2. Under **OAuth Token JSON**, upload the previously downloaded JSON credentials you saved in [Section 2](#2-configure-oauth-consent-screen):  
+1. 在 RAGFlow 中进入 **Data Sources** 并选择 **Google Drive**。
+2. 在 **OAuth Token JSON** 下，上传之前在[第 2 节](#2-配置-oauth-同意屏幕)中保存的 JSON 凭证：
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image22.jpeg?raw=true)
-3. Enter the url of the shared Google Drive folder link:
+3. 输入共享的 Google Drive 文件夹链接 URL：
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image23.png?raw=true)
-4. Click **Authorize with Google**  
-   _A browser window appears showing that Google hasn't verified this app._  
+4. 点击 **Authorize with Google**
+   _浏览器窗口弹出，显示 Google 尚未验证此应用。_
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image25.jpeg?raw=true)
-5. Click **Continue** → **Select All** → **Continue**.
-6. When the authorization succeeds, select **OK** to add the data source.
+5. 点击 **Continue** → **Select All** → **Continue**。
+6. 授权成功后，选择 **OK** 添加数据源。
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image26.jpeg?raw=true)
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image27.jpeg?raw=true)
 ![](https://github.com/infiniflow/ragflow-docs/blob/040e4acd4c1eac6dc73dc44e934a6518de78d097/images/google_drive/image28.png?raw=true)

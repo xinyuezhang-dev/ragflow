@@ -5,51 +5,51 @@ sidebar_custom_props: {
   categoryIcon: LucideNetwork
 }
 ---
-# Enable RAPTOR
+# 启用 RAPTOR
 
-A recursive abstractive method used in long-context knowledge retrieval and summarization, balancing broad semantic understanding with fine details.
+一种用于长上下文知识检索和总结的递归抽象方法，在广泛语义理解与精细细节之间取得平衡。
 
 ---
 
-RAPTOR (Recursive Abstractive Processing for Tree Organized Retrieval) is an enhanced document preprocessing technique introduced in a [2024 paper](https://arxiv.org/html/2401.18059v1). Designed to tackle multi-hop question-answering issues, RAPTOR performs recursive clustering and summarization of document chunks to build a hierarchical tree structure. This enables more context-aware retrieval across lengthy documents. RAGFlow v0.6.0 integrates RAPTOR for document clustering as part of its data preprocessing pipeline between data extraction and indexing, as illustrated below.
+RAPTOR（Recursive Abstractive Processing for Tree Organized Retrieval，递归抽象处理树组织检索）是一种在 [2024 年论文](https://arxiv.org/html/2401.18059v1)中引入的增强型文档预处理技术。为解决多跳问答问题，RAPTOR 对文档分块执行递归聚类和总结，构建层次树结构，从而在长文档中实现更具上下文感知能力的检索。RAGFlow v0.6.0 将 RAPTOR 集成到数据预处理流程中，用于文档聚类，位于数据提取和索引之间，如下图所示。
 
 ![document_clustering](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/document_clustering_as_preprocessing.jpg)
 
-Our tests with this new approach demonstrate state-of-the-art (SOTA) results on question-answering tasks requiring complex, multistep reasoning. By combining RAPTOR retrieval with our built-in chunking methods and/or other retrieval-augmented generation (RAG) approaches, you can further improve your question-answering accuracy.
+我们使用这种新方法的测试表明，在需要复杂多步推理的问答任务上取得了最先进（SOTA）的结果。通过将 RAPTOR 检索与内置分块方法和/或其他检索增强生成（RAG）方法相结合，您可以进一步提高问答准确性。
 
-:::danger WARNING
-Enabling RAPTOR requires significant memory, computational resources, and tokens.
+:::danger 警告
+启用 RAPTOR 需要大量内存、计算资源和 token。
 :::
 
-## Basic principles
+## 基本原理
 
-After the original documents are divided into chunks, the chunks are clustered by semantic similarity rather than by their original order in the text. Clusters are then summarized into higher-level chunks by your system's default chat model. This process is applied recursively, forming a tree structure with various levels of summarization from the bottom up. As illustrated in the figure below, the initial chunks form the leaf nodes (shown in blue) and are recursively summarized into a root node (shown in orange).
+原始文档被分割成分块后，分块按照语义相似度（而非在文本中的原始顺序）进行聚类。然后由系统默认对话模型将聚类总结为更高级别的分块。此过程递归应用，自底向上形成不同总结级别的树结构。如下图所示，初始分块构成叶节点（蓝色），并递归总结为根节点（橙色）。
 
 ![raptor](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/clustering_and_summarizing.jpg)
 
-The recursive clustering and summarization capture a broad understanding (by the root node) as well as fine details (by the leaf nodes) necessary for multi-hop question-answering.
+递归聚类和总结既捕捉了广泛的整体理解（通过根节点），又保留了精细的细节（通过叶节点），这对于多跳问答是必需的。
 
-## Scenarios
+## 适用场景
 
-For multi-hop question-answering tasks involving complex, multistep reasoning, a semantic gap often exists between the question and its answer. As a result, searching with the question often fails to retrieve the relevant chunks that contribute to the correct answer. RAPTOR addresses this challenge by providing the chat model with richer and more context-aware and relevant chunks to summarize, enabling a holistic understanding without losing granular details.
+对于涉及复杂多步推理的多跳问答任务，问题和答案之间往往存在语义鸿沟。因此，仅用问题搜索通常无法检索到有助于得到正确答案的相关分块。RAPTOR 通过为对话模型提供更丰富、更具上下文感知能力和更相关的分块来进行总结，从而在不丢失细节的前提下实现整体理解。
 
-:::tip NOTE
-Knowledge graphs can also be used for multi-hop question-answering tasks. See [Construct knowledge graph](../advanced/construct_knowledge_graph.md) for details. You may use either approach or both, but ensure you understand the memory, computational, and token costs involved.
+:::tip 注意
+知识图谱也可用于多跳问答任务。详情参见[构建知识图谱](../advanced/construct_knowledge_graph.md)。您可以使用任一方法或两者兼用，但请确保了解所涉及的内存、计算和 token 成本。
 :::
 
-## Prerequisites
+## 前提条件
 
-The system's default chat model is used to summarize clustered content. Before proceeding, ensure that you have a chat model properly configured:
+系统默认对话模型用于总结聚类内容。开始之前，请确保已正确配置对话模型：
 
 ![Set default models](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/set_default_models.jpg)
 
-## Configurations
+## 配置说明
 
-The RAPTOR feature is disabled by default. To enable it, manually switch on the **Use RAPTOR to enhance retrieval** toggle on your dataset's **Configuration** page.
+RAPTOR 功能默认禁用。要启用它，请在数据集的 **Configuration** 页面上手动打开 **Use RAPTOR to enhance retrieval** 开关。
 
-### Prompt
+### 提示词
 
-The following prompt will be applied *recursively* for cluster summarization, with `{cluster_content}` serving as an internal parameter. We recommend that you keep it as-is for now. The design will be updated in due course.
+以下提示词将*递归*应用于聚类总结，`{cluster_content}` 作为内部参数。我们建议目前保持原样。此设计将在适当时候更新。
 
 ```
 Please summarize the following paragraphs... Paragraphs as following:
@@ -59,37 +59,35 @@ The above is the content you need to summarize.
 
 ### Max token
 
-The maximum number of tokens per generated summary chunk. Defaults to 256, with a maximum limit of 2048.
+每个生成总结分块的最大 token 数。默认值为 256，最大限制为 2048。
 
-### Threshold
+### 阈值
 
-In RAPTOR, chunks are clustered by their semantic similarity. The **Threshold** parameter sets the minimum similarity required for chunks to be grouped together.
+在 RAPTOR 中，分块按语义相似度进行聚类。**Threshold** 参数设置分块被归为一组所需的最小相似度。
 
-It defaults to 0.1, with a maximum limit of 1. A higher **Threshold** means fewer chunks in each cluster, while a lower one means more.
+默认值为 0.1，最大限制为 1。较高的 **Threshold** 意味着每个簇中的分块较少，较低的则意味着更多。
 
 ### Max cluster
 
-The maximum number of clusters to create. Defaults to 64, with a maximum limit of 1024.
+要创建的最大簇数。默认值为 64，最大限制为 1024。
 
-### Random seed
+### 随机种子
 
-A random seed. Click **+** to change the seed value.
+随机种子。点击 **+** 更改种子值。
 
-## Quickstart
+## 快速入门
 
-1. Navigate to the **Configuration** page of your dataset and update:
-   
-   - Prompt: *Optional* - We recommend that you keep it as-is until you understand the mechanism behind.
-   - Max token: *Optional*
-   - Threshold: *Optional*
-   - Max cluster: *Optional*
+1. 导航到数据集的 **Configuration** 页面并更新：
+   - 提示词：*可选* - 建议在理解其机制之前保持原样。
+   - Max token：*可选*
+   - Threshold：*可选*
+   - Max cluster：*可选*
 
-2. Navigate to the **Files** page of your dataset, click the **Generate** button on the top right corner of the page, then select **RAPTOR** from the dropdown to initiate the RAPTOR build process.
+2. 导航到数据集的 **Files** 页面，点击页面右上角的 **Generate** 按钮，然后从下拉菜单中选择 **RAPTOR** 启动 RAPTOR 构建过程。
 
-   *You can click the pause button in the dropdown to halt the build process when necessary.*
+   *必要时可以点击下拉菜单中的暂停按钮停止构建过程。*
 
-3. Go back to the **Configuration** page:  
-   
-   *The **RAPTOR** field changes from `Not generated` to `Generated at a specific timestamp` when a RAPTOR hierarchical tree structure is generated. You can delete it by clicking the recycle bin button to the right of the field.*
+3. 返回 **Configuration** 页面：
+   *RAPTOR 层次树结构生成后，**RAPTOR** 字段从 `Not generated` 变为 `Generated at a specific timestamp`。您可以点击字段右侧的回收站按钮删除它。*
 
-4. Once a RAPTOR hierarchical tree structure is generated, your chat assistant and **Retrieval** agent component will use it for retrieval as a default.
+4. 一旦 RAPTOR 层次树结构生成，您的对话助手和 **Retrieval** Agent 组件将默认使用它进行检索。

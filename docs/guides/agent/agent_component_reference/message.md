@@ -5,37 +5,36 @@ sidebar_custom_props: {
   categoryIcon: LucideMessageSquareReply
 }
 ---
-# Message component
+# Message 组件
 
-A component that sends out a static or dynamic message.
+发送静态或动态消息的组件。
 
 ---
 
-As the final component of the workflow, a Message component returns the workflow’s ultimate data output accompanied by predefined message content. The system selects one message at random if multiple messages are provided.
+作为工作流的最终组件，Message 组件返回工作流的最终数据输出，并附带预定义的消息内容。如果提供了多条消息，系统会随机选择一条发送。
 
-## Configurations
+## 配置说明
 
-### Status
+### 状态码
 
-The HTTP status code (`200` ~ `399`) to return when the entire workflow completes. Available *only* when you select **Final response** as **Execution mode** in the [Begin](./begin.md) component.
+整个工作流完成后返回的 HTTP 状态码（`200` ~ `399`）。*仅*当在 [Begin](./begin.md) 组件中选择 **Final response** 作为**Execution mode** 时可用。
 
-### Messages
+### 消息
 
-The message to send out. Click `(x)` or type `/` to quickly insert variables.
+要发送的消息。点击 `(x)` 或输入 `/` 快速插入变量。
 
-Click **+ Add message** to add message options. When multiple messages are supplied, the **Message** component randomly selects one to send.
+点击 **+ 添加消息**添加多个消息选项。当提供多条消息时，**Message** 组件会随机选择一条发送。
 
-### Save to memory
+### 保存到记忆
 
-Save the conversation to specified memories. Expand the dropdown list to either select all available memories or specified memories:
-
+将对话保存到指定的记忆中。展开下拉列表，可选择所有可用记忆或指定记忆：
 
 ![](https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/save_to_memory.png)
 
-### User ID
+### 用户 ID
 
-Enabled by default, indicates whether to link the conversations with the agent app via a user ID. Once activated, you can target specific memories associated with that ID during retrieval.
+默认启用，表示是否通过用户 ID 将会话与 Agent 应用关联。激活后，可以在检索时定位与该 ID 关联的特定记忆。
 
-:::tip NOTE
-RAGFlow allows multiple users to share memory. This feature is therefore associated with **Save to memory**.
+:::tip 注意
+RAGFlow 允许多个用户共享记忆。因此此功能与**保存到记忆**相关联。
 :::

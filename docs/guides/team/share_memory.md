@@ -5,16 +5,16 @@ sidebar_custom_props: {
   categoryIcon: LucideShare2
 }
 ---
-# Share memory
+# 共享记忆
 
-Share a memory with your team members.
+与团队成员共享记忆。
 
 ---
 
-When ready, you may share your memory with your team members so that they can use it. Please note that your memories are not shared automatically; you must manually enable sharing by selecting the corresponding **Permissions** radio button:
+准备就绪后，您可以将记忆与团队成员共享，使他们能够使用。请注意，记忆不会自动共享；您必须手动启用共享，选择相应的 **Permissions** 单选按钮：
 
-1. Navigate to the **Memory** page, find the intended memory, and click to open its editing canvas. 
-2. Click **Configurations**.
-3. Change **Permissions** from **Only me** to **Team**.
-4. Click **Save** to apply your changes.  
-   *When completed, your team members will see your shared memories.*
+1. 导航到 **Memory** 页面，找到目标记忆，点击打开其编辑画布。
+2. 点击 **Configurations**。
+3. 将 **Permissions** 从 **Only me** 更改为 **Team**。
+4. 点击 **Save** 应用更改。
+   *完成后，团队成员将看到您共享的记忆。*

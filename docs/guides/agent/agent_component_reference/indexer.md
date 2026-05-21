@@ -5,27 +5,27 @@ sidebar_custom_props: {
   categoryIcon: LucideListPlus
 }
 ---
-# Indexer component
+# Indexer 组件
 
-A component that defines how chunks are indexed.
+定义分块如何索引的组件。
 
 ---
 
-An **Indexer** component indexes chunks and configures their storage formats in the document engine.
+**Indexer** 组件对分块进行索引，并配置其在文档引擎中的存储格式。
 
-## Scenario
+## 适用场景
 
-An **Indexer** component is the mandatory ending component for all ingestion pipelines.
+**Indexer** 组件是所有数据摄入管道的必需结尾组件。
 
-## Configurations
+## 配置说明
 
-### Search method
+### 检索方式
 
-This setting configures how chunks are stored in the document engine: as full-text, embeddings, or both.
+此设置配置分块在文档引擎中的存储方式：全文、嵌入或两者兼有。
 
-### Filename embedding weight
+### 文件名嵌入权重
 
-This setting defines the filename's contribution to the final embedding, which is a weighted combination of both the chunk content and the filename. Essentially, a higher value gives the filename more influence in the final *composite* embedding.
+此设置定义文件名对最终嵌入的贡献比例，最终嵌入是分块内容和文件名的加权组合。本质上，值越高，文件名在最终*复合*嵌入中的影响越大。
 
-- 0.1: Filename contributes 10% (chunk content 90%)
-- 0.5 (maximum): Filename contributes 50% (chunk content 90%)
+- 0.1：文件名贡献 10%（分块内容贡献 90%）
+- 0.5（最大值）：文件名贡献 50%（分块内容贡献 50%）
